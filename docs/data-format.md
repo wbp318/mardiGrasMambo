@@ -88,7 +88,7 @@ Every file the table marks as hand-edited or script-written, from `data/edition.
 {
   "name": "Mardi Gras Mambo",
   "shortName": "Mambo",
-  "tagline": "Mardi Gras parades in New Orleans, on the Mississippi Gulf Coast and in Mobile, on one phone page. Works with no signal.",
+  "tagline": "Mardi Gras parades across Louisiana, on the Mississippi Gulf Coast and in Mobile, on one phone page. Works with no signal.",
   "origin": "https://mardigrasmambo.app",
   "live": "https://api.mardigrasmambo.app",
   "corrections": null,
