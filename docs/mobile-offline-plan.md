@@ -51,7 +51,7 @@ There are two separate things QGIS can feed, and only the first is the product.
 
 | File | Opens in | Runs on |
 |---|---|---|
-| `louisiana-parades.gpkg` (regions, routes, parades) | QField, QGIS's own mobile app | iOS and Android |
+| `mardi-gras.gpkg` (regions, routes, parades) | QField, QGIS's own mobile app | iOS and Android |
 | `routes.gpx` | Organic Maps, OsmAnd, Gaia GPS and most hiking apps | iOS and Android |
 | `routes.kml` | Google Earth, Organic Maps, Avenza and others | iOS and Android |
 
@@ -59,10 +59,23 @@ QField is the closest thing to a sync target: it reads the same GeoPackage QGIS 
 
 What this does not do: it does not push edits from a phone back into `data/`. A route is still a sentence in `data/route-defs.json`. A line drawn or corrected in QField is a note for a person to read against the sources, not a change to the page.
 
+## Pull requests
+
+The work goes to upstream in four pull requests, each safe to merge alone and none touching what the live page does until the one that has to.
+
+| PR | Contents | Touches the live page | Waits for |
+|---|---|---|---|
+| A. QGIS tooling | `scripts/qgis*.mjs`, `qgis/*.py`, `lib/qgis-layers.mjs`, tests, `docs/qgis.md`, a row in `scripts/README.md` | No | Nothing |
+| B. Louisiana data | Five regions, the New Orleans additions, ids, publishers, organizers, drive times, `worker/src/rules.json` | Yes: the region picker, and the backend's rules | A maintainer yes on when a merge may deploy, and a rebase on `main` (the weekly season-data bot edits the same files) |
+| C. Routes and maps | Four traced routes, `data/route-defs.json`, `data/map-files.json` | Yes: those parades get a map | The map release published. Until then a changed `map-files.json` makes the fetch find no maps for any region and the phone checks fail |
+| D. Docs | The README's tagline and places, the tagline in `docs/data-format.md`, `docs/louisiana-research.md`, this plan | No | B, so the counts and region names describe merged data |
+
+Docs rules that CI enforces and a local run can miss: feet and miles only (no metric units in anything a person reads), no em dashes, no people's names, no email addresses or local paths. `node scripts/check-dist.mjs <word list>` and `node scripts/check-public-copy.mjs <word list> <commit>` run the same checks locally; an empty word list file is enough for everything but the maintainer's private words.
+
 ## Order of work
 
-1. Data, drive times, checks and tests green on the branch.
-2. Build, then the budget and the phone runs. Fix anything they find before moving on.
-3. Offline maps per new region, published as a release on the fork (a release is public, so that waits for a yes).
-4. QGIS review of the traced routes, with the render command, and the field package for whoever reviews on a phone.
-5. All CI checks green on the fork. Only then a pull request to upstream `main`.
+1. A merges. It is the lowest risk and it earns the review habit.
+2. B, once the maintainer says when a merge may deploy. Marked ready only then.
+3. The maintainer publishes the map release, or says how they want it cut. Then C.
+4. D, after B.
+5. Real phones: a person opens the page on iOS and Android in airplane mode and walks the list, a parade and a map.
