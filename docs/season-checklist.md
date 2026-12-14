@@ -2,7 +2,7 @@
 
 The yearly pass over the data, in the order it is done. About 20 hours a season by hand; the bot does the rest. Add a step here whenever a feature adds a yearly check.
 
-Region ids used below: `ms-coast`, `la-nola`, `al-mobile` (the folders under `data/regions/`).
+Region ids used below: `ms-coast`, `la-nola`, `al-mobile`, `la-bayou`, `la-capital`, `la-acadiana`, `la-southwest`, `la-north` (the folders under `data/regions/`).
 
 ## Each year, by month
 

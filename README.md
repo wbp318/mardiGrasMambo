@@ -1,6 +1,6 @@
 # Mardi Gras Mambo
 
-**Mardi Gras parades in New Orleans, on the Mississippi Gulf Coast and in Mobile, on one phone page that keeps working when the signal dies.**
+**Mardi Gras parades across Louisiana, on the Mississippi Gulf Coast and in Mobile, on one phone page that keeps working when the signal dies.**
 
 Parades get moved and rained out, so every parade links its own source: check it on the day.
 
@@ -160,7 +160,8 @@ The page code names no place. Regions, counties, towns and the tagline live in t
 
 Everything above is built and tested. The page is live at [mardigrasmambo.app](https://mardigrasmambo.app/) (since Thu, Dec 10, 2026). [docs/deploy.md](docs/deploy.md) says how a change reaches it and whether deploys are on. How many dates are Confirmed and how many are Expected changes every week: see About on the page, or run `npm run season`.
 
-- **Places.** Regions are picked on the first screen: the Mississippi Gulf Coast, the New Orleans area, and Mobile and Baldwin County. Each region's parades and map download only when it is picked.
+- **Places.** Eight regions are picked on the first screen: the Mississippi Gulf Coast, the New Orleans area, Mobile and Baldwin County, and five more across Louisiana (the Bayou and River Parishes, Baton Rouge and the Florida Parishes, Acadiana, Southwest Louisiana, and North and Central Louisiana). Each region's parades and map download only when it is picked.
+- **Louisiana.** The five regions outside the New Orleans area carry parades read from organizer, city, tourism and news pages, each with its source and the day it was read. A date is Confirmed only when an organizer's, city's or transit authority's own page gives it; a tourism or news page makes it Reported; with no page for the season yet it shows Expected. Their routes are in words where a page gives one.
 - **Dates.** Dates are rechecked as each season's pages go up. Many stay Expected until the organizer or city publishes. New Orleans dates are as reported by the tourism lists until the City Council's motion in January.
 - **New Orleans and Mobile.** Their parades come from the published schedules by script (`scripts/agree-sources.mjs --seed`), with no hand typing. New Orleans routes are written from the City Council's street-by-street text and checked by script against it (`scripts/routes-from-blocks.mjs`). Mobile's routes are read by script off the City of Mobile's route maps, placed on the street data by the maps' own street labels, and checked against each map's route line (`scripts/routes-from-maps.mjs`). Parades in the other towns carry the last published dates until their towns publish, so those dates show as Expected. Their routes are traced from the route as written, or from a published route map, where a source gives one, and stay in words otherwise. Mobile's and New Orleans' posted parking, towing, transit and conduct rules, and New Orleans' first aid stations, are on each parade's page, read from the cities' and transit authorities' own pages.
 - **Routes.** A traced line is marked unreviewed until someone who knows the route has checked it, and until then the page says so. A route that cannot be traced stays in words.
