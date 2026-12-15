@@ -40,6 +40,10 @@ The fork's page is served from the `gh-pages` branch. Rebuild the data, run the 
 7. **Getting there on foot.** Tick **Walking paths to the route**, or pick the Getting there view. Dashed dark lines run along streets from the nearest parking, streetcar or bus stop and restroom to the route, and from the route's end to a stop. They keep off the parade route itself, and they show minutes at 3 miles an hour.
 8. **Plan a walk.** Pick your route, choose the Walking plan view and set the slider to 300 feet. You see what is close enough to walk to between floats.
 
+## Statewide places
+
+The panel has a **Statewide** section: gentlemen's clubs, jazz and comedy clubs, bars, liquor stores, smoke shops and dispensaries across all of Louisiana, not only near a parade route. Tick one and the page loads the statewide file (about a minute on a slow phone connection, once). When a kind is ticked statewide, the near-the-route copy of it is hidden so dots do not double up. The map lists only what volunteers have mapped, so some places are missing.
+
 ## Use it with no signal
 
 The panel has a **Download for QField** link. Download the file, open QField on your phone, choose to open or import a project, and pick it. Parades, routes, places and walking paths all work with no signal. Only the street map underneath needs signal; offline streets show as you zoom in. Check a package with `node scripts/qgis.mjs qfield-check`.

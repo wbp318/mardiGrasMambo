@@ -69,6 +69,11 @@ async function packageMobile(prefix, win) {
   if (existsSync(`${root}qgis/layers/nearby.geojson`)) {
     layers.push(["nearby", "near_routes", inGroup("Services", "Drinks")], ["nearby", "near_nightlife", inGroup("Nightlife and food")], ["nearby", "near_smoke", inGroup("Smoke and cannabis")]);
   }
+  // Places across the whole state (node scripts/statewide-places.mjs), not tied to a route: two layers, both switched off.
+  const kindsIn = (...names) => `kind IN (${names.map((k) => `'${k}'`).join(", ")})`;
+  if (existsSync(`${root}qgis/layers/statewide.geojson`)) {
+    layers.push(["statewide", "state_clubs", kindsIn("stripclub", "jazz", "comedy", "smoke", "dispensary")], ["statewide", "state_bars", kindsIn("bar", "liquor")]);
+  }
   if (existsSync(`${root}qgis/layers/walking.geojson`)) layers.push(["walking", "walking"]);
   for (const b of ["streets", "tram", "water", "parks"]) if (existsSync(`${root}qgis/layers/base-${b}.geojson`)) layers.push([`base-${b}`, `base_${b}`]);
   for (const [layer, name, where] of layers) {

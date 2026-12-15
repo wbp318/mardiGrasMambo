@@ -11,16 +11,16 @@ const EV = {
 };
 const RANK = { confirmed: 0, reported: 1, expected: 2 };
 const START = [[29.915, -90.12], [29.975, -90.045]]; // New Orleans, Uptown to the Quarter
-const state = { route: null, feet: 500, ev: new Set(Object.keys(EV)), kinds: new Set(), dots: true, routes: true, walking: false, regions: true };
+const state = { sw: new Set(), route: null, feet: 500, ev: new Set(Object.keys(EV)), kinds: new Set(), dots: true, routes: true, walking: false, regions: true };
 
-const map = L.map("map").fitBounds(START);
+const map = L.map("map", { preferCanvas: true }).fitBounds(START);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
 
 // Data joins
 const routeLine = new Map(D.routes.features.map((f) => [f.properties.group, f]));
 const paradesByGroup = new Map();
 for (const p of D.paradeRoutes) paradesByGroup.set(p.group, [...(paradesByGroup.get(p.group) ?? []), p]);
-const when = (p) => `${esc(p.date ?? "no date yet")}${p.time ? (p.evidence === "expected" ? ", usually " : ", ") + esc(p.time) : ", time not posted yet"}`;
+const when = (p) => `${esc(p.date ?? "no date yet")}${p.time ? ", " + esc(p.time) : p.usualTime ? ", no time posted yet, usually " + esc(p.usualTime) + " (past seasons)" : ", time not posted yet"}`;
 const paradeCard = (p) => `<b>${esc(p.name)}</b>${esc(p.place)}<br>${when(p)}<br><i>${EV[p.evidence][1]}</i>`;
 
 // Region boxes
@@ -91,7 +91,7 @@ function drawNear() {
     pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 5, color: "#fff", weight: 1, fillColor: D.kinds[f.properties.kind].color, fillOpacity: 0.95 }),
     filter: (f) => {
       const p = f.properties;
-      if (!state.kinds.has(p.kind) || p.feetFromRoute > state.feet) return false;
+      if (!state.kinds.has(p.kind) || state.sw.has(p.kind) || p.feetFromRoute > state.feet) return false;
       return !state.route || p.routes.split(", ").includes(state.route);
     },
     onEachFeature: (f, l) => {
@@ -101,6 +101,57 @@ function drawNear() {
     },
   }).addTo(map);
 }
+
+// Statewide places: every bar, liquor store, gentlemen's club, smoke shop and dispensary the map lists in the state, near a route or not.
+// The data is a separate file (statewide.js), fetched the first time one is ticked.
+const SW_KINDS = ["stripclub", "jazz", "comedy", "bar", "liquor", "smoke", "dispensary"];
+let swData = null;
+let swLoading = null;
+function loadStatewide() {
+  if (swData) return Promise.resolve(swData);
+  swLoading ??= new Promise((resolve, reject) => {
+    const sc = document.createElement("script");
+    sc.src = "statewide.js";
+    sc.onload = () => { swData = window.EXPLORE_STATEWIDE; resolve(swData); };
+    sc.onerror = () => reject(new Error("statewide.js is not here"));
+    document.head.append(sc);
+  });
+  return swLoading;
+}
+let swLayer = null;
+function drawStatewide() {
+  if (swLayer) map.removeLayer(swLayer);
+  swLayer = null;
+  if (!swData || !state.sw.size) return;
+  swLayer = L.layerGroup();
+  for (const p of swData.places) {
+    if (!state.sw.has(p.kind)) continue;
+    const link = p.lookup && p.lookup.startsWith("https://www.google.com/maps/") ? `<br><a href="${esc(p.lookup)}" target="_blank" rel="noopener noreferrer">Check hours and open or closed on Google Maps</a>` : "<br>No name to look up on Google Maps";
+    L.circleMarker([p.lat, p.lon], { radius: 5, color: "#fff", weight: 1, fillColor: D.kinds[p.kind].color, fillOpacity: 0.95 })
+      .bindPopup(`<div class="pop"><b>${esc(p.name ?? "No name on the map")}</b>${esc(p.kindLabel)}<br>${p.address ? esc(p.address) + "<br>" : ""}Hours: ${p.hours ? esc(p.hours) + " (from the map, may be out of date)" : "not listed on the map"}${link}<br><small>OpenStreetMap, volunteer-edited: a place may have closed. Open or closed now is not known here.</small></div>`, { maxHeight: 280 })
+      .addTo(swLayer);
+  }
+  swLayer.addTo(map);
+}
+for (const k of SW_KINDS) {
+  if (!D.kinds[k]) continue;
+  const lab = document.createElement("label");
+  lab.innerHTML = `<span class="dot" style="background:${D.kinds[k].color}"></span><input type="checkbox" data-sw="${k}"> ${esc(D.kinds[k].label)} <small data-sw-count="${k}"></small>`;
+  $("statewide").append(lab);
+}
+document.querySelectorAll("[data-sw]").forEach((c) => c.addEventListener("change", async () => {
+  c.checked ? state.sw.add(c.dataset.sw) : state.sw.delete(c.dataset.sw);
+  try {
+    await loadStatewide();
+    for (const x of document.querySelectorAll("[data-sw-count]")) x.textContent = swData.places.filter((p) => p.kind === x.dataset.swCount).length;
+    $("sw-note").textContent = `${swData.places.length} places across the state, from the map as of ${swData.built}. Volunteer-edited: places may be missing, moved or closed.`;
+  } catch (e) {
+    c.checked = false;
+    state.sw.delete(c.dataset.sw);
+    $("sw-note").textContent = "The statewide places are not included in this copy of the page.";
+  }
+  redraw();
+}));
 
 // Walking paths
 let walkLayer = null;
@@ -118,7 +169,7 @@ function drawWalking() {
   }).addTo(map);
 }
 
-function redraw() { drawRoutes(); drawDots(); drawNear(); drawWalking(); }
+function redraw() { drawRoutes(); drawDots(); drawNear(); drawWalking(); drawStatewide(); }
 
 // Everything about one route
 function routePanel(group) {

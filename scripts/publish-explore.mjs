@@ -4,7 +4,7 @@
 // Nothing is uploaded by this script. See docs/explore-tutorial.md.
 import { copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { withForkNote, withoutDownload } from "../lib/publish-explore.mjs";
+import { withForkNote, withoutDownload, withoutStatewide } from "../lib/publish-explore.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const out = process.argv[2];
@@ -18,6 +18,8 @@ const packages = existsSync(`${root}qgis/qfield`) ? readdirSync(`${root}qgis/qfi
 let html = withForkNote(readFileSync(`${root}explore/index.html`, "utf8"));
 if (packages.length) copyFileSync(`${root}qgis/qfield/${packages.at(-1)}`, `${out}/mardi-gras-nola.zip`);
 else html = withoutDownload(html);
+if (existsSync(`${root}explore/statewide.js`)) copyFileSync(`${root}explore/statewide.js`, `${out}/statewide.js`);
+else html = withoutStatewide(html);
 writeFileSync(`${out}/index.html`, html);
 writeFileSync(`${out}/.nojekyll`, "");
 console.log(`wrote ${out}: index.html, app.js, style.css, data.js, vendor/leaflet, .nojekyll${packages.length ? ", mardi-gras-nola.zip (" + packages.at(-1) + ")" : " (no QField package: download section left out)"}`);

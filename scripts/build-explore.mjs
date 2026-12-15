@@ -29,3 +29,11 @@ const data = {
 };
 writeFileSync(`${root}explore/data.js`, `window.EXPLORE = ${JSON.stringify(data)};\n`);
 console.log(`explore/data.js: ${data.regions.features.length} regions, ${data.routes.features.length} routes, ${data.parades.features.length} parades, ${data.nearby.features.length} places, ${data.walking.features.length} walking paths, ${paradeRoutes.length} parade routes`);
+
+// Places across the whole state are a separate file the page loads only when a person ticks one of them.
+if (existsSync(`${root}qgis/layers/statewide.geojson`)) {
+  const sw = read("statewide");
+  const rows = sw.features.map((f) => ({ ...f.properties, lon: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }));
+  writeFileSync(`${root}explore/statewide.js`, `window.EXPLORE_STATEWIDE = ${JSON.stringify({ built: data.built, places: rows })};\n`);
+  console.log(`explore/statewide.js: ${rows.length} places across the state`);
+}
