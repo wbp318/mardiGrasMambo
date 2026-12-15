@@ -36,12 +36,12 @@ test("a point is assigned to the first region box that holds it, or to none", ()
 });
 
 test("places added by hand join the layer with their own source and note, and a place the map already has is not doubled", () => {
-  const osm = statewideLayer([{ type: "node", id: 1, lat: 32.8, lon: -91.3, tags: { amenity: "bar", name: "Sweet Peas" } }]);
+  const osm = statewideLayer([{ type: "node", id: 1, lat: 32.8, lon: -91.3, tags: { amenity: "bar", name: "Corner Tavern" } }]);
   const hand = { features: [
-    { type: "Feature", properties: { kind: "bar", name: "Sweet Peas", source: "hand", note: "by hand" }, geometry: { type: "Point", coordinates: [-91.30005, 32.80005] } },
+    { type: "Feature", properties: { kind: "bar", name: "Corner Tavern", source: "hand", note: "by hand" }, geometry: { type: "Point", coordinates: [-91.30005, 32.80005] } },
     { type: "Feature", properties: { kind: "bar", name: "Other Bar", source: "hand", note: "by hand" }, geometry: { type: "Point", coordinates: [-91.4, 32.9] } },
   ] };
   const l = withByHand(osm, hand);
-  assert.deepEqual(l.features.map((f) => `${f.properties.name}:${f.properties.source}`), ["Other Bar:hand", "Sweet Peas:osm"]);
+  assert.deepEqual(l.features.map((f) => `${f.properties.name}:${f.properties.source}`), ["Other Bar:hand", "Corner Tavern:osm"]);
   assert.equal(osm.features[0].properties.source, "osm");
 });
