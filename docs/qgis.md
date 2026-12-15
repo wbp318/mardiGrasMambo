@@ -10,7 +10,7 @@ node scripts/qgis.mjs project                # export, then build qgis/mardi-gra
 node scripts/qgis.mjs check                  # export, then check the layers with QGIS's geometry engine
 node scripts/qgis.mjs render <west,south,east,north> <out.png>   # draw the project over the street map
 node scripts/qgis.mjs package                # write qgis/mobile/: a GeoPackage, a GPX and a KML for a phone
-node scripts/qgis.mjs qfield                 # package, then qgis/qfield/mardi-gras-nola-v6.zip: a project that works with no signal
+node scripts/qgis.mjs qfield                 # package, then qgis/qfield/mardi-gras-nola-v7.zip: a project that works with no signal
 node scripts/nearby-places.mjs all           # places near every traced route (see docs/qgis-and-phone-plan.md)
 node scripts/offline-basemap.mjs             # streets, parks and water around the routes, for the offline project
 node scripts/walking-links.mjs                # walking paths from parking, stops and restrooms to each route (needs the two steps above)
@@ -68,19 +68,20 @@ A new region needs a `bbox` in its `region.json` that does not overlap another r
 
 ## The offline phone project (QField)
 
-`node scripts/qgis.mjs qfield` writes `qgis/qfield/mardi-gras-nola-v6.zip`. It holds one QGIS project and one GeoPackage with the regions, traced routes, parades, places near the routes and a street map (streets, streetcar lines, parks, water) cut from OpenStreetMap data around the routes. It needs no signal. The street map is built from data, not downloaded tiles, because OpenStreetMap's tile servers do not allow pre-fetching tiles for offline use.
+`node scripts/qgis.mjs qfield` writes `qgis/qfield/mardi-gras-nola-v7.zip`. It holds one QGIS project and one GeoPackage with the regions, traced routes, parades, places near the routes and a street map (streets, streetcar lines, parks, water) cut from OpenStreetMap data around the routes. It needs no signal. The street map is built from data, not downloaded tiles, because OpenStreetMap's tile servers do not allow pre-fetching tiles for offline use.
 
 To test on an iPhone: get the zip onto the phone (AirDrop from a Mac, iCloud Drive, a cloud drive or email to yourself), then in QField choose the open or import option and pick the zip. Read `docs/explore-tutorial.md` for what each layer means. Rivers drawn as relations (the Mississippi) are not in the street map yet.
 
 ### What the phone project does
 
-- **Opens on New Orleans**, not the whole Gulf. The Start here bookmark returns to it. The project has a new name each version (`mardi-gras-nola-v6`) because QField remembers a project's view by name; delete the older project in QField when you load a new one.
+- **Opens on New Orleans**, not the whole Gulf. The Start here bookmark returns to it. The project has a new name each version (`mardi-gras-nola-v7`) because QField remembers a project's view by name; delete the older project in QField when you load a new one.
 - **An online street map underneath**, drawn only for the view on screen and only with signal. With no signal it is blank at region scale and the offline streets take over once zoomed in.
 - **Scale-aware layers.** Regions and parade dots show at every scale. Routes appear at about 1:400,000 and closer, streets and parks at 1:80,000, places near routes at 1:40,000, with labels only when zoomed in. Parade dots cluster into counted bubbles when zoomed out.
 - **A tap shows a short card**, not a data table: readable field names, no internal codes, a When line and a How sure line for parades, a note on where places come from.
 - **Parade routes.** Each parade with a traced route has its line drawn, colored by how sure its date is (green Confirmed, blue Reported, gray Expected). Tap a line for the parade, the date and time, how sure, and the route's length. A parade's dot sits at the start of its route, so dots spread out along the streets. Tap a dot for the same card.
 - **Getting there.** Dashed dark lines are walking paths along streets from the nearest parking, streetcar or bus stop and restroom to the route, and from the route's end to a stop, with the minutes at 3 miles an hour. They keep off the parade route itself. They are estimates along streets the map lists, not checked on the ground. The Getting there theme shows them.
 - **Restrooms** come from OpenStreetMap (volunteer-edited), not from a city's own page, so they are leads on the fork. The project's own rule for the real page is restrooms only where a city posts them.
+- **No NULL on a card.** Every line on a card says something: a parade with no time says `time not posted yet`, a place with no name on the map says `No name on the map`, and a route with no trace says why. Checked across every parade, parade route, place and walking path.
 - **Taps stay clean.** Only parades, parade routes, places near routes and walking paths answer a tap. The regions, streets, parks, water and online map do not, because QField highlights every layer under the finger and a region box would paint the whole screen yellow.
 - **Bookmarks** for the start and every region (QField draws each bookmark as a pin, so routes are found with the search button instead).
 - **Map themes**, one tap each: Everything, Routes only, Parades only, Walking plan (restrooms, parking, pharmacies, medical, streetcar and bus stops) and Drinks and fuel.
