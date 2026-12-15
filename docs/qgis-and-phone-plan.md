@@ -59,7 +59,7 @@ Steps, in order:
 2. **Reported to Confirmed.** Where an organizer's, city's or transit authority's own page posts the time and date, move the run to Confirmed.
 3. **Expected to dated.** For the 104 Expected parades showing last season's usual time, replace it with the 2027 time as organizers post it. The late-December pass (issue 18, after the lists publish around 12-26) is the big one.
 4. **Source watch.** Teach `scripts/watch-sources.mjs` to flag a changed time on a source page, not only a changed date. It already misses dates written like "06 Feb" and does not press "Load More"; fix those too.
-5. **Say it plainly in every view.** On the phone and the web map, show "time not posted yet" instead of NULL, and "usually 6:00 pm" for an Expected parade so last season's time is not read as 2027's. Done in the phone project v6 and the explore map.
+5. **Say it plainly in every view.** On the phone and the web map, show "time not posted yet" instead of NULL, and "usually 18:00" for an Expected parade (times in 24-hour form, like 14:00) so last season's time is not read as 2027's. Done in the phone project v6 and the explore map.
 6. **Count it.** After each pass, print how many parades have a time, by certainty, so progress is a number.
 
 Rules these steps keep: no fact without a cited page; a time with no cited page stays null; Confirmed only from an organizer, city or transit authority page; no people's names; feet and miles only.

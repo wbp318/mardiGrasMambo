@@ -243,7 +243,7 @@ if parade_routes:
     card(parade_routes, '"name"',
          {"name": "Parade", "place": "Town", "miles": "Route miles", "review": "Route reviewed?", "directionKnown": "Direction known", "date": "Date", "time": "Time", "evidence": "How sure"},
          ["id", "group", "date", "time"],
-         [("When", "coalesce(\"date\", 'no date yet') || CASE WHEN \"time\" IS NULL THEN ', time not posted yet' WHEN \"evidence\" = 'expected' THEN ', usually ' || lower(format_date(\"time\", 'h:mm AP')) ELSE ', ' || lower(format_date(\"time\", 'h:mm AP')) END"),
+         [("When", "coalesce(\"date\", 'no date yet') || CASE WHEN \"time\" IS NULL THEN ', time not posted yet' WHEN \"evidence\" = 'expected' THEN ', usually ' || format_date(\"time\", 'HH:mm') ELSE ', ' || format_date(\"time\", 'HH:mm') END"),
           ("Sure", "CASE \"evidence\" WHEN 'confirmed' THEN 'Confirmed on a page the organizer, city or transit authority runs' "
                    "WHEN 'reported' THEN 'Reported by tourism or news, not yet by the organizer' ELSE 'Expected: no date posted yet, so this is the usual slot' END")])
     order.append(parade_routes)
@@ -270,7 +270,7 @@ if parades:
          {"name": "Parade", "place": "Town", "date": "Date", "time": "Time", "evidence": "How sure", "counties": "County or parish", "routeStatus": "Route"},
          ["id", "region", "state", "tags", "group", "atRouteStart", "date", "time"],
          [("Route line", "CASE WHEN \"group\" IS NOT NULL AND \"atRouteStart\" THEN 'Its route is drawn on the map from this dot' ELSE 'No traced route yet' END"),
-          ("When", "coalesce(\"date\", 'no date yet') || CASE WHEN \"time\" IS NULL THEN ', time not posted yet' WHEN \"evidence\" = 'expected' THEN ', usually ' || lower(format_date(\"time\", 'h:mm AP')) ELSE ', ' || lower(format_date(\"time\", 'h:mm AP')) END"),
+          ("When", "coalesce(\"date\", 'no date yet') || CASE WHEN \"time\" IS NULL THEN ', time not posted yet' WHEN \"evidence\" = 'expected' THEN ', usually ' || format_date(\"time\", 'HH:mm') ELSE ', ' || format_date(\"time\", 'HH:mm') END"),
           ("Sure", "CASE \"evidence\" WHEN 'confirmed' THEN 'Confirmed on a page the organizer, city or transit authority runs' "
                    "WHEN 'reported' THEN 'Reported by tourism or news, not yet by the organizer' ELSE 'Expected: no date posted yet, so this is the usual slot' END")])
     order.append(parades)
