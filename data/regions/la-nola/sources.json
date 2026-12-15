@@ -120,6 +120,144 @@
       "kind": "city",
       "url": "https://www.gretnala.com/departments/tourism/mardi-gras-in-gretna/",
       "publisher": "city-of-gretna"
+    },
+    "krewe-of-joan-of-arc-2027": {
+      "name": "Krewe of Joan of Arc, own page (2027)",
+      "kind": "organiser",
+      "url": "https://joanofarcparade.org/who-we-are/parade-route/",
+      "publisher": "krewe-of-joan-of-arc"
+    },
+    "funky-uptown-krewe-2027": {
+      "name": "Funky Uptown Krewe, own page (2027)",
+      "kind": "organiser",
+      "url": "https://www.funkyuptownkrewe.com/",
+      "publisher": "funky-uptown-krewe"
+    },
+    "krewe-of-chewbacchus-2027": {
+      "name": "Krewe of Chewbacchus, own page (2027)",
+      "kind": "organiser",
+      "url": "https://chewbacchus.org/",
+      "publisher": "krewe-of-chewbacchus"
+    },
+    "krewedelusion-2027": {
+      "name": "Krewedelusion, own page (2027)",
+      "kind": "organiser",
+      "url": "https://www.krewedelusion.net/",
+      "publisher": "krewedelusion"
+    },
+    "krewe-of-oshun-2027": {
+      "name": "Krewe of Oshun, own page (2027)",
+      "kind": "organiser",
+      "url": "https://www.kreweofoshun.com/",
+      "publisher": "krewe-of-oshun"
+    },
+    "krewe-of-cleopatra-2027": {
+      "name": "Krewe of Cleopatra, own page (2027)",
+      "kind": "organiser",
+      "url": "https://kreweofcleopatra.org/",
+      "publisher": "krewe-of-cleopatra"
+    },
+    "krewe-of-pontchartrain-2027": {
+      "name": "Krewe of Pontchartrain, own page (2027)",
+      "kind": "organiser",
+      "url": "https://www.kofp.com/parade/",
+      "publisher": "krewe-of-pontchartrain"
+    },
+    "krewe-of-pygmalion-2027": {
+      "name": "Krewe of Pygmalion, own page (2027)",
+      "kind": "organiser",
+      "url": "https://www.kreweofpygmalion.org/event/27th-parade-and-pygmalion-fest/",
+      "publisher": "krewe-of-pygmalion"
+    },
+    "mystic-krewe-of-femme-fatale-2027": {
+      "name": "Mystic Krewe of Femme Fatale, own page (2027)",
+      "kind": "organiser",
+      "url": "https://www.mkfemmefatale.org/parade",
+      "publisher": "mystic-krewe-of-femme-fatale"
+    },
+    "mystic-krewe-of-barkus-2027": {
+      "name": "Mystic Krewe of Barkus, own page (2027)",
+      "kind": "organiser",
+      "url": "https://kreweofbarkus.org/",
+      "publisher": "mystic-krewe-of-barkus"
+    },
+    "krewe-of-muses-2027": {
+      "name": "Krewe of Muses, own page (2027)",
+      "kind": "organiser",
+      "url": "https://kreweofmuses.org/event/muses-2027-parade/",
+      "publisher": "krewe-of-muses"
+    },
+    "mystic-krewe-of-hermes-2027": {
+      "name": "Mystic Krewe of Hermes, own page (2027)",
+      "kind": "organiser",
+      "url": "https://www.mystickreweofhermes.com/",
+      "publisher": "mystic-krewe-of-hermes"
+    },
+    "krewe-of-tucks-2027": {
+      "name": "Krewe of Tucks, own page (2027)",
+      "kind": "organiser",
+      "url": "https://www.kreweoftucks.com/",
+      "publisher": "krewe-of-tucks"
+    },
+    "krewe-of-okeanos-2027": {
+      "name": "Krewe of Okeanos, own page (2027)",
+      "kind": "organiser",
+      "url": "https://www.kreweofokeanos.org/",
+      "publisher": "krewe-of-okeanos"
+    },
+    "krewe-of-orpheus-2027": {
+      "name": "Krewe of Orpheus, own page (2027)",
+      "kind": "organiser",
+      "url": "https://www.kreweoforpheus.com/parade",
+      "publisher": "krewe-of-orpheus"
+    },
+    "legion-of-mars-2027": {
+      "name": "Legion of Mars, own page (2027)",
+      "kind": "organiser",
+      "url": "https://legionofmars.com/",
+      "publisher": "legion-of-mars"
+    },
+    "krewe-of-freret-2027": {
+      "name": "Krewe of Freret, own page (2027)",
+      "kind": "organiser",
+      "url": "https://kreweoffreret.org/",
+      "publisher": "krewe-of-freret"
+    },
+    "krewe-of-carrollton-2027": {
+      "name": "Krewe of Carrollton, own page (2027)",
+      "kind": "organiser",
+      "url": "https://kreweofcarrollton.org/",
+      "publisher": "krewe-of-carrollton"
+    },
+    "krewe-of-bosom-buddies-2027": {
+      "name": "Krewe of Bosom Buddies, own page (2027)",
+      "kind": "organiser",
+      "url": "https://bosombuddiesnola.org/",
+      "publisher": "krewe-of-bosom-buddies"
+    },
+    "krewe-of-endymion-2027": {
+      "name": "Krewe of Endymion, own page (2027)",
+      "kind": "organiser",
+      "url": "https://endymion.org/",
+      "publisher": "krewe-of-endymion"
+    },
+    "krewe-of-mid-city-2027": {
+      "name": "Krewe of Mid-City, own page (2027)",
+      "kind": "organiser",
+      "url": "https://www.krewemidcity.com/parade-route",
+      "publisher": "krewe-of-mid-city"
+    },
+    "krewe-of-bacchus-2027": {
+      "name": "Krewe of Bacchus, own page (2027)",
+      "kind": "organiser",
+      "url": "https://kreweofbacchus.org/",
+      "publisher": "krewe-of-bacchus"
+    },
+    "krewe-of-nomtoc-2027": {
+      "name": "Krewe of NOMTOC, own page (2027)",
+      "kind": "organiser",
+      "url": "https://www.nomtoc.com/",
+      "publisher": "krewe-of-nomtoc"
     }
   }
 }

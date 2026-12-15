@@ -1108,6 +1108,11 @@
     },
     {
       "kind": "publisher",
+      "id": "funky-uptown-krewe",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
       "id": "gazebo-gazette",
       "appeared": "2026-11-23"
     },
@@ -1153,13 +1158,48 @@
     },
     {
       "kind": "publisher",
+      "id": "krewe-of-bacchus",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-bosom-buddies",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-carrollton",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
       "id": "krewe-of-centaur",
       "appeared": "2026-12-14"
     },
     {
       "kind": "publisher",
+      "id": "krewe-of-chewbacchus",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-cleopatra",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
       "id": "krewe-of-comogo",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-endymion",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-freret",
+      "appeared": "2026-12-15"
     },
     {
       "kind": "publisher",
@@ -1178,6 +1218,21 @@
     },
     {
       "kind": "publisher",
+      "id": "krewe-of-joan-of-arc",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-mid-city",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-muses",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
       "id": "krewe-of-neptune",
       "appeared": "2026-11-23"
     },
@@ -1188,8 +1243,38 @@
     },
     {
       "kind": "publisher",
+      "id": "krewe-of-nomtoc",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-okeanos",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
       "id": "krewe-of-orion",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-orpheus",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-oshun",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-pontchartrain",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-pygmalion",
+      "appeared": "2026-12-15"
     },
     {
       "kind": "publisher",
@@ -1205,6 +1290,21 @@
       "kind": "publisher",
       "id": "krewe-of-southdowns",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-tucks",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewedelusion",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "legion-of-mars",
+      "appeared": "2026-12-15"
     },
     {
       "kind": "publisher",
@@ -1225,6 +1325,21 @@
       "kind": "publisher",
       "id": "monroe-west-monroe-cvb",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "publisher",
+      "id": "mystic-krewe-of-barkus",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "mystic-krewe-of-femme-fatale",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "mystic-krewe-of-hermes",
+      "appeared": "2026-12-15"
     },
     {
       "kind": "publisher",
@@ -3068,6 +3183,11 @@
     },
     {
       "kind": "source",
+      "id": "funky-uptown-krewe-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
       "id": "gazebo-kids-2025",
       "appeared": "2026-11-23"
     },
@@ -3163,8 +3283,103 @@
     },
     {
       "kind": "source",
+      "id": "krewe-of-bacchus-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-bosom-buddies-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-carrollton-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-chewbacchus-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-cleopatra-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-endymion-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-freret-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-joan-of-arc-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-mid-city-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-muses-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-nomtoc-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-okeanos-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-orpheus-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-oshun-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-pontchartrain-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-pygmalion-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-tucks-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "krewedelusion-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
       "id": "lafayette-2026",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "source",
+      "id": "legion-of-mars-2027",
+      "appeared": "2026-12-15"
     },
     {
       "kind": "source",
@@ -3275,6 +3490,21 @@
       "kind": "source",
       "id": "mutts-2027",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "source",
+      "id": "mystic-krewe-of-barkus-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "mystic-krewe-of-femme-fatale-2027",
+      "appeared": "2026-12-15"
+    },
+    {
+      "kind": "source",
+      "id": "mystic-krewe-of-hermes-2027",
+      "appeared": "2026-12-15"
     },
     {
       "kind": "source",
