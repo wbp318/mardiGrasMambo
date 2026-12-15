@@ -16,5 +16,5 @@ test("a page with no head or title is an error, not a silent skip", () => {
 
 test("the note says it is unofficial and names no one", () => {
   assert.match(FORK_NOTE, /Unofficial/);
-  assert.equal(FORK_NOTE.includes("—"), false);
+  assert.equal(FORK_NOTE.includes(String.fromCharCode(8212)), false);
 });
