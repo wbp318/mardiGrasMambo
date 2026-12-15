@@ -11,7 +11,7 @@ const EV = {
 };
 const RANK = { confirmed: 0, reported: 1, expected: 2 };
 const START = [[29.915, -90.12], [29.975, -90.045]]; // New Orleans, Uptown to the Quarter
-const state = { sw: new Set(), route: null, feet: 500, ev: new Set(Object.keys(EV)), kinds: new Set(), dots: true, routes: true, walking: false, regions: true };
+const state = { sw: new Set(), route: null, feet: 1500, ev: new Set(Object.keys(EV)), kinds: new Set(), dots: true, routes: true, walking: false, regions: true };
 
 const map = L.map("map", { preferCanvas: true }).fitBounds(START);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);

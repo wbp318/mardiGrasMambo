@@ -19,6 +19,10 @@ Parades get moved and rained out, so every parade links its own source: check it
 
 **Status: live at [mardigrasmambo.app](https://mardigrasmambo.app/) since Thu, Dec 10, 2026, ahead of the first parade of the 2027 season (expected Sat, Jan 2, 2027).** Routes and dates are still being checked on the ground; every one is labeled with its source and how sure it is.
 
+## About this fork
+
+This copy is a fork, an unofficial experiment, not the live site. It adds Louisiana parades outside New Orleans, QGIS tooling for checking routes, an offline QField phone project, a layered explore map (live on the fork's GitHub Pages) and a QGIS plugin. Most of it is not proposed upstream. [docs/fork-guide.md](docs/fork-guide.md) is the one-page map, and [docs/qgis-and-phone-plan.md](docs/qgis-and-phone-plan.md) says what is done, what is not and what has been sent upstream.
+
 ## The problem
 
 Parade facts are scattered: krewe pages, city notices, news lists, transit alerts. They disagree with each other. Then, on the route, the phone network sags under the crowd at the exact moment you need it.
