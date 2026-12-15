@@ -1,43 +1,48 @@
 # QGIS, the explore map and the phone project: plan (fork only)
 
-Everything here is on the fork. Nothing is proposed upstream. The maintainer decides later what, if anything, he takes. Anything that might go upstream follows `CONTRIBUTING.md`: every fact cites a page, no people's names, feet and miles only, no em dashes.
+Everything here is on the fork. The only things sent upstream or to others are listed under "Upstream and others" below. The maintainer decides what, if anything, he takes. Anything that might go upstream follows `CONTRIBUTING.md`: every fact cites a page, no people's names, feet and miles only, no em dashes. `docs/fork-guide.md` is the one-page map of how it all fits.
 
-## Status
+## Status (2026-12-15)
 
 | Piece | State |
 |---|---|
-| Places near routes (bars, liquor, gas, restrooms, parking, pharmacies, medical, transit) | Done: `scripts/nearby-places.mjs`, all 55 traced routes, 1,182 places |
-| Explore web map with layer switches and a route filter | Done: `explore/`, build with `scripts/build-explore.mjs` |
-| Tutorial | Done: `docs/explore-tutorial.md` |
-| QGIS plugin, Mardi Gras Tools (nearby places, track vs route) | Built: `qgis/plugin/`, docs in `docs/qgis-plugin.md` |
-| Parade route lines, parades at route start, walking paths ("Getting there") | Built: `scripts/walking-links.mjs`, `lib/walking.mjs` |
-| Offline street map (own streets, parks, water) | In progress: `scripts/offline-basemap.mjs` |
-| QField project package for iPhone | In progress: `node scripts/qgis.mjs qfield` |
-| Mississippi Coast routes | Included (22 routes) |
-| The four traced Louisiana routes | Included, linked to their parades |
+| Places near the routes: 14 kinds, 1,511 places near 55 traced routes (22 Mississippi Coast, 18 New Orleans area, 11 Mobile area, 4 Louisiana) | Done: `scripts/nearby-places.mjs` |
+| Statewide places across Louisiana (618: bars, liquor, clubs, smoke shops, dispensaries) | Done: `scripts/statewide-places.mjs` |
+| Parade route lines, parades at route start, walking paths ("Getting there", 151 paths) | Done: `scripts/walking-links.mjs`, `lib/walking.mjs` |
+| Offline street map (27,084 streets, parks, water, streetcar lines) | Done: `scripts/offline-basemap.mjs` |
+| Offline QField project, tested on an iPhone | Done: `node scripts/qgis.mjs qfield`, checked by `qfield-check` |
+| Explore web map, public on the fork's GitHub Pages | Done: `explore/`, `scripts/build-explore.mjs`, `scripts/publish-explore.mjs` |
+| QGIS plugin, Mardi Gras Tools (nearby places, track vs route) | Done: `qgis/plugin/`, `docs/qgis-plugin.md` |
+| New Orleans start times read from the krewes' own pages | Done for 15 parades; see "Times" |
+| Android steps for the QField download | Written from QField's documentation, not tested |
+| GPS track layer and field notes layer in QField | Not built (see below) |
 
-## Phone project (items 1 to 4 done on 2026-12-15, to test on a real phone)
+## Phone project (items 1 to 4 done and tested on an iPhone, 2026-12-15)
 
 1. **Tap-to-read popups.** A card per parade (name, town, date, time, how sure) and per place (kind, feet from the route, volunteer-edited note), instead of a raw attribute table.
-2. **Bookmarks and map themes.** One-tap jumps to every region and route. Themes: Routes only, Parades only, Walking plan (restrooms, parking, streetcar stops), Everything.
-3. **Offline map tuning.** Bigger street labels, a lighter daylight look, labels only when zoomed in, a legend.
-4. **Cleaner look.** Larger tap targets, route labels by scale, a short on-phone guide.
+2. **Bookmarks and map themes.** One-tap jumps to the start and every region (routes are found with QField's search, because QField draws each bookmark as a pin). Ten themes, from Everything to Statewide clubs, smoke shops, dispensaries.
+3. **Offline map tuning.** Smaller symbols and labels for a phone's density, layers that appear only at scales where they read, an online street map underneath for signal, labels only when zoomed in.
+4. **Cleaner look.** Only parades, routes, places and paths answer a tap; cards with readable fields and no NULL; the project opens on New Orleans.
 
 Then, after a test on a real phone:
 
 5. **GPS track layer.** Record a walk and compare it with the traced line.
 6. **Field notes layer.** A pin form with a photo and a note, synced back to QGIS. Notes are leads, not facts.
 
-## QGIS features, later
+## QGIS features, done and later
 
+Done:
+- **Track-vs-trace check**, in the plugin (`qgis/plugin/`), tested in QGIS.
+- **Walking time from parking**, as the "Getting there" paths.
+- **A QGIS plugin**, Mardi Gras Tools.
+
+Later:
 - **Route sheets (Atlas).** One PDF page per route: the map, date and time, how sure, the cited source, nearby services.
-- **Track-vs-trace check.** A script that scores a recorded GPS track against a traced line and lists where it drifts. A person still decides when a route is reviewed.
-- **Walking time from parking.** Shortest walking paths over our street layer, shaded on the map.
 - **Season timeline.** QGIS's Temporal Controller, and a matching date slider on the web map.
 - **Clash finder.** Routes close together on the same day and time.
 - **Own offline map tiles.** Render our streets to MBTiles so QField has a full offline basemap, with no use of OpenStreetMap's tile servers.
-- **A QGIS plugin** with buttons for check routes, find nearby places and export the web map.
 - **Accessibility layer** from OpenStreetMap tags. Patchy, so a lead only.
+- **A hand-made list of places** for what OpenStreetMap lacks (for example Bourbon Street clubs): a name, a place found by a public address search, each marked as added by hand.
 
 ## Times: fill in as many as possible
 
@@ -83,13 +88,18 @@ Added 2026-12-15: smoke shops, dispensaries, gentlemen's clubs, jazz clubs, come
 - The web page offers the project as a download ("Use it with no signal"), so a person can get the file from the page and open it in QField.
 - To test: put the phone in airplane mode and open the project.
 
-## Upstream (BirchDesignLab/mardiGrasMambo)
+## Upstream and others
 
-Nothing in this section has been sent. The upstream contribution rules say: for a new feature, open an issue first; one change per pull request. The maintainer's page (mardigrasmambo.app) is an installable offline-first site. So a single "big" pull request of everything here would not fit. What could go, one at a time and each after an idea issue where it is a feature:
+The upstream contribution rules say: for a new feature, open an issue first; one change per pull request. The maintainer's page (mardigrasmambo.app) is an installable offline-first site, so one "big" pull request of everything here would not fit. Sent so far, each at the owner's request:
 
-- Already open: the QGIS tooling (#274) and the Louisiana data (#279, idea issue #278).
-- Possible later, each its own issue and PR: the traced Louisiana routes (after the map release), a "download the offline project" idea, the walking paths between a route and parking or a stop.
-- Not a fit as is: places from OpenStreetMap (bars, smoke shops, dispensaries, clubs, restaurants), because the site's rule is nothing guessed and restrooms only where a city posts them, and a place's name may be a person's name. These stay on the fork.
+- **Upstream pull requests:** the QGIS tooling (#274) and the Louisiana data (#279, idea issue #278). Neither has had a reply.
+- **Upstream idea issue #281:** an optional places-near-the-route layer, stating where it conflicts with the rules (nothing guessed, no person's name, no dependency, no paid service). One later comment corrected the counts and described the statewide layer. No reply yet.
+- **QGIS project issue 68619:** a Processing algorithm to compare a GPS track with a reference line. No reply yet.
+- **A thank-you issue** on the repository of the site whose public API was used for a read-only cross-check (all 46 matched dates agreed, 28 of 30 routes agreed within 150 feet). None of that site's data is stored here.
+
+Possible later, each its own issue and pull request: the traced Louisiana routes (after the map release), a "download the offline project" idea, the walking paths between a route and parking or a stop.
+
+Not a fit as is: places from OpenStreetMap (bars, smoke shops, dispensaries, clubs, restaurants), because the site's rule is nothing guessed and restrooms only where a city posts them, and a place's name may be a person's name. These stay on the fork.
 
 ## Statewide places (added 2026-12-15)
 
@@ -104,11 +114,15 @@ Gentlemen's clubs, jazz and comedy clubs, bars, liquor stores, smoke shops and d
 
 - OpenStreetMap data carries its credit and license (Open Database License) in every output.
 - OpenStreetMap's tile servers are never used to pre-fetch tiles for offline use. The offline map is built from OpenStreetMap data.
-- Places are leads, not facts: volunteer-edited, no hours.
+- Places are leads, not facts: volunteer-edited; hours only where a volunteer typed them into the map; a Google Maps link for live status.
 - Place names are not added to the project's data files.
 - Check each city's rules on glass and to-go drinks before any public page mentions them.
+- Another site's list is a lead, never a source. A time counts only when the parade's own page states a 2027 date and time.
+- Before anything is published, scan the files, including inside a zip, for the user's name, login, email and local paths.
 
 ## Open questions
 
-- Whether the maintainer would want any of this on the real site, and if so which layer (an idea issue first, upstream).
+- Whether the maintainer wants any of the places layer on the real site, and if so which piece (issue #281 asks).
+- Whether QGIS wants a track-versus-line algorithm in core (issue 68619 asks), or the plugin stays a plugin.
 - Whether the field notes layer needs a place to sync other than a person's own files.
+- Whether to publish the plugin on the official QGIS plugin site (it needs a free account the owner would create).

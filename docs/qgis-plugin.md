@@ -4,7 +4,7 @@ Two Processing algorithms for checking a parade route drawn as a line. They live
 
 | Algorithm | What it does |
 |---|---|
-| **Nearby places along a route** | Asks OpenStreetMap for bars, liquor stores, gas stations, restrooms, parking, pharmacies, medical places, transit stops, restaurants, jazz and comedy clubs, gentlemen's clubs, smoke shops and dispensaries within a distance of the route (feet), with each place's hours if the map has them, its address and a Google Maps link and returns them as points, nearest first. |
+| **Nearby places along a route** | Asks OpenStreetMap for places within a distance of the route (in feet) and returns them as points, nearest first. 14 kinds: bars, liquor stores, gas stations, restrooms, parking, pharmacies, medical places, transit stops, restaurants, jazz and comedy clubs, gentlemen's clubs, smoke shops and dispensaries. Each point carries its hours if the map has them, its address and a Google Maps link. Eight are ticked by default (drinks and fuel, and services); the food and nightlife kinds and the smoke and cannabis kinds are unticked until chosen. |
 | **Compare a GPS track with a route** | Says how much of a recorded track stays within a tolerance of the traced route, how much of the route the track covers, and the farthest it strays. The output is the stretches that drift, to read against the sources. |
 
 Both appear in the Processing Toolbox under **Mardi Gras Tools > Route checks**, so they also work in the Graphical Modeler and from Python (`processing.run("mardigras:comparetrack", ...)`).
@@ -27,7 +27,7 @@ A person still decides whether a route is right. These tools find places to look
 ## Test
 
 ```sh
-node scripts/build-plugin.mjs test       # pure-Python tests of the maths, no QGIS needed
+node scripts/build-plugin.mjs test       # pure-Python tests of the maths and the kinds, no QGIS needed
 node scripts/qgis.mjs plugin-test        # runs both algorithms inside QGIS with no network
 ```
 
@@ -39,3 +39,5 @@ The second test builds a track from a real route (nudged about 30 feet, with a 6
 - Places are leads, not facts: volunteer-edited, no hours, a place may have closed.
 - Only a box (four numbers) around the route is sent to the map service.
 - Feet and miles only.
+
+The plugin keeps its own copy of the kinds of place (plain Python, no shared code with the web page and phone project). `tests/plugin-kinds.test.mjs` fails if its kinds, order, labels or groups ever differ from `lib/nearby-places.mjs`.
