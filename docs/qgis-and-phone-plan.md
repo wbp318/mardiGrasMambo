@@ -14,7 +14,7 @@ Everything here is on the fork. Nothing is proposed upstream. The maintainer dec
 | Mississippi Coast routes | Included (22 routes) |
 | The four traced Louisiana routes | Included, linked to their parades |
 
-## Phone project, next (in this order)
+## Phone project (items 1 to 4 done on 2026-12-15, to test on a real phone)
 
 1. **Tap-to-read popups.** A card per parade (name, town, date, time, how sure) and per place (kind, feet from the route, volunteer-edited note), instead of a raw attribute table.
 2. **Bookmarks and map themes.** One-tap jumps to every region and route. Themes: Routes only, Parades only, Walking plan (restrooms, parking, streetcar stops), Everything.
