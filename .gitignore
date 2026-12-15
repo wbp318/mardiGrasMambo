@@ -69,3 +69,5 @@ qgis/*.qgs
 qgis/mobile/
 qgis/qfield/
 explore/data.js
+__pycache__/
+*.pyc
