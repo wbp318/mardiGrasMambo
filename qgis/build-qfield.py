@@ -57,9 +57,9 @@ def load(name, title):
 
 def categories(field, table, symbol):
     cats = []
-    for value, (colour, label, size) in table.items():
+    for value, (color, label, size) in table.items():
         s = symbol(size)
-        s.setColor(QColor(colour))
+        s.setColor(QColor(color))
         cats.append(QgsRendererCategory(value, s, label))
     return QgsCategorizedSymbolRenderer(field, cats)
 

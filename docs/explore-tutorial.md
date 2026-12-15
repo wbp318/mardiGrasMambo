@@ -21,7 +21,7 @@ To put it on a server, copy the `explore/` folder. Nothing in it needs a build s
 
 ## Walkthrough
 
-1. **Start with the season.** The map opens on all regions with the parades on it. Green dots are Confirmed, which means an organizer's, city's or transit authority's own page gives the 2027 date. Blue is Reported by tourism or news. Grey is Expected: no 2027 date yet, so the parade shows its usual slot.
+1. **Start with the season.** The map opens on all regions with the parades on it. Green dots are Confirmed, which means an organizer's, city's or transit authority's own page gives the 2027 date. Blue is Reported by tourism or news. Gray is Expected: no 2027 date yet, so the parade shows its usual slot.
 2. **Read a dot.** Tap or click one. It shows the parade, the town, the date and time, and how sure the date is.
 3. **Filter by how sure.** Under Parades, untick Expected to see only dates a page states. Untick Confirmed and Reported to see only what is still open.
 4. **Show the routes.** Traced routes are the lines. Green is a route a developer has reviewed against its sources. Orange is an unreviewed trace, so read it against the parade's own page before you rely on it.
@@ -48,7 +48,7 @@ Open `qgis/mardi-gras.qgz`. The layer panel has the same layers: Regions, Traced
 
 ## Make a layer or a filter of your own
 
-- A new place kind: add it to `KINDS` in `lib/nearby-places.mjs` (a label, a colour, a group, a tag test and a map selector), add a test, then run the two commands above.
+- A new place kind: add it to `KINDS` in `lib/nearby-places.mjs` (a label, a color, a group, a tag test and a map selector), add a test, then run the two commands above.
 - A different distance: `node scripts/nearby-places.mjs all --feet 300`.
 
 ## Limits

@@ -22,7 +22,7 @@ node scripts/build-explore.mjs               # the layered web map in explore/ (
 |---|---|---|
 | Regions | Region, as its box from `region.json` | Dashed outline, labeled with the region name |
 | Traced routes | Route group in `data/routes/` | Orange for an unreviewed trace, green for a developer-reviewed one |
-| Parades | Parade, at its town (the town points in `data/drive-times.json`) | Green for Confirmed, blue for Reported, grey for Expected, for the season shown |
+| Parades | Parade, at its town (the town points in `data/drive-times.json`) | Green for Confirmed, blue for Reported, gray for Expected, for the season shown |
 
 The parade layer shows the newest season in the data unless you give one: `node scripts/qgis-export.mjs 2026`. Each parade's properties carry its date, time, how sure the date is, its tags, its route status and its route group, so QGIS can filter and label on any of them.
 

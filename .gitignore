@@ -67,3 +67,5 @@ qgis/layers/
 qgis/*.qgz
 qgis/*.qgs
 qgis/mobile/
+qgis/qfield/
+explore/data.js

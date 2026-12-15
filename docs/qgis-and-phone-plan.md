@@ -39,7 +39,7 @@ Then, after a test on a real phone:
 
 ## Rules this work keeps
 
-- OpenStreetMap data carries its credit and licence (Open Database License) in every output.
+- OpenStreetMap data carries its credit and license (Open Database License) in every output.
 - OpenStreetMap's tile servers are never used to pre-fetch tiles for offline use. The offline map is built from OpenStreetMap data.
 - Places are leads, not facts: volunteer-edited, no hours.
 - Place names are not added to the project's data files.

@@ -1,4 +1,4 @@
-// The explore page: every QGIS layer on one map, with the same colours and the same rules.
+// The explore page: every QGIS layer on one map, with the same colors and the same rules.
 // Reads window.EXPLORE from data.js (built by scripts/build-explore.mjs). No network but the map tiles.
 const D = window.EXPLORE;
 const $ = (id) => document.getElementById(id);

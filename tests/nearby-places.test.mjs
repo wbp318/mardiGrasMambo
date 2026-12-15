@@ -57,7 +57,7 @@ test("a place near two routes is merged once, with both routes and the shorter d
   assert.equal(m.features[0].properties.routes, "a, b");
 });
 
-test("every kind has a label, a colour, a group and a selector", async () => {
+test("every kind has a label, a color, a group and a selector", async () => {
   const { KINDS } = await import("../lib/nearby-places.mjs");
   for (const [k, v] of Object.entries(KINDS)) assert.ok(v.label && /^#[0-9a-f]{6}$/.test(v.color) && v.group && v.sel.length, k);
   assert.equal(kindOf({ amenity: "toilets" }), "toilets");
