@@ -1,0 +1,207 @@
+{
+  "checked": "2026-12-15",
+  "note": "Every row was read on the checked date from the source named. Verify at the funder before relying on it. Amounts are only what a source stated; an empty amount means none was found.",
+  "programs": [
+    {
+      "id": "fema-ctp",
+      "name": "FEMA Cooperating Technical Partners",
+      "level": "federal",
+      "applicant": "Public bodies and partners (check eligibility)",
+      "fit": "high",
+      "stateRule": "none",
+      "status": "check",
+      "programSize": {
+        "usd": 85000000,
+        "label": "$85 million for FY2023 (historical)",
+        "short": "$85 million"
+      },
+      "perAward": null,
+      "next": "FY2026 notice dated June 25, 2026; check for the next",
+      "source": "https://www.fema.gov/flood-maps/cooperating-technical-partners/become-partner",
+      "short": "FEMA flood-mapping partners"
+    },
+    {
+      "id": "lwi",
+      "name": "Louisiana Watershed Initiative (mapping and modeling)",
+      "level": "state-LA",
+      "applicant": "Public bodies; a partner or vendor role is likelier for a company",
+      "fit": "high",
+      "stateRule": "Louisiana",
+      "status": "check",
+      "programSize": {
+        "usd": 145000000,
+        "label": "$145 million in a 2020 draft plan",
+        "short": "$145 million (draft)"
+      },
+      "perAward": null,
+      "next": "Ongoing; check current rounds",
+      "source": "https://watershed.la.gov",
+      "short": "Louisiana Watershed Initiative"
+    },
+    {
+      "id": "dra-sedap",
+      "name": "Delta Regional Authority, SEDAP",
+      "level": "federal",
+      "applicant": "Public bodies in the Delta (through the Governor's office and the local development district)",
+      "fit": "medium",
+      "stateRule": "Delta region",
+      "status": "check",
+      "programSize": {
+        "usd": 16619000,
+        "label": "$16.6 million in the 2026 round ($12.25 million plus $4.369 million carried over)",
+        "short": "$16.6 million"
+      },
+      "perAward": null,
+      "next": "2026 notice published May 2026",
+      "source": "https://dra.gov/wp-content/uploads/2026/05/FINAL_2026-SEDAP-NOFA-.pdf",
+      "short": "Delta Regional Authority"
+    },
+    {
+      "id": "nsf-sbir",
+      "name": "NSF SBIR / STTR, Phase I",
+      "level": "federal",
+      "applicant": "Small business (Project Pitch first)",
+      "fit": "medium",
+      "stateRule": "none",
+      "status": "next-cycle",
+      "programSize": null,
+      "perAward": {
+        "usd": 305000,
+        "label": "up to $305,000 (third-party figure)",
+        "short": "$305,000"
+      },
+      "next": "Full-proposal deadline March 4, 2027",
+      "source": "https://www.nsf.gov/publications/pub_summ.jsp?ods_key=nsf26511",
+      "short": "NSF SBIR Phase I"
+    },
+    {
+      "id": "nsf-sbir-2",
+      "name": "NSF SBIR / STTR, Phase II",
+      "level": "federal",
+      "applicant": "Small business after a Phase I",
+      "fit": "medium",
+      "stateRule": "none",
+      "status": "next-cycle",
+      "programSize": null,
+      "perAward": {
+        "usd": 1250000,
+        "label": "up to $1,250,000 (third-party figure)",
+        "short": "$1,250,000"
+      },
+      "next": "After a Phase I",
+      "source": "https://www.nsf.gov/publications/pub_summ.jsp?ods_key=nsf26511",
+      "short": "NSF SBIR Phase II"
+    },
+    {
+      "id": "nsf-pose",
+      "name": "NSF POSE (open-source ecosystems)",
+      "level": "federal",
+      "applicant": "Organizations growing a community around a mature open-source product",
+      "fit": "low",
+      "stateRule": "none",
+      "status": "too-early",
+      "programSize": null,
+      "perAward": null,
+      "next": "Not before a tool has outside users",
+      "source": "https://www.nsf.gov/funding/opportunities/pose-pathways-enable-open-source-ecosystems"
+    },
+    {
+      "id": "nifa-sbir",
+      "name": "USDA NIFA SBIR / STTR, Phase I",
+      "level": "federal",
+      "applicant": "Small business (agriculture topics)",
+      "fit": "medium",
+      "stateRule": "none",
+      "status": "next-cycle",
+      "programSize": null,
+      "perAward": {
+        "usd": 181500,
+        "label": "$125,000 to $181,500 (FY2025)",
+        "short": "$181,500"
+      },
+      "next": "2026 deadlines passed; usually opens in May or June",
+      "source": "https://www.nifa.usda.gov/grants/funding-opportunities/small-business-innovation-research-small-business-technology-transfer",
+      "short": "USDA NIFA SBIR Phase I"
+    },
+    {
+      "id": "erdc-baa",
+      "name": "Army Corps ERDC Broad Agency Announcement",
+      "level": "federal",
+      "applicant": "Companies and universities, small businesses invited",
+      "fit": "high",
+      "stateRule": "none",
+      "status": "check",
+      "programSize": null,
+      "perAward": null,
+      "next": "The 2025 call listed a December 31, 2025 close; look for a newer one",
+      "source": "https://sam.gov/opp/a871526c07e04dbeaff9a57a8ef665aa/view"
+    },
+    {
+      "id": "nlnet",
+      "name": "NLnet GeoCommons (European Commission)",
+      "level": "eu",
+      "applicant": "Open geospatial projects (check non-European eligibility)",
+      "fit": "high",
+      "stateRule": "none",
+      "status": "check",
+      "programSize": null,
+      "perAward": {
+        "usd": 50000,
+        "label": "5,000 to 50,000 euros",
+        "short": "50,000 euros"
+      },
+      "next": "Check the current call",
+      "source": "https://nlnet.nl/geocommons/",
+      "short": "NLnet GeoCommons"
+    },
+    {
+      "id": "ar-match",
+      "name": "Arkansas SBIR Matching Grant",
+      "level": "state-AR",
+      "applicant": "Arkansas for-profit business",
+      "fit": "medium",
+      "stateRule": "Arkansas business, 51% spent in Arkansas",
+      "status": "needs-federal-award",
+      "programSize": null,
+      "perAward": {
+        "usd": 100000,
+        "label": "up to 50% of a federal award, capped at $50,000 (Phase I) or $100,000 (Phase II)",
+        "short": "$100,000"
+      },
+      "next": "Follows a federal SBIR award",
+      "source": "https://www.arkansasedc.com/science-technology/division/commercialization/sbir-matching-grant",
+      "short": "Arkansas SBIR match"
+    },
+    {
+      "id": "ms-fast",
+      "name": "Mississippi MS-FAST Phase 0",
+      "level": "state-MS",
+      "applicant": "Mississippi company",
+      "fit": "low",
+      "stateRule": "Mississippi business",
+      "status": "check",
+      "programSize": null,
+      "perAward": {
+        "usd": 3000,
+        "label": "up to $3,000 toward a Phase I proposal (third-party figure)",
+        "short": "$3,000"
+      },
+      "next": "Rolling, 30 days before a federal deadline",
+      "source": "https://www.innovate.ms/?p=935931",
+      "short": "Mississippi MS-FAST"
+    },
+    {
+      "id": "ms-seed",
+      "name": "Mississippi Seed Fund",
+      "level": "state-MS",
+      "applicant": "Mississippi high-tech firm",
+      "fit": "low",
+      "stateRule": "Mississippi business",
+      "status": "check",
+      "programSize": null,
+      "perAward": null,
+      "next": "Unconfirmed; 25% cash match on projects of at least $20,000",
+      "source": "https://innovate.ms/?p=358693"
+    }
+  ]
+}

@@ -13,6 +13,8 @@ Whether the two ever apply together, who the applicant would be, and how the wor
 
 ## Files
 
+- [chart.md](chart.md): every funding option on one page, as a picture and a table (built from `programs.json`).
+- [levee-mapping-plan.md](levee-mapping-plan.md): a phased plan to map a whole levee system, with a drawn timeline, the decisions along the way and the funding that fits each phase.
 - [opportunities.md](opportunities.md): the programs found for Louisiana, Arkansas and Mississippi and for the U.S. Army Corps of Engineers: what each funds, how well it fits mapping, its status on the day it was checked, and the source. It ends with whether moving to another state adds funding (on the evidence found, not for the federal programs).
 - [mapping-project.md](mapping-project.md): what a funded mapping project could build on from this repository, the problem it would answer, and what is missing before anyone applies.
 

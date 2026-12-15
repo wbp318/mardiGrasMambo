@@ -1,0 +1,25 @@
+{
+  "title": "Mapping a whole levee system: a phased plan",
+  "note": "Proposed, not agreed. Months are a starting guess to be set with the levee district and replaced by what the pilot measures. Funding names point at rows in funding/programs.json.",
+  "scope": "The levee system of a levee district, for example the Fifth Louisiana Levee District (East Carroll, Madison, Tensas, Concordia and Avoyelles parishes; about 350 miles of levee according to one 2019 news article, to be confirmed with the district).",
+  "phases": [
+    { "id": "p0", "name": "0. Agree", "start": 0, "months": 2, "what": "Talk with the district. Choose the pilot stretch. Settle which entity does the work and who owns the data. Agree how the board approves it. Register for federal awards.", "output": "A written pilot agreement and a board decision", "funding": ["Own funds", "Louisiana technology transfer support (see the private research repository)"] },
+    { "id": "p1", "name": "1. Pilot a few miles", "start": 2, "months": 3, "what": "Turn the district's written descriptions for one stretch into lines, record a track along it, compare, correct with district staff, and hand back the data and an offline field map. Measure crew-days per mile.", "output": "Clean data for the stretch, an offline map, a gaps report, and the measured effort per mile", "funding": ["Own funds", "NLnet GeoCommons (the open tools)"] },
+    { "id": "g1", "name": "Decision 1", "start": 5, "months": 0, "gate": true, "what": "Does the district want to go on? What did the pilot cost per mile?" },
+    { "id": "p2", "name": "2. Inventory and standard", "start": 5, "months": 4, "what": "Gather every record the district holds for the whole system. Set the data standard, including the fields the national levee database uses. Plan the field work by parish and season, and the review process.", "output": "A records inventory, a data standard and a field plan with a real budget", "funding": ["Louisiana Watershed Initiative (mapping)", "FEMA flood-mapping partners (with an eligible partner)", "NSF SBIR Phase I"] },
+    { "id": "g2", "name": "Decision 2", "start": 9, "months": 0, "gate": true, "what": "Board approves the field plan and the funding route." },
+    { "id": "p3", "name": "3. Field capture", "start": 9, "months": 10, "what": "Record tracks along the whole system, section by section, outside the high-water season. Offline phone project per section. District staff review each section as it is finished.", "output": "Every section recorded and reviewed", "funding": ["Louisiana Watershed Initiative (mapping)", "Delta Regional Authority (through a parish or the district)", "FEMA flood-mapping partners", "Army Corps ERDC call"] },
+    { "id": "p4", "name": "4. Quality review", "start": 11, "months": 8, "what": "Compare every drawn line with its track, list what disagrees, and settle each item with district staff. The district decides what is right.", "output": "A reviewed dataset and a record of every disagreement and how it was settled", "funding": ["Same as phase 3"] },
+    { "id": "p5", "name": "5. Hand over", "start": 19, "months": 3, "what": "Give the district its data in open formats, the offline map, and a short manual. Support the district in sending its data to the national levee database if it chooses. Publish the open tools.", "output": "Data the district owns, an offline map, a manual, and published tools", "funding": ["NLnet GeoCommons", "NSF SBIR Phase II (if the tools became a product)"] },
+    { "id": "p6", "name": "6. Keep it current", "start": 22, "months": 2, "what": "Set a yearly update cycle the district can run itself, and train its staff.", "output": "An update routine and trained staff", "funding": ["District budget", "Grants for upkeep, if any are found"] }
+  ],
+  "risks": [
+    "Entity and scope: the company that does the work may be limited by its own stated purpose; decide first (see the private research repository's rules).",
+    "Public body: a district board acts by vote, buys under public procurement rules and keeps public records. Plan for that from the first conversation.",
+    "Data rights and sensitivity: the district owns its data. Check which levee information is restricted before anything is published.",
+    "Field safety: crews work on levees. Safety training, access permission and district supervision come first; high-water season is out of bounds.",
+    "Accuracy and liability: this is mapping and records, not an engineering, flood or safety assessment, and not a substitute for inspections.",
+    "Tool maturity: the tools were built for parade routes and have not yet been used on levees. The pilot is where that is tested.",
+    "Funding fit: most government money goes to public bodies or needs one as a partner; the district is likely the applicant or a co-applicant."
+  ]
+}
