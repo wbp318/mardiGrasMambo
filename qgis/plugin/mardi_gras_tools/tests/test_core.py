@@ -40,10 +40,25 @@ class CoreTests(unittest.TestCase):
         self.assertEqual([p["osm"] for p in got], ["way/2", "node/1"])
         self.assertEqual(core.nearby(els, LINE, 500, ["bar"])[0]["name"], "A")
 
+    def test_new_kinds(self):
+        self.assertEqual(core.kind_of({"shop": "tobacco"}), "smoke")
+        self.assertEqual(core.kind_of({"shop": "cannabis"}), "dispensary")
+        self.assertEqual(core.kind_of({"amenity": "stripclub"}), "stripclub")
+        self.assertEqual(core.kind_of({"amenity": "restaurant"}), "restaurant")
+        self.assertEqual(core.kind_of({"amenity": "comedy_club"}), "comedy")
+        self.assertEqual(core.kind_of({"amenity": "bar", "music_genre": "jazz"}), "jazz")
+        self.assertEqual(core.kind_of({"amenity": "bar"}), "bar")
+
+    def test_address_and_lookup(self):
+        self.assertEqual(core.address_of({"addr:housenumber": "12", "addr:street": "Main Street"}), "12 Main Street")
+        self.assertIsNone(core.address_of({}))
+        self.assertIsNone(core.lookup_url(None, None, -90.1, 29.9))
+        self.assertIn("Corner%20Cafe%2012%20Main%20Street", core.lookup_url("Corner Cafe", "12 Main Street", -90.1, 29.9))
+
     def test_query_has_a_box_and_all_kinds(self):
         q = core.overpass_query([29.9, -90.1, 29.91, -90.09])
         self.assertIn("29.900000,-90.100000,29.910000,-90.090000", q)
-        for word in ("bar|pub|nightclub", "alcohol", "fuel", "toilets", "tram_stop"):
+        for word in ("bar|pub|nightclub", "alcohol", "fuel", "toilets", "tram_stop", "stripclub", "cannabis", "tobacco", "restaurant", "jazz", "comedy"):
             self.assertIn(word, q)
 
     def test_densify_spaces_points(self):

@@ -76,3 +76,35 @@ test("near routes share a group and far routes do not", async () => {
   const [s, w, n, e] = widen(g[0].bbox, 500);
   assert.ok(s < 29.9 && w < -90.1 && n > 29.93 && e > -90.07);
 });
+
+test("the new kinds: smoke shops, dispensaries, gentlemen's clubs, jazz, comedy and restaurants", async () => {
+  const { kindOf: k, KINDS: K } = await import("../lib/nearby-places.mjs");
+  assert.equal(k({ shop: "tobacco" }), "smoke");
+  assert.equal(k({ shop: "e-cigarette" }), "smoke");
+  assert.equal(k({ shop: "cannabis" }), "dispensary");
+  assert.equal(k({ amenity: "stripclub" }), "stripclub");
+  assert.equal(k({ amenity: "restaurant" }), "restaurant");
+  assert.equal(k({ amenity: "comedy_club" }), "comedy");
+  assert.equal(k({ amenity: "theatre", name: "The Comedy Cellar" }), "comedy");
+  assert.equal(k({ amenity: "bar" }), "bar");
+  assert.equal(k({ amenity: "bar", music_genre: "jazz;blues" }), "jazz", "a bar tagged jazz is a jazz club, not a plain bar");
+  assert.equal(k({ amenity: "bar", name: "Jazz Corner" }), "jazz");
+  assert.equal(new Set(Object.values(K).map((v) => v.group)).size, 4);
+});
+
+test("a place carries its hours, address, cuisine and a Google Maps link, and an unnamed one has no link", async () => {
+  const { nearbyLayer: nl, addressOf, lookupUrl } = await import("../lib/nearby-places.mjs");
+  const els = [
+    { type: "node", id: 1, lat: 29.905, lon: -90.0995, tags: { amenity: "restaurant", name: "Corner Cafe", cuisine: "cajun", opening_hours: "Mo-Su 11:00-22:00", "addr:housenumber": "12", "addr:street": "Main Street" } },
+    { type: "node", id: 2, lat: 29.905, lon: -90.0996, tags: { amenity: "bar" } },
+  ];
+  const p = nl(els, line, 500, "x").features.map((f) => f.properties);
+  const r = p.find((x) => x.kind === "restaurant");
+  assert.equal(r.hours, "Mo-Su 11:00-22:00");
+  assert.equal(r.address, "12 Main Street");
+  assert.equal(r.cuisine, "cajun");
+  assert.match(r.lookup, /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=Corner%20Cafe%2012%20Main%20Street$/);
+  assert.equal(p.find((x) => x.kind === "bar").lookup, null);
+  assert.equal(addressOf({}), null);
+  assert.match(lookupUrl("A", null, [-90.1, 29.9]), /29\.90000%2C-90\.10000$/);
+});

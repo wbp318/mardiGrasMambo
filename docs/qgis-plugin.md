@@ -4,7 +4,7 @@ Two Processing algorithms for checking a parade route drawn as a line. They live
 
 | Algorithm | What it does |
 |---|---|
-| **Nearby places along a route** | Asks OpenStreetMap for bars, liquor stores, gas stations, restrooms, parking, pharmacies, medical places and transit stops within a distance of the route (feet) and returns them as points, nearest first. |
+| **Nearby places along a route** | Asks OpenStreetMap for bars, liquor stores, gas stations, restrooms, parking, pharmacies, medical places, transit stops, restaurants, jazz and comedy clubs, gentlemen's clubs, smoke shops and dispensaries within a distance of the route (feet), with each place's hours if the map has them, its address and a Google Maps link and returns them as points, nearest first. |
 | **Compare a GPS track with a route** | Says how much of a recorded track stays within a tolerance of the traced route, how much of the route the track covers, and the farthest it strays. The output is the stretches that drift, to read against the sources. |
 
 Both appear in the Processing Toolbox under **Mardi Gras Tools > Route checks**, so they also work in the Graphical Modeler and from Python (`processing.run("mardigras:comparetrack", ...)`).

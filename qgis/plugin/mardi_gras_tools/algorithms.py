@@ -44,9 +44,9 @@ class NearbyPlacesAlgorithm(QgsProcessingAlgorithm):
         return "routechecks"
 
     def shortHelpString(self):
-        return ("Asks OpenStreetMap for places within a distance of a route and returns them as points, "
+        return ("Asks OpenStreetMap for places within a distance of a route (bars, restaurants, jazz and comedy clubs, gentlemen's clubs, smoke shops, dispensaries, restrooms, parking and more) and returns them as points, "
                 "nearest first, with their distance from the route in feet. Choose the kinds you want. "
-                "Needs a network. Places are volunteer-edited leads: no hours, and a place may have closed. "
+                "Needs a network. Places are volunteer-edited leads: hours are only what a volunteer typed in, and a place may have closed. Each named place carries a Google Maps link to look it up live. "
                 "Map data (c) OpenStreetMap contributors, Open Database License. Keep the route short "
                 "(a parade route, not a whole state): the public map servers are shared.")
 
@@ -57,7 +57,7 @@ class NearbyPlacesAlgorithm(QgsProcessingAlgorithm):
         self.addParameter(QgsProcessingParameterFeatureSource(self.INPUT, "Route (line)", [QgsProcessing.TypeVectorLine]))
         self.addParameter(QgsProcessingParameterNumber(self.FEET, "Distance from the route (feet)", QgsProcessingParameterNumber.Double, 500, minValue=50, maxValue=2000))
         self._labels = [core.KINDS[k][0] for k in core.KINDS]
-        self.addParameter(QgsProcessingParameterEnum(self.KINDS, "Kinds of place", self._labels, allowMultiple=True, defaultValue=list(range(len(self._labels)))))
+        self.addParameter(QgsProcessingParameterEnum(self.KINDS, "Kinds of place", self._labels, allowMultiple=True, defaultValue=[i for i, k in enumerate(core.KINDS) if core.KINDS[k][1] in ("Drinks", "Services")]))
         self.addParameter(QgsProcessingParameterFeatureSink(self.OUTPUT, "Places near the route", QgsProcessing.TypeVectorPoint))
 
     def processAlgorithm(self, parameters, context, feedback):
@@ -78,7 +78,8 @@ class NearbyPlacesAlgorithm(QgsProcessingAlgorithm):
         answer = core.fetch(core.overpass_query(box, picked), log=feedback.pushInfo)
         fields = QgsFields()
         for n, t in (("kind", QVariant.String), ("kindLabel", QVariant.String), ("group", QVariant.String),
-                     ("name", QVariant.String), ("feetFromRoute", QVariant.Int), ("osm", QVariant.String)):
+                     ("name", QVariant.String), ("hours", QVariant.String), ("address", QVariant.String),
+                     ("lookup", QVariant.String), ("feetFromRoute", QVariant.Int), ("osm", QVariant.String)):
             fields.append(QgsField(n, t))
         sink, dest = self.parameterAsSink(parameters, self.OUTPUT, context, fields, QgsWkbTypes.Point, WGS84)
         best = {}
@@ -89,7 +90,7 @@ class NearbyPlacesAlgorithm(QgsProcessingAlgorithm):
         for p in sorted(best.values(), key=lambda p: p["feet"]):
             f = QgsFeature(fields)
             f.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(p["lon"], p["lat"])))
-            f.setAttributes([p["kind"], p["kindLabel"], p["group"], p["name"], p["feet"], p["osm"]])
+            f.setAttributes([p["kind"], p["kindLabel"], p["group"], p["name"], p["hours"], p["address"], p["lookup"], p["feet"], p["osm"]])
             sink.addFeature(f, QgsFeatureSink.FastInsert)
         feedback.pushInfo("%d places within %d feet." % (len(best), feet))
         return {self.OUTPUT: dest}

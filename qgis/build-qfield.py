@@ -32,7 +32,7 @@ except ImportError:  # pragma: no cover
 HERE = os.path.dirname(os.path.abspath(__file__))
 GPKG = os.path.join(HERE, "mobile", "mardi-gras.gpkg")
 OUTDIR = os.path.join(HERE, "qfield")
-VERSION = "v7"
+VERSION = "v8"
 NAME = "mardi-gras-nola-" + VERSION  # a new name per version: QField remembers the view of a project by name
 START = (-90.1200, 29.9150, -90.0450, 29.9750)  # New Orleans, Uptown to the Quarter: west, south, east, north
 if not os.path.exists(GPKG):
@@ -148,13 +148,13 @@ DOT = lambda size: QgsMarkerSymbol.createSimple({"size": str(size), "outline_col
 water = load("base_water", "Water")
 if water:
     water.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple({"color": "#aad3df", "outline_style": "no"})))
-    visible_between(water, 150000)
+    visible_between(water, 400000)
     not_tappable(water)
     order.append(water)
 parks = load("base_parks", "Parks")
 if parks:
     parks.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple({"color": "#cdebb0", "outline_style": "no"})))
-    visible_between(parks, 80000)
+    visible_between(parks, 250000)
     not_tappable(parks)
     order.append(parks)
 streets = load("base_streets", "Streets (OpenStreetMap)")
@@ -168,14 +168,14 @@ if streets:
     streets.renderer().setSourceSymbol(LINE(0.3))
     streets.renderer().sourceSymbol().setColor(QColor("#ffffff"))
     label(streets, "name", 5, zoomed_out_to=12000, along_line=True)
-    visible_between(streets, 80000)
+    visible_between(streets, 150000)
     card(streets, '"name"', {"name": "Street", "kind": "Kind"}, ["osm"])
     not_tappable(streets)
     order.append(streets)
 tram = load("base_tram", "Streetcar lines")
 if tram:
     tram.setRenderer(QgsSingleSymbolRenderer(QgsLineSymbol.createSimple({"color": "#7f7f7f", "width": "0.4", "line_style": "dash"})))
-    visible_between(tram, 80000)
+    visible_between(tram, 150000)
     not_tappable(tram)
     order.append(tram)
 
@@ -187,12 +187,47 @@ if regions:
     not_tappable(regions)
     order.append(regions)
 
-SERVICES = {
-    "toilets": ("#0b7285", "Restroom", 1.5), "parking": ("#495057", "Parking", 1.2), "pharmacy": ("#2b8a3e", "Pharmacy", 1.5),
-    "medical": ("#e03131", "Hospital, clinic or first aid", 1.6), "transit": ("#1971c2", "Streetcar or bus stop", 1.2),
-}
-DRINKS = {"bar": ("#c2255c", "Bar", 1.5), "liquor": ("#7048e8", "Liquor store", 1.5), "fuel": ("#e8590c", "Gas station", 1.5)}
-nearby = load("near_routes", "Near the routes (OpenStreetMap, volunteer-edited)")
+import json  # noqa: E402
+
+KINDS_PATH = os.path.join(HERE, "layers", "kinds.json")
+KINDS = json.load(open(KINDS_PATH, encoding="utf8")) if os.path.exists(KINDS_PATH) else {}
+
+
+def kinds_in(*groups, size=1.5):
+    """The kinds of place in a group or groups, as the categories a renderer takes: {kind: (color, label, size)}."""
+    return {k: (v["color"], v["label"], size) for k, v in KINDS.items() if v["group"] in groups}
+
+
+SERVICES = kinds_in("Services")
+DRINKS = kinds_in("Drinks")
+PLACE_ALIASES = {"kindLabel": "Kind", "routes": "Near route", "feetFromRoute": "Feet from the route", "cuisine": "Cuisine"}
+PLACE_HIDDEN = ["kind", "group", "osm", "name", "hours", "address", "lookup", "cuisine"]
+PLACE_LINES = [
+    ("Called", "coalesce(\"name\", 'No name on the map')"),
+    ("Hours", "CASE WHEN \"hours\" IS NULL THEN 'Not listed on the map. Use the Google link for live hours.' ELSE \"hours\" || ' (from the map, may be out of date)' END"),
+    ("Address", "coalesce(\"address\", 'Not listed on the map')"),
+    ("Google Maps", "coalesce(\"lookup\", 'No name to look up')"),
+    ("Note", "'OpenStreetMap, volunteer-edited: a place may have closed. Open or closed now is not known here.'"),
+]
+
+
+def place_layer(name, title, renderer_table, off=False):
+    """A layer of places near the routes. `off` leaves it in the project but switched off, to tick on when wanted."""
+    layer = load(name, title)
+    if not layer:
+        return None
+    layer.setRenderer(categories("kind", renderer_table, DOT))
+    label(layer, "name", 4.5, zoomed_out_to=4000)
+    visible_between(layer, 40000)
+    card(layer, 'coalesce("name", "kindLabel")', PLACE_ALIASES, PLACE_HIDDEN, PLACE_LINES)
+    order.append(layer)
+    if off:
+        switched_off.append(layer)
+    return layer
+
+
+switched_off = []
+nearby = load("near_routes", "Near the routes: services, drinks and fuel (OpenStreetMap, volunteer-edited)")
 if nearby:
     sm = nearby.styleManager()
     nearby.setRenderer(categories("kind", {**SERVICES, **DRINKS}, DOT))
@@ -205,12 +240,10 @@ if nearby:
     sm.setCurrentStyle("everything")
     label(nearby, "name", 4.5, zoomed_out_to=4000)
     visible_between(nearby, 40000)
-    card(nearby, 'coalesce("name", "kindLabel")',
-         {"kindLabel": "Kind", "routes": "Near route", "feetFromRoute": "Feet from the route"},
-         ["kind", "group", "osm", "name"],
-         [("Called", "coalesce(\"name\", 'No name on the map')"),
-          ("Note", "'OpenStreetMap, volunteer-edited: hours and open or closed are not known'")])
+    card(nearby, 'coalesce("name", "kindLabel")', PLACE_ALIASES, PLACE_HIDDEN, PLACE_LINES)
     order.append(nearby)
+nightlife = place_layer("near_nightlife", "Food and nightlife: restaurants, jazz, comedy, gentlemen's clubs (off until you tick it)", kinds_in("Nightlife and food"), off=True)
+smoke = place_layer("near_smoke", "Smoke shops and dispensaries (off until you tick it)", kinds_in("Smoke and cannabis"), off=True)
 
 walking = load("walking", "Getting there: walking paths (estimates)")
 if walking:
@@ -284,6 +317,8 @@ for layer in order:  # `order` runs bottom to top; each one inserted at 0 goes a
     root.insertChildNode(0, clone)
     root.removeChildNode(node)
 
+for layer in switched_off:
+    root.findLayer(layer.id()).setItemVisibilityChecked(False)  # in the project, ticked off: tick them to show
 if routes:
     root.findLayer(routes.id()).setItemVisibilityChecked(False)  # the parade routes below it carry the same lines, colored by how sure the date is
 
@@ -320,12 +355,16 @@ def theme(name, layers_and_styles):
     project.mapThemeCollection().insert(name, rec)
 base = [l for l in (online, water, parks, streets, tram) if l]
 if routes and parades:
-    theme("Everything", [(l, None) for l in order] if not nearby else [(l, "everything" if l is nearby else None) for l in order])
+    theme("Everything", [(l, "everything" if l is nearby else None) for l in order if l not in switched_off])
     theme("Routes only", [(l, None) for l in base + [x for x in (regions, parade_routes) if x]])
     theme("Parades only", [(l, None) for l in base + [x for x in (regions, parades) if x]])
     if nearby:
         theme("Walking plan", [(l, "services" if l is nearby else None) for l in base + [parade_routes, nearby]])
         theme("Drinks and fuel", [(l, "drinks" if l is nearby else None) for l in base + [parade_routes, nearby]])
+        if nightlife:
+            theme("Food and nightlife", [(l, "services" if l is nearby else None) for l in base + [x for x in (parade_routes, nightlife) if x]])
+        if smoke:
+            theme("Smoke and cannabis", [(l, None) for l in base + [x for x in (parade_routes, smoke) if x]])
         if walking:
             theme("Getting there", [(l, "services" if l is nearby else None) for l in base + [x for x in (parade_routes, walking, nearby, parades) if x]])
 

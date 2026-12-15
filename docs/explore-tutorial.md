@@ -36,14 +36,19 @@ The fork's page is served from the `gh-pages` branch. Rebuild the data, run the 
 3. **Read a route.** Every parade with a traced route has its line drawn in its color: green is Confirmed (an organizer's, city's or transit authority's own page gives the 2027 date), blue is Reported (tourism or news), gray is Expected (no 2027 date yet, so it shows the usual slot). Click a line or a dot for the parade, the date and time, and how sure the date is.
 4. **See everything about one route.** Click **Everything about this route**, click a line, or use **Search**. The panel on the left lists every parade on that route with its date, time and how sure, the places near it, and the walking paths to it with the minutes. The map zooms to the route, and only that route's places and paths stay on. Click an empty spot, or **Show everything again**, to clear it.
 5. **Filter by how sure.** Under Parades, untick Expected to see only dates a page states.
-6. **Turn on places near routes.** Services (restrooms, parking, pharmacies, hospitals and first aid, streetcar and bus stops) and drinks and fuel (bars, liquor stores, gas stations). Each box shows how many places there are. The slider hides any place farther than that many feet from a route.
+6. **Turn on places near routes.** Services (restrooms, parking, pharmacies, hospitals and first aid, streetcar and bus stops) and drinks and fuel (bars, liquor stores, gas stations) are on or one click away. **Food and nightlife** (restaurants, jazz clubs, comedy clubs, gentlemen's clubs) and **smoke shops and dispensaries** are off until you tick them, or pick the Food and nightlife or Smoke and cannabis view. Click a place for its address, its hours if the map has them, and a link that opens Google Maps for live hours and open or closed. Each box shows how many places there are. The slider hides any place farther than that many feet from a route.
 7. **Getting there on foot.** Tick **Walking paths to the route**, or pick the Getting there view. Dashed dark lines run along streets from the nearest parking, streetcar or bus stop and restroom to the route, and from the route's end to a stop. They keep off the parade route itself, and they show minutes at 3 miles an hour.
 8. **Plan a walk.** Pick your route, choose the Walking plan view and set the slider to 300 feet. You see what is close enough to walk to between floats.
+
+## Use it with no signal
+
+The panel has a **Download for QField** link. Download the file, open QField on your phone, choose to open or import a project, and pick it. Parades, routes, places and walking paths all work with no signal. Only the street map underneath needs signal; offline streets show as you zoom in. Check a package with `node scripts/qgis.mjs qfield-check`.
 
 ## What to trust
 
 - Parade dates come from the project's data and carry its rules: every date cites a page.
 - Places come from OpenStreetMap, which volunteers edit. There are no hours, and a place may have closed. Treat one as a lead.
+- Hours are only what a volunteer typed into the map, and many places have none. A place may have closed. The Google Maps link is how to see live hours and open or closed.
 - Restrooms are leads from OpenStreetMap, not a city's own posted list. The project's rule for the real page is restrooms only where a city posts them.
 - Walking paths are estimates along streets the map lists, not checked on the ground.
 - Routes marked unreviewed are traced by a script from a route written in words. They can be wrong in ways a script cannot see.
