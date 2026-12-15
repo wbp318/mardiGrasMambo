@@ -10,7 +10,7 @@ The live page is at [mardigrasmambo.app](https://mardigrasmambo.app/). The fork'
 |---|---|---|
 | Louisiana parades outside New Orleans, in five more regions (upstream pull request #279, idea issue #278) | `data/regions/la-*` | `docs/data-format.md` |
 | QGIS tooling to check traced routes (upstream pull request #274) | `scripts/qgis*.mjs`, `qgis/`, `lib/qgis-layers.mjs` | `docs/qgis.md` |
-| Places near the routes, statewide places, walking paths, an offline street map | `scripts/nearby-places.mjs`, `statewide-places.mjs`, `walking-links.mjs`, `offline-basemap.mjs` | `docs/qgis.md` |
+| Places near the routes, statewide places, places added by hand, walking paths, an offline street map | `scripts/nearby-places.mjs`, `statewide-places.mjs`, `places-by-hand.mjs` (the list is local and gitignored; `places/by-hand.example.json` shows the format), `walking-links.mjs`, `offline-basemap.mjs` | `docs/qgis.md` |
 | An offline QField phone project | `qgis/build-qfield.py`, `node scripts/qgis.mjs qfield` | `docs/qgis.md` |
 | A layered explore web map with a QField download | `explore/`, `scripts/build-explore.mjs`, `publish-explore.mjs` | `docs/explore-tutorial.md` |
 | A QGIS plugin, Mardi Gras Tools | `qgis/plugin/` | `docs/qgis-plugin.md` |
@@ -25,7 +25,8 @@ Node 22 and, for the QGIS steps, a QGIS you already have (3.34 or later). Nothin
 ```sh
 node scripts/qgis.mjs export          # the layers
 node scripts/nearby-places.mjs all    # places near the routes (network; slow; answers are saved)
-node scripts/statewide-places.mjs     # places across Louisiana (network; slow; answers are saved)
+node scripts/places-by-hand.mjs       # places added by hand (a real address or pin each)
+node scripts/statewide-places.mjs     # places across Louisiana, plus those added by hand (network; slow; answers are saved)
 node scripts/offline-basemap.mjs      # streets, parks, water for the offline map
 node scripts/walking-links.mjs        # walking paths
 node scripts/build-explore.mjs        # the web map's data

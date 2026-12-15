@@ -104,7 +104,7 @@ if os.path.exists(os.path.join(LAYERS, "nearby.geojson")) and os.path.exists(KIN
 # Optional: places across the whole state (node scripts/statewide-places.mjs), not tied to a route. In the layer list, unticked.
 if os.path.exists(os.path.join(LAYERS, "statewide.geojson")) and os.path.exists(KINDS_PATH):
     statewide = load("statewide", "Statewide places (OpenStreetMap, volunteer-edited): tick to show")
-    statewide.setRenderer(categories("kind", {k: (v["color"], v["label"]) for k, v in kinds.items() if k in ("stripclub", "jazz", "comedy", "bar", "liquor", "smoke", "dispensary")},
+    statewide.setRenderer(categories("kind", {k: (v["color"], v["label"]) for k, v in kinds.items() if k in ("stripclub", "poker", "jazz", "comedy", "bar", "liquor", "smoke", "dispensary")},
                                      lambda: QgsMarkerSymbol.createSimple({"size": "2.4", "outline_color": "white"})))
     statewide.setScaleBasedVisibility(True)
     statewide.setMinimumScale(1500000)
