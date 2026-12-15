@@ -1,0 +1,26 @@
+// Builds explore/data.js: every QGIS layer as one script the explore page reads (works from a file or a server).
+// Authoring time only. Run: node scripts/build-explore.mjs   (runs the QGIS export first; add places with
+// node scripts/nearby-places.mjs all). Open explore/index.html. See docs/explore-tutorial.md.
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { KINDS } from "../lib/nearby-places.mjs";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const exp = spawnSync(process.execPath, [`${root}scripts/qgis-export.mjs`], { stdio: "inherit" });
+if (exp.status > 1) process.exit(exp.status ?? 1);
+const read = (n) => JSON.parse(readFileSync(`${root}qgis/layers/${n}.geojson`, "utf8"));
+const round = (c) => (Array.isArray(c[0]) ? c.map(round) : c.map((v) => Math.round(v * 1e6) / 1e6));
+const slim = (layer) => ({ ...layer, features: layer.features.map((f) => ({ ...f, geometry: { ...f.geometry, coordinates: round(f.geometry.coordinates) } })) });
+
+const nearby = existsSync(`${root}qgis/layers/nearby.geojson`) ? read("nearby") : { type: "FeatureCollection", features: [] };
+const data = {
+  built: new Date().toISOString().slice(0, 10),
+  regions: slim(read("regions")),
+  routes: slim(read("routes")),
+  parades: slim(read("parades")),
+  nearby: slim(nearby),
+  kinds: Object.fromEntries(Object.entries(KINDS).map(([k, v]) => [k, { label: v.label, color: v.color, group: v.group }])),
+};
+writeFileSync(`${root}explore/data.js`, `window.EXPLORE = ${JSON.stringify(data)};\n`);
+console.log(`explore/data.js: ${data.regions.features.length} regions, ${data.routes.features.length} routes, ${data.parades.features.length} parades, ${data.nearby.features.length} places`);
