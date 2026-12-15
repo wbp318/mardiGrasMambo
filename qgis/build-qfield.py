@@ -10,6 +10,7 @@ read well; parade dots cluster when zoomed out; a tap shows a short card (aliase
 summary line); bookmarks jump to every region and route; map themes switch views in one tap.
 """
 import os
+import re
 import shutil
 import sys
 import zipfile
@@ -368,8 +369,31 @@ if routes and parades:
         if walking:
             theme("Getting there", [(l, "services" if l is nearby else None) for l in base + [x for x in (parade_routes, walking, nearby, parades) if x]])
 
+# QGIS fills the project's author with the saver's full name; leave it empty.
+meta = project.metadata()
+meta.setAuthor("")
+project.setMetadata(meta)
+
 out = os.path.join(OUTDIR, NAME + ".qgz")
 project.write(out)
+
+
+def strip_author(qgz_path):
+    """QGIS records who saved a project (login name and full name) in the file. The package is shared, so blank both."""
+    tmp = qgz_path + ".tmp"
+    with zipfile.ZipFile(qgz_path) as zin, zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as zout:
+        for item in zin.infolist():
+            data = zin.read(item.filename)
+            if item.filename.endswith(".qgs"):
+                text = data.decode("utf8")
+                text = re.sub(r'saveUser="[^"]*"', 'saveUser=""', text)
+                text = re.sub(r'saveUserFull="[^"]*"', 'saveUserFull=""', text)
+                data = text.encode("utf8")
+            zout.writestr(item, data)
+    os.replace(tmp, qgz_path)
+
+
+strip_author(out)
 zpath = os.path.join(OUTDIR, NAME + ".zip")
 with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
     z.write(out, NAME + "/" + NAME + ".qgz")

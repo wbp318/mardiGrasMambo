@@ -5,6 +5,7 @@ It opens the zip, reads the project inside, and checks that:
   - the zip holds one project and one GeoPackage;
   - every layer reads from that GeoPackage by a relative path, except the single online street map (which is blank with no signal);
   - the project has no other web address in a layer source;
+  - the project names nobody: no save user, no author, no full name, no home folder path (QGIS records them unless they are blanked);
   - the layers a phone needs (parades, parade routes, places, walking paths, regions, streets) are in the GeoPackage.
 """
 import glob
@@ -40,6 +41,15 @@ for s in local:
         problems.append("a layer reads from %r, not the GeoPackage next to the project" % s[:80])
 if re.search(r"[A-Za-z]:[\\/]", "".join(local)):
     problems.append("an absolute Windows path is in a layer source")
+
+for attr in re.findall(r'saveUser(?:Full)?="([^"]*)"', qgs):
+    if attr:
+        problems.append("the project records who saved it (a save user or full name is set)")
+        break
+if re.search(r"<author>[^<]+</author>", qgs):
+    problems.append("the project names an author (QGIS fills it with the saver's full name)")
+if re.search(r"[A-Za-z]:[\\/]+Users[\\/]|/home/|/Users/", qgs):
+    problems.append("the project holds a path into someone's home folder")
 
 con = sqlite3.connect(os.path.join(tmp, "p.gpkg"))
 tables = {r[0] for r in con.execute("select table_name from gpkg_contents")}
