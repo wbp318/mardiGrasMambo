@@ -10,6 +10,10 @@ node scripts/qgis.mjs project                # export, then build qgis/mardi-gra
 node scripts/qgis.mjs check                  # export, then check the layers with QGIS's geometry engine
 node scripts/qgis.mjs render <west,south,east,north> <out.png>   # draw the project over the street map
 node scripts/qgis.mjs package                # write qgis/mobile/: a GeoPackage, a GPX and a KML for a phone
+node scripts/qgis.mjs qfield                 # package, then qgis/qfield/mardi-gras-qfield.zip: a project that works with no signal
+node scripts/nearby-places.mjs all           # places near every traced route (see docs/qgis-and-phone-plan.md)
+node scripts/offline-basemap.mjs             # streets, parks and water around the routes, for the offline project
+node scripts/build-explore.mjs               # the layered web map in explore/ (see docs/explore-tutorial.md)
 ```
 
 ## The layers
@@ -59,3 +63,9 @@ QField does not carry an offline street map on its own. Package the project with
 ## Adding a region
 
 A new region needs a `bbox` in its `region.json` that does not overlap another region's box where it has routes. Where two boxes overlap, the region listed first in `edition.json` wins when a script has to say which region a route is in (`regionAt` in `lib/region-files.mjs`). The Regions layer shows the boxes side by side, so an overlap is easy to see.
+
+## The offline phone project (QField)
+
+`node scripts/qgis.mjs qfield` writes `qgis/qfield/mardi-gras-qfield.zip`. It holds one QGIS project and one GeoPackage with the regions, traced routes, parades, places near the routes and a street map (streets, streetcar lines, parks, water) cut from OpenStreetMap data around the routes. It needs no signal. The street map is built from data, not downloaded tiles, because OpenStreetMap's tile servers do not allow pre-fetching tiles for offline use.
+
+To test on an iPhone: get the zip onto the phone (AirDrop from a Mac, iCloud Drive, a cloud drive or email to yourself), then in QField choose the open or import option and pick the zip. Read `docs/explore-tutorial.md` for what each layer means. Rivers drawn as relations (the Mississippi) are not in the street map yet.
