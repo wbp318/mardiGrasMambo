@@ -14,6 +14,7 @@ node scripts/qgis.mjs qfield                 # package, then qgis/qfield/mardi-g
 node scripts/nearby-places.mjs all           # places near every traced route (see docs/qgis-and-phone-plan.md)
 node scripts/offline-basemap.mjs             # streets, parks and water around the routes, for the offline project
 node scripts/build-explore.mjs               # the layered web map in explore/ (see docs/explore-tutorial.md)
+node scripts/build-plugin.mjs               # the QGIS plugin zip (see docs/qgis-plugin.md)
 ```
 
 ## The layers
