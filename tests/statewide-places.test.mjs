@@ -42,6 +42,6 @@ test("places added by hand join the layer with their own source and note, and a 
     { type: "Feature", properties: { kind: "bar", name: "Other Bar", source: "hand", note: "by hand" }, geometry: { type: "Point", coordinates: [-91.4, 32.9] } },
   ] };
   const l = withByHand(osm, hand);
-  assert.deepEqual(l.features.map((f) => `${f.properties.name}:${f.properties.source}`), ["Other Bar:hand", "Corner Tavern:osm"]);
+  assert.deepEqual(l.features.map((f) => `${f.properties.name}:${f.properties.source}`), ["Corner Tavern:osm", "Other Bar:hand"]);
   assert.equal(osm.features[0].properties.source, "osm");
 });
