@@ -8,7 +8,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { fileURLToPath } from "node:url";
 import { basemapLayers, basemapQuery, mergeElements } from "../lib/basemap.mjs";
 import { overpass } from "../lib/overpass.mjs";
-import { boxAround } from "../lib/nearby-places.mjs";
+import { clusterLines, widen } from "../lib/nearby-places.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const margin = Number(process.argv[2] ?? 1500);
@@ -17,20 +17,24 @@ mkdirSync(raw, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const groups = readdirSync(`${root}data/routes`).filter((f) => f.endsWith(".geojson")).map((f) => f.replace(".geojson", ""));
 
+const lines = groups.map((id) => ({ id, line: JSON.parse(readFileSync(`${root}data/routes/${id}.geojson`, "utf8")).geometry.coordinates }));
+const clusters = clusterLines(lines, 0.06);
+console.log(`${groups.length} routes in ${clusters.length} map-service questions`);
 const lists = [];
-for (const g of groups) {
-  const file = `${raw}${g}.json`;
-  const line = JSON.parse(readFileSync(`${root}data/routes/${g}.geojson`, "utf8")).geometry.coordinates;
+for (const [i, c] of clusters.entries()) {
+  const box = widen(c.bbox, margin);
+  const file = `${raw}cluster-${box.map((v) => v.toFixed(3)).join("_")}.json`;
   let els;
   if (existsSync(file)) els = JSON.parse(readFileSync(file, "utf8")).elements;
   else {
-    const json = await overpass(basemapQuery(boxAround(line, margin)), { log: (m) => console.log("  " + m) });
+    console.log(`asking for cluster ${i + 1} of ${clusters.length} (${c.ids.length} routes)`);
+    const json = await overpass(basemapQuery(box), { log: (m) => console.log("  " + m) });
     writeFileSync(file, JSON.stringify(json));
     els = json.elements;
-    await sleep(1500);
+    await sleep(3000);
   }
   lists.push(els);
-  console.log(`${g.padEnd(28)} ${els.length} ways`);
+  console.log(`cluster ${i + 1}: ${els.length} ways`);
 }
 const layers = basemapLayers(mergeElements(lists));
 for (const [name, layer] of Object.entries(layers)) {

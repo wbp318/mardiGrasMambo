@@ -26,13 +26,19 @@ const rawDir = `${root}qgis/layers/nearby-raw/`;
 mkdirSync(rawDir, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// One saved answer per cluster of nearby routes (a handful of questions for all routes, not one each).
+// One saved answer per cluster of nearby routes. Each saved file remembers the box it covered
+// (`_box`), so a saved answer is reused by any later cluster that lies inside it.
+const saved = readdirSync(rawDir).filter((f) => f.endsWith(".json")).map((f) => ({ f, json: JSON.parse(readFileSync(`${rawDir}${f}`, "utf8")) })).filter((x) => x.json._box);
+const inside = (need, have) => need[0] >= have[0] && need[1] >= have[1] && need[2] <= have[2] && need[3] <= have[3];
 async function fetchCluster(c, i) {
-  const file = `${rawDir}cluster-${String(i).padStart(2, "0")}-${c.ids[0]}.json`;
-  if (existsSync(file)) return JSON.parse(readFileSync(file, "utf8")).elements;
+  const box = widen(c.bbox, Math.max(feet, 500));
+  const hit = saved.find((x) => inside(box, x.json._box));
+  if (hit) return hit.json.elements;
   console.log(`asking for cluster ${i + 1} (${c.ids.length} routes)`);
-  const json = await overpass(overpassQuery(widen(c.bbox, Math.max(feet, 500))), { log: (m) => console.log("  " + m) });
-  writeFileSync(file, JSON.stringify(json));
+  const json = await overpass(overpassQuery(box), { log: (m) => console.log("  " + m) });
+  json._box = box;
+  writeFileSync(`${rawDir}cluster-${box.map((v) => v.toFixed(3)).join("_")}.json`, JSON.stringify(json));
+  saved.push({ f: "new", json });
   await sleep(3000);
   return json.elements;
 }
