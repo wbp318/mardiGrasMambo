@@ -4,6 +4,10 @@ Run through QGIS's own Python (see docs/qgis.md): node scripts/qgis.mjs qfield
 It reads qgis/mobile/mardi-gras.gpkg (written by `node scripts/qgis.mjs package`). The street map is
 drawn from OpenStreetMap data cut around the routes (scripts/offline-basemap.mjs), not from downloaded
 tiles. Map data: (c) OpenStreetMap contributors, Open Database License.
+
+Made for a phone: it opens on New Orleans, not the whole Gulf; layers appear only at scales where they
+read well; parade dots cluster when zoomed out; a tap shows a short card (aliases, hidden codes, a
+summary line); bookmarks jump to every region and route; map themes switch views in one tap.
 """
 import os
 import shutil
@@ -11,10 +15,13 @@ import sys
 import zipfile
 
 from qgis.core import (
-    QgsApplication, QgsCategorizedSymbolRenderer, QgsCoordinateReferenceSystem, QgsFillSymbol, QgsLineSymbol,
-    QgsMarkerSymbol, QgsPalLayerSettings, QgsProject, QgsRectangle, QgsRendererCategory, QgsSingleSymbolRenderer,
-    QgsTextBufferSettings, QgsTextFormat, QgsVectorLayer, QgsVectorLayerSimpleLabeling,
+    QgsApplication, QgsBookmark, QgsCategorizedSymbolRenderer, QgsCoordinateReferenceSystem, QgsCoordinateTransform,
+    QgsEditorWidgetSetup, QgsField, QgsFillSymbol, QgsLineSymbol, QgsMapThemeCollection, QgsMarkerSymbol,
+    QgsPalLayerSettings, QgsPointClusterRenderer, QgsProject, QgsReferencedRectangle, QgsRectangle,
+    QgsRendererCategory, QgsSingleSymbolRenderer, QgsTextBufferSettings, QgsTextFormat, QgsVectorLayer,
+    QgsVectorLayerSimpleLabeling,
 )
+from qgis.PyQt.QtCore import QVariant
 from qgis.PyQt.QtGui import QColor, QFont
 
 try:
@@ -26,6 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GPKG = os.path.join(HERE, "mobile", "mardi-gras.gpkg")
 OUTDIR = os.path.join(HERE, "qfield")
 NAME = "mardi-gras-qfield"
+START = (-90.1200, 29.9150, -90.0450, 29.9750)  # New Orleans, Uptown to the Quarter: west, south, east, north
 if not os.path.exists(GPKG):
     sys.exit("missing %s: run node scripts/qgis.mjs package first" % GPKG)
 
@@ -35,9 +43,10 @@ app.initQgis()
 
 shutil.rmtree(OUTDIR, ignore_errors=True)
 os.makedirs(OUTDIR)
-shutil.copy(GPKG, os.path.join(OUTDIR, "mardi-gras.gpkg"))
 gpkg = os.path.join(OUTDIR, "mardi-gras.gpkg")
+shutil.copy(GPKG, gpkg)
 
+WGS84 = QgsCoordinateReferenceSystem("EPSG:4326")
 project = QgsProject.instance()
 project.setCrs(QgsCoordinateReferenceSystem("EPSG:3857"))
 project.setTitle("Mardi Gras Mambo: routes and places, offline")
@@ -51,6 +60,7 @@ def load(name, title):
     if not layer.isValid():
         print("skipping %s: not in the package" % name)
         return None
+    layer.setReadOnly(True)
     project.addMapLayer(layer)
     return layer
 
@@ -64,15 +74,16 @@ def categories(field, table, symbol):
     return QgsCategorizedSymbolRenderer(field, cats)
 
 
-def label(layer, field, size=8, max_scale=None, along_line=False):
+def label(layer, field, size=7, zoomed_in_to=None, zoomed_out_to=None, along_line=False):
+    """Labels show between two scale denominators: not farther out than `zoomed_out_to`, not closer than `zoomed_in_to`."""
     s = QgsPalLayerSettings()
     s.fieldName = field
     f = QgsTextFormat()
-    f.setFont(QFont("Arial", size))
+    f.setFont(QFont("Arial"))
     f.setSize(size)
     b = QgsTextBufferSettings()
     b.setEnabled(True)
-    b.setSize(1)
+    b.setSize(0.8)
     f.setBuffer(b)
     s.setFormat(f)
     if along_line:
@@ -80,72 +91,130 @@ def label(layer, field, size=8, max_scale=None, along_line=False):
             s.placement = Qgis.LabelPlacement.Line
         except Exception:
             s.placement = QgsPalLayerSettings.Line
-    if max_scale:
+    if zoomed_out_to or zoomed_in_to:
         s.scaleVisibility = True
-        s.minimumScale = max_scale
+        s.minimumScale = zoomed_out_to or 0
+        s.maximumScale = zoomed_in_to or 0
     layer.setLabeling(QgsVectorLayerSimpleLabeling(s))
     layer.setLabelsEnabled(True)
 
 
+def visible_between(layer, zoomed_out_to):
+    """The layer draws only when the scale denominator is at most `zoomed_out_to` (closer in than 1:N)."""
+    layer.setScaleBasedVisibility(True)
+    layer.setMinimumScale(zoomed_out_to)
+    layer.setMaximumScale(0)
+
+
+def card(layer, title_expr, aliases, hidden, virtual=()):
+    """What a tap shows: a title, readable field names, no codes, and short summary lines."""
+    layer.setDisplayExpression(title_expr)
+    for expr_name, expr in virtual:
+        layer.addExpressionField(expr, QgsField(expr_name, QVariant.String))
+    for field, alias in aliases.items():
+        i = layer.fields().indexFromName(field)
+        if i >= 0:
+            layer.setFieldAlias(i, alias)
+    for field in hidden:
+        i = layer.fields().indexFromName(field)
+        if i >= 0:
+            layer.setEditorWidgetSetup(i, QgsEditorWidgetSetup("Hidden", {}))
+
+
 order = []  # bottom to top
+LINE = lambda w: QgsLineSymbol.createSimple({"width": str(w), "capstyle": "round", "joinstyle": "round"})
+DOT = lambda size: QgsMarkerSymbol.createSimple({"size": str(size), "outline_color": "white", "outline_width": "0.3"})
 
 water = load("base_water", "Water")
 if water:
     water.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple({"color": "#aad3df", "outline_style": "no"})))
+    visible_between(water, 150000)
     order.append(water)
 parks = load("base_parks", "Parks")
 if parks:
     parks.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple({"color": "#cdebb0", "outline_style": "no"})))
+    visible_between(parks, 80000)
     order.append(parks)
 streets = load("base_streets", "Streets (OpenStreetMap)")
 if streets:
-    line = lambda w: QgsLineSymbol.createSimple({"width": str(w), "capstyle": "round", "joinstyle": "round"})
     streets.setRenderer(categories("kind", {
-        "motorway": ("#e892a2", "Motorway", 1.6), "trunk": ("#f9b29c", "Trunk", 1.5), "primary": ("#fcd6a4", "Primary", 1.3),
-        "secondary": ("#f7fabf", "Secondary", 1.1), "tertiary": ("#ffffff", "Tertiary", 0.9),
-        "residential": ("#ffffff", "Residential", 0.7), "service": ("#e4e4e4", "Service", 0.35),
-        "footway": ("#d9a3a3", "Footway", 0.25), "cycleway": ("#9ab3e6", "Cycleway", 0.25),
-    }, line))
-    streets.renderer().setSourceSymbol(line(0.5))
+        "motorway": ("#e892a2", "Motorway", 1.0), "trunk": ("#f9b29c", "Trunk", 0.9), "primary": ("#fcd6a4", "Primary", 0.8),
+        "secondary": ("#f7fabf", "Secondary", 0.65), "tertiary": ("#ffffff", "Tertiary", 0.55),
+        "residential": ("#ffffff", "Residential", 0.42), "service": ("#e4e4e4", "Service", 0.2),
+        "cycleway": ("#9ab3e6", "Cycleway", 0.15),
+    }, LINE))
+    streets.renderer().setSourceSymbol(LINE(0.3))
     streets.renderer().sourceSymbol().setColor(QColor("#ffffff"))
-    label(streets, "name", 7, 12000, True)
+    label(streets, "name", 7, zoomed_out_to=12000, along_line=True)
+    visible_between(streets, 80000)
+    card(streets, '"name"', {"name": "Street", "kind": "Kind"}, ["osm"])
     order.append(streets)
 tram = load("base_tram", "Streetcar lines")
 if tram:
-    tram.setRenderer(QgsSingleSymbolRenderer(QgsLineSymbol.createSimple({"color": "#7f7f7f", "width": "0.6", "line_style": "dash"})))
+    tram.setRenderer(QgsSingleSymbolRenderer(QgsLineSymbol.createSimple({"color": "#7f7f7f", "width": "0.4", "line_style": "dash"})))
+    visible_between(tram, 80000)
     order.append(tram)
 
 regions = load("regions", "Regions")
 if regions:
-    regions.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple({"color": "0,0,0,0", "outline_color": "#5b2c83", "outline_width": "0.8", "outline_style": "dash"})))
-    label(regions, "name", 9)
+    regions.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple({"color": "0,0,0,0", "outline_color": "#5b2c83", "outline_width": "0.35", "outline_style": "dash"})))
+    label(regions, "name", 8, zoomed_in_to=300000)  # region names only while zoomed far out
+    card(regions, '"name"', {"name": "Region", "counties": "Parishes and counties", "places": "Places"}, ["id", "slug"])
     order.append(regions)
 
+SERVICES = {
+    "toilets": ("#0b7285", "Restroom", 2.2), "parking": ("#495057", "Parking", 1.8), "pharmacy": ("#2b8a3e", "Pharmacy", 2.2),
+    "medical": ("#e03131", "Hospital, clinic or first aid", 2.4), "transit": ("#1971c2", "Streetcar or bus stop", 1.8),
+}
+DRINKS = {"bar": ("#c2255c", "Bar", 2.2), "liquor": ("#7048e8", "Liquor store", 2.2), "fuel": ("#e8590c", "Gas station", 2.2)}
 nearby = load("near_routes", "Near the routes (OpenStreetMap, volunteer-edited)")
 if nearby:
-    nearby.setRenderer(categories("kind", {
-        "bar": ("#c2255c", "Bar", 3.2), "liquor": ("#7048e8", "Liquor store", 3.2), "fuel": ("#e8590c", "Gas station", 3.2),
-        "toilets": ("#0b7285", "Restroom", 3.2), "parking": ("#495057", "Parking", 2.6), "pharmacy": ("#2b8a3e", "Pharmacy", 3.2),
-        "medical": ("#e03131", "Hospital, clinic or first aid", 3.4), "transit": ("#1971c2", "Streetcar or bus stop", 2.6),
-    }, lambda size: QgsMarkerSymbol.createSimple({"size": str(size), "outline_color": "white"})))
-    label(nearby, "name", 7, 6000)
+    sm = nearby.styleManager()
+    nearby.setRenderer(categories("kind", {**SERVICES, **DRINKS}, DOT))
+    sm.addStyleFromLayer("everything")
+    nearby.setRenderer(categories("kind", SERVICES, DOT))
+    sm.addStyleFromLayer("services")
+    nearby.setRenderer(categories("kind", DRINKS, DOT))
+    sm.addStyleFromLayer("drinks")
+    nearby.setRenderer(categories("kind", {**SERVICES, **DRINKS}, DOT))
+    sm.setCurrentStyle("everything")
+    label(nearby, "name", 6.5, zoomed_out_to=4000)
+    visible_between(nearby, 40000)
+    card(nearby, 'coalesce("name", "kindLabel")',
+         {"kindLabel": "Kind", "name": "Name", "routes": "Near route", "feetFromRoute": "Feet from the route"},
+         ["kind", "group", "osm"],
+         [("Note", "'OpenStreetMap, volunteer-edited: hours and open or closed are not known'")])
     order.append(nearby)
 
 routes = load("routes", "Traced routes")
 if routes:
     routes.setRenderer(categories("review", {
-        "developer-reviewed": ("#1b7f3b", "Developer reviewed", 1.4), "unreviewed": ("#d9480f", "Unreviewed trace", 1.4),
-    }, lambda w: QgsLineSymbol.createSimple({"width": str(w)})))
-    label(routes, "group", 8, 40000)
+        "developer-reviewed": ("#1b7f3b", "Reviewed by a developer", 1.1), "unreviewed": ("#d9480f", "Unreviewed trace", 1.1),
+    }, lambda w: QgsLineSymbol.createSimple({"width": str(w), "capstyle": "round", "joinstyle": "round"})))
+    label(routes, "group", 7, zoomed_out_to=30000, along_line=True)
+    visible_between(routes, 400000)
+    card(routes, '"group"', {"group": "Route", "town": "Town", "miles": "Miles", "legs": "Legs", "parades": "Parades on it", "review": "Review", "season": "Season"},
+         ["region", "year", "directionKnown"])
     order.append(routes)
 
 parades = load("parades", "Parades (season date)")
 if parades:
-    parades.setRenderer(categories("evidence", {
-        "confirmed": ("#1b7f3b", "Confirmed on an organizer, city or transit page", 3.0),
-        "reported": ("#1971c2", "Reported by tourism or news", 3.0),
-        "expected": ("#868e96", "Expected from the usual slot", 3.0),
-    }, lambda size: QgsMarkerSymbol.createSimple({"size": str(size), "outline_color": "white"})))
+    inner = categories("evidence", {
+        "confirmed": ("#1b7f3b", "Confirmed on an organizer, city or transit page", 2.6),
+        "reported": ("#1971c2", "Reported by tourism or news", 2.6),
+        "expected": ("#868e96", "Expected from the usual slot", 2.6),
+    }, DOT)
+    cluster = QgsPointClusterRenderer()
+    cluster.setEmbeddedRenderer(inner)
+    cluster.setTolerance(4)
+    parades.setRenderer(cluster)
+    label(parades, "name", 7, zoomed_out_to=30000)
+    card(parades, '"name"',
+         {"name": "Parade", "place": "Town", "date": "Date", "time": "Time", "evidence": "How sure", "counties": "County or parish", "routeStatus": "Route"},
+         ["id", "region", "state", "tags", "group"],
+         [("When", "coalesce(\"date\", 'no date yet') || coalesce(', ' || \"time\", '')"),
+          ("Sure", "CASE \"evidence\" WHEN 'confirmed' THEN 'Confirmed on a page the organizer, city or transit authority runs' "
+                   "WHEN 'reported' THEN 'Reported by tourism or news, not yet by the organizer' ELSE 'Expected: no date posted yet, so this is the usual slot' END")])
     order.append(parades)
 
 root = project.layerTreeRoot()
@@ -155,14 +224,49 @@ for layer in reversed(order):  # the last inserted at 0 ends on top
     root.insertChildNode(0, clone)
     root.removeChildNode(node)
 
+# Start on New Orleans.
+to_map = QgsCoordinateTransform(WGS84, project.crs(), project)
+start = QgsRectangle(START[0], START[1], START[2], START[3])
+project.viewSettings().setDefaultViewExtent(QgsReferencedRectangle(to_map.transformBoundingBox(start), project.crs()))
+
+# Bookmarks: the start, every region, every route.
+mgr = project.bookmarkManager()
+def bookmark(name, group, rect):
+    b = QgsBookmark()
+    b.setName(name)
+    b.setGroup(group)
+    b.setExtent(QgsReferencedRectangle(rect, WGS84))
+    mgr.addBookmark(b)
+bookmark("New Orleans, Uptown to the Quarter", "Start here", start)
 if regions:
-    ext = QgsRectangle()
-    for l in (regions,):
-        ext.combineExtentWith(l.extent())
-    from qgis.core import QgsCoordinateTransform, QgsReferencedRectangle
-    to = QgsCoordinateTransform(regions.crs(), project.crs(), project)
-    from qgis.core import QgsProject as _P
-    project.viewSettings().setDefaultViewExtent(QgsReferencedRectangle(to.transformBoundingBox(ext), project.crs()))
+    for f in sorted(regions.getFeatures(), key=lambda f: f["name"]):
+        bookmark(f["name"], "Regions", f.geometry().boundingBox())
+if routes:
+    for f in sorted(routes.getFeatures(), key=lambda f: f["group"]):
+        box = f.geometry().boundingBox()
+        box.grow(max(box.width(), box.height()) * 0.15 + 0.0005)
+        bookmark("%s (%s)" % (f["group"], f["town"]), "Routes", box)
+
+# Map themes: one tap each.
+def theme(name, layers_and_styles):
+    rec = QgsMapThemeCollection.MapThemeRecord()
+    recs = []
+    for layer, style in layers_and_styles:
+        r = QgsMapThemeCollection.MapThemeLayerRecord(layer)
+        if style:
+            r.currentStyle = style
+            r.usingCurrentStyle = True
+        recs.append(r)
+    rec.setLayerRecords(recs)
+    project.mapThemeCollection().insert(name, rec)
+base = [l for l in (water, parks, streets, tram) if l]
+if routes and parades:
+    theme("Everything", [(l, None) for l in order] if not nearby else [(l, "everything" if l is nearby else None) for l in order])
+    theme("Routes only", [(l, None) for l in base + [x for x in (regions, routes) if x]])
+    theme("Parades only", [(l, None) for l in base + [x for x in (regions, parades) if x]])
+    if nearby:
+        theme("Walking plan", [(l, "services" if l is nearby else None) for l in base + [routes, nearby]])
+        theme("Drinks and fuel", [(l, "drinks" if l is nearby else None) for l in base + [routes, nearby]])
 
 out = os.path.join(OUTDIR, NAME + ".qgz")
 project.write(out)
@@ -170,5 +274,5 @@ zpath = os.path.join(OUTDIR, NAME + ".zip")
 with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
     z.write(out, NAME + "/" + NAME + ".qgz")
     z.write(gpkg, NAME + "/mardi-gras.gpkg")
-print("wrote", zpath, "(%.1f MB)" % (os.path.getsize(zpath) / 1e6))
+print("wrote", zpath, "(%.1f MB), %d bookmarks, %d themes" % (os.path.getsize(zpath) / 1e6, len(mgr.bookmarks()), len(project.mapThemeCollection().mapThemes())))
 app.exitQgis()
