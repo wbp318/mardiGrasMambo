@@ -15,19 +15,25 @@ EARTH_M = 6371008.8
 
 # kind -> label, group, tag test, map-service selectors
 KINDS = {
-    # The specific nightlife kinds come first: a place gets the first kind that fits, so a bar tagged jazz is a jazz club.
+    # The specific nightlife kinds come first: a place gets the first kind that fits, so a bar named for a club is a club.
+    "stripclub": ("Gentlemen's club", "Nightlife and food",
+                  lambda t: t.get("amenity") == "stripclub" or "strip" in (t.get("club") or "").lower() or bool(t.get("adult_entertainment"))
+                  or (t.get("amenity") in ("bar", "pub", "nightclub") and re.search(r"gentlem[ae]n|strip ?club|cabaret|burlesque|hustler|go-?go", t.get("name") or "", re.I) is not None),
+                  ['["amenity"="stripclub"]', '["club"~"strip",i]', '["adult_entertainment"]',
+                   '["amenity"~"^(bar|pub|nightclub)$"]["name"~"gentlem[ae]n|strip ?club|cabaret|burlesque|hustler|go-?go",i]']),
+    # A bar tagged jazz is a jazz club, not a plain bar.
     "jazz": ("Jazz club", "Nightlife and food",
              lambda t: "jazz" in (t.get("music_genre") or "").lower() or (t.get("amenity") in ("music_venue", "bar", "pub", "nightclub") and "jazz" in (t.get("name") or "").lower()),
              ['["music_genre"~"jazz",i]', '["amenity"~"^(music_venue|bar|pub|nightclub)$"]["name"~"jazz",i]']),
     "comedy": ("Comedy club", "Nightlife and food",
                lambda t: t.get("amenity") == "comedy_club" or t.get("theatre:genre") == "comedy" or (t.get("amenity") in ("theatre", "nightclub", "bar", "arts_centre", "music_venue") and "comedy" in (t.get("name") or "").lower()),
                ['["amenity"="comedy_club"]', '["theatre:genre"="comedy"]', '["amenity"~"^(theatre|nightclub|bar|arts_centre|music_venue)$"]["name"~"comedy",i]']),
-    "restaurant": ("Restaurant", "Nightlife and food", lambda t: t.get("amenity") == "restaurant", ['["amenity"="restaurant"]']),
-    "smoke": ("Smoke shop", "Smoke and cannabis", lambda t: t.get("shop") in ("tobacco", "e-cigarette"), ['["shop"~"^(tobacco|e-cigarette)$"]']),
-    "dispensary": ("Dispensary", "Smoke and cannabis", lambda t: t.get("shop") == "cannabis", ['["shop"="cannabis"]']),
     "bar": ("Bar", "Drinks", lambda t: t.get("amenity") in ("bar", "pub", "nightclub"), ['["amenity"~"^(bar|pub|nightclub)$"]']),
     "liquor": ("Liquor store", "Drinks", lambda t: t.get("shop") == "alcohol", ['["shop"="alcohol"]']),
     "fuel": ("Gas station", "Drinks", lambda t: t.get("amenity") == "fuel", ['["amenity"="fuel"]']),
+    "restaurant": ("Restaurant", "Nightlife and food", lambda t: t.get("amenity") == "restaurant", ['["amenity"="restaurant"]']),
+    "smoke": ("Smoke shop", "Smoke and cannabis", lambda t: t.get("shop") in ("tobacco", "e-cigarette"), ['["shop"~"^(tobacco|e-cigarette)$"]']),
+    "dispensary": ("Dispensary", "Smoke and cannabis", lambda t: t.get("shop") == "cannabis", ['["shop"="cannabis"]']),
     "toilets": ("Restroom", "Services", lambda t: t.get("amenity") == "toilets", ['["amenity"="toilets"]']),
     "parking": ("Parking", "Services", lambda t: t.get("amenity") == "parking", ['["amenity"="parking"]']),
     "pharmacy": ("Pharmacy", "Services", lambda t: t.get("amenity") == "pharmacy", ['["amenity"="pharmacy"]']),

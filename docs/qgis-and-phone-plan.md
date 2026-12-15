@@ -43,21 +43,24 @@ Then, after a test on a real phone:
 
 A first phone test (2026-12-15) showed a parade with a date and no time. That is the data rule working: a time with no cited page is null, and Confirmed comes only from an organizer's, city's or transit authority's own page. The aim now is to get a cited time onto as many parades as possible.
 
-Where the 2027 season stood on 2026-12-15 (303 parades in the QGIS layers):
+Where the 2027 season stood on 2026-12-15, after the New Orleans pass below (303 parades in the QGIS layers):
 
-| Group | Parades | With a posted time | No time |
+| Group | Parades | With a posted 2027 time | Without |
 |---|---|---|---|
-| Reported or Confirmed date | 190 | 179 | 11 |
-| Expected (no 2027 date yet) | 113 | 104 show last season's usual time, an estimate | 9 |
-| Total with no time | | | 20 |
+| Confirmed or Reported date | 191 | 141 | 50 |
+| Expected (no 2027 date yet) | 112 | 0 (an Expected parade has no posted time) | 112, shown as "usually HH:MM (past seasons)" when a past season has one |
 
-The 20 with no time, by region: New Orleans area 5, Baton Rouge and the Florida Parishes 5, Bayou and River Parishes 3, Acadiana 2, North and Central Louisiana 2, Mississippi Gulf Coast 1, Mobile and Baldwin 1, Southwest Louisiana 1. Of the 11 with a Reported or Confirmed date, one is Confirmed (a city's own page has the date but no hour).
+Of the 50 dated parades with no posted time, 37 show "usually HH:MM (past seasons)" and 13 show "time not posted yet". 19 of all 303 have no time of any kind.
+
+**Found and fixed 2026-12-15:** before this, the phone and web views fell back to a parade's usual (past seasons) time and showed it as a plain time when a dated run had none: 53 parades showed last season's time as if it were this season's. The layers now keep `time` (posted for 2027) apart from `usualTime`, and every view says "usually" or "not posted yet".
+
+**New Orleans pass, 2026-12-15 (fork PR 17):** a comparison with another site's list (the same dates on all 46 matches) pointed at parades whose own pages might state a time. Read on each krewe's own page: 15 start times added (Confirmed), 7 dates confirmed without a time, and one new 2027 run (N.O.M.T.O.C.). That site is not a source: its listing says its times are "based on each parade's traditional day to roll". Endymion's "4:00 pm" (Samedi Gras, the block party) and Bosom Buddies' 11:15 AM (a ceremony) were not used. About 24 New Orleans parades still show no 2027 time on a page that could be read, among them Rex, Zulu, Thoth, Bacchus, Proteus, Chaos, Babylon, d'Etat and Iris; re-read their own pages after the late-December lists.
 
 Steps, in order:
 
-1. **The 20 with no time.** For each, read the organizer's page, then the city's, then the tourism page, and record a time only where a page states one, with that page cited. A time from tourism or news makes the run Reported, never Confirmed.
+1. **The parades with no posted time.** For each, read the organizer's page, then the city's, then the tourism page, and record a time only where a page states one, with that page cited. A time from tourism or news makes the run Reported, never Confirmed.
 2. **Reported to Confirmed.** Where an organizer's, city's or transit authority's own page posts the time and date, move the run to Confirmed.
-3. **Expected to dated.** For the 104 Expected parades showing last season's usual time, replace it with the 2027 time as organizers post it. The late-December pass (issue 18, after the lists publish around 12-26) is the big one.
+3. **Expected to dated.** For the Expected parades showing a past season's usual time, replace it with the 2027 time as organizers post it. The late-December pass (issue 18, after the lists publish around 12-26) is the big one.
 4. **Source watch.** Teach `scripts/watch-sources.mjs` to flag a changed time on a source page, not only a changed date. It already misses dates written like "06 Feb" and does not press "Load More"; fix those too.
 5. **Say it plainly in every view.** On the phone and the web map, show "time not posted yet" instead of NULL, and "usually 18:00" for an Expected parade (times in 24-hour form, like 14:00) so last season's time is not read as 2027's. Done in the phone project v6 and the explore map.
 6. **Count it.** After each pass, print how many parades have a time, by certainty, so progress is a number.

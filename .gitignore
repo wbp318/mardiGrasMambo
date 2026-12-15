@@ -71,3 +71,4 @@ qgis/qfield/
 explore/data.js
 __pycache__/
 *.pyc
+explore/statewide.js
