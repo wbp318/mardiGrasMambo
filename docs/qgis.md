@@ -10,7 +10,7 @@ node scripts/qgis.mjs project                # export, then build qgis/mardi-gra
 node scripts/qgis.mjs check                  # export, then check the layers with QGIS's geometry engine
 node scripts/qgis.mjs render <west,south,east,north> <out.png>   # draw the project over the street map
 node scripts/qgis.mjs package                # write qgis/mobile/: a GeoPackage, a GPX and a KML for a phone
-node scripts/qgis.mjs qfield                 # package, then qgis/qfield/mardi-gras-qfield.zip: a project that works with no signal
+node scripts/qgis.mjs qfield                 # package, then qgis/qfield/mardi-gras-nola-v3.zip: a project that works with no signal
 node scripts/nearby-places.mjs all           # places near every traced route (see docs/qgis-and-phone-plan.md)
 node scripts/offline-basemap.mjs             # streets, parks and water around the routes, for the offline project
 node scripts/build-explore.mjs               # the layered web map in explore/ (see docs/explore-tutorial.md)
@@ -67,15 +67,16 @@ A new region needs a `bbox` in its `region.json` that does not overlap another r
 
 ## The offline phone project (QField)
 
-`node scripts/qgis.mjs qfield` writes `qgis/qfield/mardi-gras-qfield.zip`. It holds one QGIS project and one GeoPackage with the regions, traced routes, parades, places near the routes and a street map (streets, streetcar lines, parks, water) cut from OpenStreetMap data around the routes. It needs no signal. The street map is built from data, not downloaded tiles, because OpenStreetMap's tile servers do not allow pre-fetching tiles for offline use.
+`node scripts/qgis.mjs qfield` writes `qgis/qfield/mardi-gras-nola-v3.zip`. It holds one QGIS project and one GeoPackage with the regions, traced routes, parades, places near the routes and a street map (streets, streetcar lines, parks, water) cut from OpenStreetMap data around the routes. It needs no signal. The street map is built from data, not downloaded tiles, because OpenStreetMap's tile servers do not allow pre-fetching tiles for offline use.
 
 To test on an iPhone: get the zip onto the phone (AirDrop from a Mac, iCloud Drive, a cloud drive or email to yourself), then in QField choose the open or import option and pick the zip. Read `docs/explore-tutorial.md` for what each layer means. Rivers drawn as relations (the Mississippi) are not in the street map yet.
 
 ### What the phone project does
 
-- **Opens on New Orleans**, not the whole Gulf. The Start here bookmark returns to it.
+- **Opens on New Orleans**, not the whole Gulf. The Start here bookmark returns to it. The project has a new name each version (`mardi-gras-nola-v3`) because QField remembers a project's view by name; delete the older project in QField when you load a new one.
+- **An online street map underneath**, drawn only for the view on screen and only with signal. With no signal it is blank at region scale and the offline streets take over once zoomed in.
 - **Scale-aware layers.** Regions and parade dots show at every scale. Routes appear at about 1:400,000 and closer, streets and parks at 1:80,000, places near routes at 1:40,000, with labels only when zoomed in. Parade dots cluster into counted bubbles when zoomed out.
 - **A tap shows a short card**, not a data table: readable field names, no internal codes, a When line and a How sure line for parades, a note on where places come from.
-- **Bookmarks** for every region and every traced route (64 in all), in groups.
+- **Bookmarks** for the start and every region (QField draws each bookmark as a pin, so routes are found with the search button instead).
 - **Map themes**, one tap each: Everything, Routes only, Parades only, Walking plan (restrooms, parking, pharmacies, medical, streetcar and bus stops) and Drinks and fuel.
 
