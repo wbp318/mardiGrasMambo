@@ -20,7 +20,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, att
 const routeLine = new Map(D.routes.features.map((f) => [f.properties.group, f]));
 const paradesByGroup = new Map();
 for (const p of D.paradeRoutes) paradesByGroup.set(p.group, [...(paradesByGroup.get(p.group) ?? []), p]);
-const when = (p) => `${esc(p.date ?? "no date yet")}${p.time ? ", " + esc(p.time) : ""}`;
+const when = (p) => `${esc(p.date ?? "no date yet")}${p.time ? (p.evidence === "expected" ? ", usually " : ", ") + esc(p.time) : ", time not posted yet"}`;
 const paradeCard = (p) => `<b>${esc(p.name)}</b>${esc(p.place)}<br>${when(p)}<br><i>${EV[p.evidence][1]}</i>`;
 
 // Region boxes
