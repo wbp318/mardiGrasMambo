@@ -23,6 +23,10 @@ Maps and records of things that matter locally, such as levees, drainage and rou
 - A funder will want evidence: a small, real pilot area, a named local sponsor (a parish, a levee district or a university), and letters of support.
 - Public bodies usually have to be the applicant or a partner for the government programs in [opportunities.md](opportunities.md).
 
+## A candidate sponsor
+
+A public levee district is the natural sponsor: it owns the records and the decisions, and funders ask for its support. The Fifth Louisiana Levee District (East Carroll, Madison, Tensas, Concordia and Avoyelles parishes) is the candidate in the project's home area; see [opportunities.md](opportunities.md). It has not been contacted, and a district board acts by vote.
+
 ## Before anyone applies
 
 1. Decide who the applicant is, and whether it is one party or a partnership.

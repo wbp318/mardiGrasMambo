@@ -35,8 +35,18 @@ The Corps is the natural partner for levee data: it runs the National Levee Data
 |---|---|---|---|
 | **ERDC Broad Agency Announcement** | A standing call for research proposals across ERDC's labs, with a geospatial section. Past announcements invite small businesses, including women-owned, HUBZone, 8(a) and service-disabled veteran-owned firms. Proposals go to the ERDC BAA mailbox. | The 2025 announcement listed a closing date of December 31, 2025. A newer one was not found: check SAM.gov. | [2025 ERDC BAA on SAM.gov](https://sam.gov/opp/a871526c07e04dbeaff9a57a8ef665aa/view) |
 | **Civil Works commercial solutions openings** | A SAM.gov notice for Civil Works strategic focus areas. Its terms were not read. | Listed; read it before relying on it. | [SAM.gov notice](https://sam.gov/opp/792f7f84d0b84d38ab2ddbb272ba5346/view) |
-| **A local levee sponsor** | Most levees in the database belong to local sponsors, not the Corps, and the data depends on them. A letter from a levee district or parish is the kind of evidence every funder above asks for. | Not researched in detail. | [Army.mil](https://www.army.mil/article/276211) |
+| **A local levee sponsor** | Most levees in the database belong to local sponsors, not the Corps, and the data depends on them. A letter from a levee district or parish is the kind of evidence every funder above asks for. | A candidate is named below. | [Army.mil](https://www.army.mil/article/276211) |
 | **Federal registration** | A company needs a SAM.gov registration to take federal awards. It takes weeks. | Already in the research repository's own plan. | |
+
+### A candidate local sponsor: the Fifth Louisiana Levee District
+
+In northeast Louisiana the natural candidate is the **Fifth Louisiana Levee District**, a public body that covers East Carroll, Madison, Tensas, Concordia and Avoyelles parishes, about 350 miles of levee according to one 2019 news article (to be confirmed with the district). It is the kind of local sponsor the national levee database depends on, and its territory is the home area of the research repository this folder links.
+
+- **What is known:** it is listed with the state as a board (its meeting minutes are public through the state's boards and commissions site), and it belongs to the Association of Levee Boards of Louisiana. Sources: [state boards and commissions page](https://wwwcfprd.doa.louisiana.gov/boardsAndCommissions/viewMembers.cfm?board=141), [2019 news article on the district's territory](https://www.yahoo.com/news/mighty-mississippi-river-rising-louisiana-143212874.html).
+- **What is not known:** whether the district wants a mapping pilot, what records it holds, how it approves a pilot, or how it would issue a letter of support. A board acts by vote, so a letter would be the board's decision on its own timeline. Nobody has been contacted by this folder.
+- **A pilot would give it something concrete.** See [levee-mapping-plan.md](levee-mapping-plan.md): a few miles first, with the cost per mile measured, then a go or no-go.
+- **Rules that apply:** a public board buys under public procurement rules and keeps public records, and ethics rules apply to any paid work with it. Ask the district's attorney early.
+- Other districts in the Delta and the state's coastal authority are candidates too; they were not researched here.
 
 ## Arkansas and Mississippi
 
