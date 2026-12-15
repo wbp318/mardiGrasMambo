@@ -53,6 +53,8 @@ tmp/
 !/CONTRIBUTING.md
 !/SECURITY.md
 !/docs/*.md
+# Fork only: the funding research is public on purpose (funding/). The upstream project keeps research notes private, so this line stays out of any upstream pull request.
+!/funding/*.md
 !worker/README.md
 !site/map/README.md
 !site/fonts/README.md
