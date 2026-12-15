@@ -4,6 +4,7 @@
 //   node scripts/qgis.mjs check       export, then check the layers with QGIS's geometry engine
 //   node scripts/qgis.mjs package     export, then write qgis/mobile/: a GeoPackage for QField (iOS and Android), plus GPX and KML
 //   node scripts/qgis.mjs qfield     package, then build qgis/qfield/mardi-gras-qfield.zip: a project that works with no signal
+//   node scripts/qgis.mjs plugin-test  run both plugin algorithms in QGIS (no network); see docs/qgis-plugin.md
 //   node scripts/qgis.mjs render <west,south,east,north> <out.png>   draw the project over the street map (needs the network)
 // Looks for QGIS in QGIS_PREFIX (default C:\OSGeo4W on Windows, /usr elsewhere). See docs/qgis.md.
 import { spawnSync } from "node:child_process";
@@ -15,11 +16,11 @@ const [cmd = "project", ...rest] = process.argv.slice(2);
 const run = (file, args, env = {}) => spawnSync(file, args, { stdio: "inherit", env: { ...process.env, ...env } });
 
 const isRender = cmd === "render";
-if (!["export", "project", "check", "render", "package", "qfield"].includes(cmd)) {
-  console.error("usage: node scripts/qgis.mjs export|project|check|package|qfield|render <box> <out.png>");
+if (!["export", "project", "check", "render", "package", "qfield", "plugin-test"].includes(cmd)) {
+  console.error("usage: node scripts/qgis.mjs export|project|check|package|qfield|plugin-test|render <box> <out.png>");
   process.exit(2);
 }
-if (!isRender) {
+if (!isRender && cmd !== "plugin-test") {
   const exp = run(process.execPath, [`${root}scripts/qgis-export.mjs`, ...(cmd === "export" ? rest : [])]);
   if (cmd === "export" || exp.status > 1) process.exit(exp.status ?? 1);
 }
@@ -30,8 +31,8 @@ if (cmd === "package" || cmd === "qfield") {
   const code = await packageMobile(prefix, win);
   if (cmd === "package" || code) process.exit(code);
 }
-const script = `${root}qgis/${{ project: "build-project.py", check: "check-routes.py", render: "render.py", qfield: "build-qfield.py" }[cmd]}`;
-const scriptArgs = isRender ? rest : [];
+const script = `${root}qgis/${{ project: "build-project.py", check: "check-routes.py", render: "render.py", qfield: "build-qfield.py", "plugin-test": "plugin/mardi_gras_tools/tests/qgis_smoke.py" }[cmd]}`;
+const scriptArgs = isRender ? rest : cmd === "plugin-test" ? [root.replace(/[\\/]$/, "")] : [];
 let result;
 if (win) {
   const bat = [`${prefix}\\bin\\python-qgis-ltr.bat`, `${prefix}\\bin\\python-qgis.bat`].find(existsSync);

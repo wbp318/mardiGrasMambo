@@ -9,6 +9,7 @@ Everything here is on the fork. Nothing is proposed upstream. The maintainer dec
 | Places near routes (bars, liquor, gas, restrooms, parking, pharmacies, medical, transit) | Done: `scripts/nearby-places.mjs`, all 55 traced routes, 1,182 places |
 | Explore web map with layer switches and a route filter | Done: `explore/`, build with `scripts/build-explore.mjs` |
 | Tutorial | Done: `docs/explore-tutorial.md` |
+| QGIS plugin, Mardi Gras Tools (nearby places, track vs route) | Built: `qgis/plugin/`, docs in `docs/qgis-plugin.md` |
 | Offline street map (own streets, parks, water) | In progress: `scripts/offline-basemap.mjs` |
 | QField project package for iPhone | In progress: `node scripts/qgis.mjs qfield` |
 | Mississippi Coast routes | Included (22 routes) |
