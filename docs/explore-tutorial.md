@@ -15,6 +15,14 @@ Then open `explore/index.html` in a browser. It works straight from the file. Th
 
 To put it on a server, copy the `explore/` folder. Nothing in it needs a build step on the server.
 
+## Publish it (the fork's public page)
+
+```sh
+node scripts/publish-explore.mjs <empty folder>   # the page plus an unofficial-experiment note, ready for GitHub Pages
+```
+
+The fork's page is served from the `gh-pages` branch. Rebuild the data, run the command into a fresh folder, and commit that folder's files to `gh-pages`. The page data holds OpenStreetMap place names, so it is built locally and never stored on `main`.
+
 ## The screen
 
 - **Left panel:** search, layers, the distance slider, and notes.
