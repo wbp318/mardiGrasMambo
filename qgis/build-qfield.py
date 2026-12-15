@@ -32,7 +32,7 @@ except ImportError:  # pragma: no cover
 HERE = os.path.dirname(os.path.abspath(__file__))
 GPKG = os.path.join(HERE, "mobile", "mardi-gras.gpkg")
 OUTDIR = os.path.join(HERE, "qfield")
-VERSION = "v6"
+VERSION = "v7"
 NAME = "mardi-gras-nola-" + VERSION  # a new name per version: QField remembers the view of a project by name
 START = (-90.1200, 29.9150, -90.0450, 29.9750)  # New Orleans, Uptown to the Quarter: west, south, east, north
 if not os.path.exists(GPKG):
@@ -206,9 +206,10 @@ if nearby:
     label(nearby, "name", 4.5, zoomed_out_to=4000)
     visible_between(nearby, 40000)
     card(nearby, 'coalesce("name", "kindLabel")',
-         {"kindLabel": "Kind", "name": "Name", "routes": "Near route", "feetFromRoute": "Feet from the route"},
-         ["kind", "group", "osm"],
-         [("Note", "'OpenStreetMap, volunteer-edited: hours and open or closed are not known'")])
+         {"kindLabel": "Kind", "routes": "Near route", "feetFromRoute": "Feet from the route"},
+         ["kind", "group", "osm", "name"],
+         [("Called", "coalesce(\"name\", 'No name on the map')"),
+          ("Note", "'OpenStreetMap, volunteer-edited: hours and open or closed are not known'")])
     order.append(nearby)
 
 walking = load("walking", "Getting there: walking paths (estimates)")
@@ -217,8 +218,9 @@ if walking:
     label(walking, "\"minutes\" || ' min'", 5, zoomed_out_to=8000, along_line=True, expression=True)
     visible_between(walking, 25000)
     card(walking, '"direction"',
-         {"direction": "Path", "name": "From or to", "feet": "Feet", "minutes": "Minutes on foot", "note": "Note"},
-         ["route", "kind", "kindLabel"])
+         {"direction": "Path", "feet": "Feet", "minutes": "Minutes on foot", "note": "Note"},
+         ["route", "kind", "kindLabel", "name"],
+         [("From or to", "coalesce(\"name\", \"kindLabel\" || ' with no name on the map')")])
     order.append(walking)
 
 routes = load("routes", "Traced routes")
@@ -244,8 +246,8 @@ if parade_routes:
          {"name": "Parade", "place": "Town", "miles": "Route miles", "review": "Route reviewed?", "directionKnown": "Direction known", "date": "Date", "time": "Time", "evidence": "How sure"},
          ["id", "group", "date", "time"],
          [("When", "coalesce(\"date\", 'no date yet') || CASE WHEN \"time\" IS NULL THEN ', time not posted yet' WHEN \"evidence\" = 'expected' THEN ', usually ' || format_date(\"time\", 'HH:mm') ELSE ', ' || format_date(\"time\", 'HH:mm') END"),
-          ("Sure", "CASE \"evidence\" WHEN 'confirmed' THEN 'Confirmed on a page the organizer, city or transit authority runs' "
-                   "WHEN 'reported' THEN 'Reported by tourism or news, not yet by the organizer' ELSE 'Expected: no date posted yet, so this is the usual slot' END")])
+          ("Sure", "CASE WHEN \"evidence\" = 'confirmed' THEN 'Confirmed on a page the organizer, city or transit authority runs' "
+                   "WHEN \"evidence\" = 'reported' THEN 'Reported by tourism or news, not yet by the organizer' ELSE 'Expected: no date posted yet, so this is the usual slot' END")])
     order.append(parade_routes)
 
 parades = load("parades", "Parades (season date)")
@@ -267,12 +269,12 @@ if parades:
     parades.setRenderer(cluster)
     label(parades, "name", 5, zoomed_out_to=30000)
     card(parades, '"name"',
-         {"name": "Parade", "place": "Town", "date": "Date", "time": "Time", "evidence": "How sure", "counties": "County or parish", "routeStatus": "Route"},
-         ["id", "region", "state", "tags", "group", "atRouteStart", "date", "time"],
-         [("Route line", "CASE WHEN \"group\" IS NOT NULL AND \"atRouteStart\" THEN 'Its route is drawn on the map from this dot' ELSE 'No traced route yet' END"),
+         {"name": "Parade", "place": "Town", "date": "Date", "time": "Time", "evidence": "How sure", "counties": "County or parish"},
+         ["id", "region", "state", "tags", "group", "atRouteStart", "date", "time", "routeStatus"],
+         [("Route line", "CASE WHEN \"group\" IS NOT NULL AND \"atRouteStart\" THEN 'Its route is drawn on the map from this dot' WHEN \"routeStatus\" = 'map-seen' THEN 'A route map exists but is not traced yet' WHEN \"routeStatus\" = 'text' THEN 'Route described in words, not traced yet' ELSE 'No route posted yet' END"),
           ("When", "coalesce(\"date\", 'no date yet') || CASE WHEN \"time\" IS NULL THEN ', time not posted yet' WHEN \"evidence\" = 'expected' THEN ', usually ' || format_date(\"time\", 'HH:mm') ELSE ', ' || format_date(\"time\", 'HH:mm') END"),
-          ("Sure", "CASE \"evidence\" WHEN 'confirmed' THEN 'Confirmed on a page the organizer, city or transit authority runs' "
-                   "WHEN 'reported' THEN 'Reported by tourism or news, not yet by the organizer' ELSE 'Expected: no date posted yet, so this is the usual slot' END")])
+          ("Sure", "CASE WHEN \"evidence\" = 'confirmed' THEN 'Confirmed on a page the organizer, city or transit authority runs' "
+                   "WHEN \"evidence\" = 'reported' THEN 'Reported by tourism or news, not yet by the organizer' ELSE 'Expected: no date posted yet, so this is the usual slot' END")])
     order.append(parades)
 
 root = project.layerTreeRoot()
