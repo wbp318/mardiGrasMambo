@@ -6,6 +6,8 @@ This is a page that puts every QGIS layer on one map, so you can switch layers o
 
 ```sh
 node scripts/nearby-places.mjs all      # once: places near every traced route (needs the network, takes a few minutes)
+node scripts/offline-basemap.mjs        # once: the streets the walking paths follow
+node scripts/walking-links.mjs          # walking paths from parking, stops and restrooms to each route
 node scripts/build-explore.mjs          # writes explore/data.js from the data and the layers
 ```
 
@@ -21,20 +23,21 @@ To put it on a server, copy the `explore/` folder. Nothing in it needs a build s
 
 ## Walkthrough
 
-1. **Start with the season.** The map opens on all regions with the parades on it. Green dots are Confirmed, which means an organizer's, city's or transit authority's own page gives the 2027 date. Blue is Reported by tourism or news. Gray is Expected: no 2027 date yet, so the parade shows its usual slot.
-2. **Read a dot.** Tap or click one. It shows the parade, the town, the date and time, and how sure the date is.
-3. **Filter by how sure.** Under Parades, untick Expected to see only dates a page states. Untick Confirmed and Reported to see only what is still open.
-4. **Show the routes.** Traced routes are the lines. Green is a route a developer has reviewed against its sources. Orange is an unreviewed trace, so read it against the parade's own page before you rely on it.
-5. **Pick a route.** Click a line. It turns bold, the map zooms to it, and the places layer shows only places near that route. Click an empty spot on the map, or Clear, to see everything again.
-6. **Turn on places near routes.** Two groups of checkboxes: Services (restrooms, parking, pharmacies, hospitals and first aid, streetcar and bus stops) and Drinks and fuel (bars, liquor stores, gas stations). Each box shows how many places there are.
-7. **Set the distance.** The slider hides any place farther than that many feet from a route, from 100 to 500 feet.
-8. **Search.** Type two letters or more of a parade, town or route. Tap a result to fly to a parade or pick a route.
-9. **Plan a walk.** Pick your route, turn on Restroom and Parking and Streetcar stop, and set the slider to 300 feet. You now see what is close enough to walk to between floats.
+1. **It opens on New Orleans**, the same start as the phone project. Pick another place from **Jump to**.
+2. **Pick a view.** The buttons under **Views** switch everything at once, the same as the phone project's map themes: Everything, Routes only, Parades only, Walking plan, Getting there, and Drinks and fuel.
+3. **Read a route.** Every parade with a traced route has its line drawn in its color: green is Confirmed (an organizer's, city's or transit authority's own page gives the 2027 date), blue is Reported (tourism or news), gray is Expected (no 2027 date yet, so it shows the usual slot). Click a line or a dot for the parade, the date and time, and how sure the date is.
+4. **See everything about one route.** Click **Everything about this route**, click a line, or use **Search**. The panel on the left lists every parade on that route with its date, time and how sure, the places near it, and the walking paths to it with the minutes. The map zooms to the route, and only that route's places and paths stay on. Click an empty spot, or **Show everything again**, to clear it.
+5. **Filter by how sure.** Under Parades, untick Expected to see only dates a page states.
+6. **Turn on places near routes.** Services (restrooms, parking, pharmacies, hospitals and first aid, streetcar and bus stops) and drinks and fuel (bars, liquor stores, gas stations). Each box shows how many places there are. The slider hides any place farther than that many feet from a route.
+7. **Getting there on foot.** Tick **Walking paths to the route**, or pick the Getting there view. Dashed dark lines run along streets from the nearest parking, streetcar or bus stop and restroom to the route, and from the route's end to a stop. They keep off the parade route itself, and they show minutes at 3 miles an hour.
+8. **Plan a walk.** Pick your route, choose the Walking plan view and set the slider to 300 feet. You see what is close enough to walk to between floats.
 
 ## What to trust
 
 - Parade dates come from the project's data and carry its rules: every date cites a page.
 - Places come from OpenStreetMap, which volunteers edit. There are no hours, and a place may have closed. Treat one as a lead.
+- Restrooms are leads from OpenStreetMap, not a city's own posted list. The project's rule for the real page is restrooms only where a city posts them.
+- Walking paths are estimates along streets the map lists, not checked on the ground.
 - Routes marked unreviewed are traced by a script from a route written in words. They can be wrong in ways a script cannot see.
 
 ## Use the same layers in QGIS

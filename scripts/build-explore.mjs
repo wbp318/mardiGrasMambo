@@ -14,13 +14,18 @@ const round = (c) => (Array.isArray(c[0]) ? c.map(round) : c.map((v) => Math.rou
 const slim = (layer) => ({ ...layer, features: layer.features.map((f) => ({ ...f, geometry: { ...f.geometry, coordinates: round(f.geometry.coordinates) } })) });
 
 const nearby = existsSync(`${root}qgis/layers/nearby.geojson`) ? read("nearby") : { type: "FeatureCollection", features: [] };
+const walking = existsSync(`${root}qgis/layers/walking.geojson`) ? read("walking") : { type: "FeatureCollection", features: [] };
+// The parade routes share the traced routes' lines, so they carry only their properties and the page joins them by group.
+const paradeRoutes = read("parade_routes").features.map((f) => f.properties);
 const data = {
   built: new Date().toISOString().slice(0, 10),
   regions: slim(read("regions")),
   routes: slim(read("routes")),
   parades: slim(read("parades")),
   nearby: slim(nearby),
+  walking: slim(walking),
+  paradeRoutes,
   kinds: Object.fromEntries(Object.entries(KINDS).map(([k, v]) => [k, { label: v.label, color: v.color, group: v.group }])),
 };
 writeFileSync(`${root}explore/data.js`, `window.EXPLORE = ${JSON.stringify(data)};\n`);
-console.log(`explore/data.js: ${data.regions.features.length} regions, ${data.routes.features.length} routes, ${data.parades.features.length} parades, ${data.nearby.features.length} places`);
+console.log(`explore/data.js: ${data.regions.features.length} regions, ${data.routes.features.length} routes, ${data.parades.features.length} parades, ${data.nearby.features.length} places, ${data.walking.features.length} walking paths, ${paradeRoutes.length} parade routes`);

@@ -19,27 +19,38 @@
       <input id="search" type="search" placeholder="Type a name, town or route" autocomplete="off">
     </label>
     <ul id="results" aria-live="polite"></ul>
+    <label class="field">Jump to
+      <select id="jump"></select>
+    </label>
+  </section>
+  <section id="route-panel" hidden aria-live="polite"></section>
+  <section>
+    <h2>Views</h2>
+    <div id="themes" role="group" aria-label="One-tap views"></div>
   </section>
   <section>
     <h2>Layers</h2>
-    <fieldset><legend>Base</legend>
-      <label><input type="checkbox" id="l-regions" checked> Regions</label>
-      <label><input type="checkbox" id="l-routes" checked> Traced routes</label>
-    </fieldset>
     <fieldset><legend>Parades (2027)</legend>
       <label><span class="dot" style="background:#1b7f3b"></span><input type="checkbox" data-ev="confirmed" checked> Confirmed <small id="n-confirmed"></small></label>
       <label><span class="dot" style="background:#1971c2"></span><input type="checkbox" data-ev="reported" checked> Reported <small id="n-reported"></small></label>
       <label><span class="dot" style="background:#868e96"></span><input type="checkbox" data-ev="expected" checked> Expected <small id="n-expected"></small></label>
+      <label><input type="checkbox" id="l-routes" checked> Draw each parade's route</label>
     </fieldset>
     <fieldset id="near-services"><legend>Near the routes: services</legend></fieldset>
     <fieldset id="near-drinks"><legend>Near the routes: drinks and fuel</legend></fieldset>
+    <fieldset><legend>Getting there</legend>
+      <label><input type="checkbox" id="l-walking"> Walking paths to the route <small id="n-walking"></small></label>
+    </fieldset>
+    <fieldset><legend>Base</legend>
+      <label><input type="checkbox" id="l-regions" checked> Region boxes</label>
+    </fieldset>
     <label class="field">Show places within <output id="feet-out">500</output> feet of a route
       <input id="feet" type="range" min="100" max="500" step="50" value="500">
     </label>
-    <p class="note" id="route-note" hidden></p>
   </section>
   <section class="legal">
-    <p>Places come from OpenStreetMap, which volunteers edit. There are no hours and a place may have closed. A line on this map is a lead, not a promise.</p>
+    <p>Dates come from the project's data: green is Confirmed on an organizer's, city's or transit authority's page, blue is Reported by tourism or news, gray is Expected from the usual slot.</p>
+    <p>Places come from OpenStreetMap, which volunteers edit. There are no hours, and a place may have closed. Restrooms here are leads, not a city's posted list. Walking paths are estimates along streets the map lists, at 3 miles an hour, not checked on the ground.</p>
     <p>Check each city's rules on glass, to-go cups and open containers. Do not drink and drive.</p>
     <p>Map data (c) OpenStreetMap contributors, Open Database License.</p>
   </section>
@@ -49,12 +60,12 @@
 <dialog id="help">
   <h2>How to use this map</h2>
   <ol>
-    <li><b>Move around.</b> Drag the map. Scroll or pinch to zoom. The buttons at the top left zoom too.</li>
-    <li><b>Turn layers on and off.</b> Use the boxes on the left. Start with only Routes and Parades, then add services.</li>
-    <li><b>Read a dot.</b> Green is Confirmed on an organizer, city or transit page. Blue is Reported by tourism or news. Gray is Expected from the usual slot. Tap a dot for the date, time and town.</li>
-    <li><b>Pick a route.</b> Tap a route line. It turns bold, and only the places near that route stay on the map. Tap an empty spot, or Clear, to see them all.</li>
+    <li><b>Move around.</b> Drag the map. Scroll or pinch to zoom. The map opens on New Orleans.</li>
+    <li><b>Pick a view.</b> The buttons under Views switch everything at once: Everything, Routes only, Parades only, Walking plan, Getting there, Drinks and fuel.</li>
+    <li><b>Read a route.</b> Each parade's route is drawn in its color: green Confirmed, blue Reported, gray Expected. Tap a line or a dot for the parade, the date and time, and how sure the date is.</li>
+    <li><b>See everything about one route.</b> Tap a route, or use Search. The panel on the left lists every parade on it with date, time and how sure, the places near it, and the walking paths to it with the minutes.</li>
     <li><b>Set the distance.</b> The slider hides places farther than that many feet from a route.</li>
-    <li><b>Search.</b> Type a parade, a town or a route name and tap a result to fly there.</li>
+    <li><b>Jump.</b> The Jump to list goes to New Orleans or any region.</li>
   </ol>
   <p>The full walkthrough is in <code>docs/explore-tutorial.md</code>.</p>
   <form method="dialog"><button>Close</button></form>
