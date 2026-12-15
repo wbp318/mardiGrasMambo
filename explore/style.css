@@ -40,3 +40,13 @@ select { width: 100%; margin-top: 4px; padding: 6px; font: inherit; border: 1px 
 #route-panel .sure { font-size: 12px; color: #555; }
 #route-panel h3 { font-size: 13px; margin: 8px 0 2px; }
 .pop button { margin-top: 6px; }
+#download { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin: 10px 0; }
+#download h2 { margin-top: 0; color: var(--ink); text-transform: none; letter-spacing: 0; font-size: 16px; }
+#download h3 { font-size: 14px; margin: 10px 0 2px; }
+#download ol { margin: 2px 0 6px; padding-left: 20px; }
+#download li { margin: 2px 0; }
+a.button { display: inline-block; padding: 9px 14px; background: var(--accent); color: #fff; border-radius: 6px; text-decoration: none; font-weight: 600; }
+a.button:focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+header .header-link { color: #fff; margin-left: auto; margin-right: 12px; font-size: 14px; }
+.leaflet-tooltip.count { background: none; border: 0; box-shadow: none; color: #fff; font-weight: 700; font-size: 12px; padding: 0; }
+.leaflet-tooltip.count::before { display: none; }

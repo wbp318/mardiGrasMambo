@@ -64,6 +64,30 @@ Steps, in order:
 
 Rules these steps keep: no fact without a cited page; a time with no cited page stays null; Confirmed only from an organizer, city or transit authority page; no people's names; feet and miles only.
 
+## Hours, open or closed, and more kinds of place
+
+Added 2026-12-15: smoke shops, dispensaries, gentlemen's clubs, jazz clubs, comedy clubs and restaurants, off until ticked, in the web map, the phone project and QGIS.
+
+- **Hours.** Only what a volunteer typed into OpenStreetMap (`opening_hours`), shown as "from the map, may be out of date", and "not listed on the map" when there is none. Many places have none.
+- **Open or closed now, from Google.** Every named place carries a link that opens Google Maps for that exact place, so a person sees live hours and status from Google itself. Nothing is fetched from Google by the page or the scripts. We do not scrape Google Search or Maps: its terms forbid it, and doing it would mean getting past its bot checks.
+- **Google Places API, if live status inside the map is wanted.** It needs an API key, a billing account and a call per place, and its terms limit storing what it returns, so it can only be asked live from a person's own page with their own key (referrer-restricted), never baked into the data. Not built; a decision for later.
+- **Order of kinds.** A place gets the first kind that fits, so a bar tagged jazz is a jazz club, not a plain bar.
+- **Adult businesses.** Gentlemen's clubs, smoke shops and dispensaries are off by default and labeled; the page notes some places are adults only.
+
+## Offline with QField, and the file the page serves
+
+- The phone project reads only from its own GeoPackage (checked by `node scripts/qgis.mjs qfield-check`): every layer except one online street map. With no signal that one map is blank and everything else works: parades, routes, places, walking paths, regions and the offline streets (drawn from 1:150,000 and closer).
+- The web page offers the project as a download ("Use it with no signal"), so a person can get the file from the page and open it in QField.
+- To test: put the phone in airplane mode and open the project.
+
+## Upstream (BirchDesignLab/mardiGrasMambo)
+
+Nothing in this section has been sent. The upstream contribution rules say: for a new feature, open an issue first; one change per pull request. The maintainer's page (mardigrasmambo.app) is an installable offline-first site. So a single "big" pull request of everything here would not fit. What could go, one at a time and each after an idea issue where it is a feature:
+
+- Already open: the QGIS tooling (#274) and the Louisiana data (#279, idea issue #278).
+- Possible later, each its own issue and PR: the traced Louisiana routes (after the map release), a "download the offline project" idea, the walking paths between a route and parking or a stop.
+- Not a fit as is: places from OpenStreetMap (bars, smoke shops, dispensaries, clubs, restaurants), because the site's rule is nothing guessed and restrooms only where a city posts them, and a place's name may be a person's name. These stay on the fork.
+
 ## Rules this work keeps
 
 - OpenStreetMap data carries its credit and license (Open Database License) in every output.

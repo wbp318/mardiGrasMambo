@@ -56,20 +56,31 @@ function drawRoutes() {
   routeLayer.bringToBack?.();
 }
 
-// Parade dots, at the start of their route when they have one
+// Parade dots. A parade with a traced route sits at the start of its route; one without sits at its town, so several can
+// share one dot. One dot per place then: a count on it, and a tap lists every parade there.
 let dotLayer = null;
 function drawDots() {
   if (dotLayer) map.removeLayer(dotLayer);
   dotLayer = null;
   if (!state.dots) return;
-  dotLayer = L.geoJSON(D.parades, {
-    pointToLayer: (f, ll) => L.circleMarker(ll, { radius: 6, color: "#fff", weight: 1.5, fillColor: EV[f.properties.evidence][0], fillOpacity: 0.95 }),
-    filter: (f) => state.ev.has(f.properties.evidence) && (!state.route || f.properties.group === state.route),
-    onEachFeature: (f, l) => {
-      const p = f.properties;
-      l.bindPopup(`<div class="pop">${paradeCard(p)}<br>${p.group ? `<button type="button" data-pick="${esc(p.group)}">Show its route</button>` : "No traced route yet"}</div>`);
-    },
-  }).addTo(map);
+  const at = new Map();
+  for (const f of D.parades.features) {
+    const p = f.properties;
+    if (!state.ev.has(p.evidence) || (state.route && p.group !== state.route)) continue;
+    const k = f.geometry.coordinates.join(",");
+    at.set(k, [...(at.get(k) ?? []), f]);
+  }
+  dotLayer = L.layerGroup();
+  for (const list of at.values()) {
+    const [lon, lat] = list[0].geometry.coordinates;
+    const best = list.reduce((a, b) => (RANK[b.properties.evidence] < RANK[a.properties.evidence] ? b : a)).properties.evidence;
+    const m = L.circleMarker([lat, lon], { radius: list.length > 1 ? 10 : 6, color: "#fff", weight: 1.5, fillColor: EV[best][0], fillOpacity: 0.95 });
+    const cards = list.map((f) => `${paradeCard(f.properties)}<br>${f.properties.group ? `<button type="button" data-pick="${esc(f.properties.group)}">Show its route</button>` : "No traced route yet"}`).join("<hr>");
+    m.bindPopup(`<div class="pop">${list.length > 1 ? `<b>${list.length} parades here</b><hr>` : ""}${cards}</div>`, { maxHeight: 280 });
+    if (list.length > 1) m.bindTooltip(String(list.length), { permanent: true, direction: "center", className: "count" });
+    m.addTo(dotLayer);
+  }
+  dotLayer.addTo(map);
 }
 
 // Places near routes
@@ -85,7 +96,8 @@ function drawNear() {
     },
     onEachFeature: (f, l) => {
       const p = f.properties;
-      l.bindPopup(`<div class="pop"><b>${esc(p.name ?? p.kindLabel)}</b>${esc(p.kindLabel)}<br>${p.feetFromRoute} feet from ${esc(p.routes)}<br><small>OpenStreetMap, volunteer-edited: hours and open or closed are not known</small></div>`);
+      const link = p.lookup && p.lookup.startsWith("https://www.google.com/maps/") ? `<br><a href="${esc(p.lookup)}" target="_blank" rel="noopener noreferrer">Check hours and open or closed on Google Maps</a>` : "<br>No name to look up on Google Maps";
+      l.bindPopup(`<div class="pop"><b>${esc(p.name ?? "No name on the map")}</b>${esc(p.kindLabel)}${p.cuisine ? ", " + esc(p.cuisine) : ""}<br>${p.address ? esc(p.address) + "<br>" : ""}${p.feetFromRoute} feet from ${esc(p.routes)}<br>Hours: ${p.hours ? esc(p.hours) + " (from the map, may be out of date)" : "not listed on the map"}${link}<br><small>OpenStreetMap, volunteer-edited: a place may have closed. Open or closed now is not known here.</small></div>`);
     },
   }).addTo(map);
 }
@@ -115,14 +127,14 @@ function routePanel(group) {
   if (!group) return;
   const list = [...(paradesByGroup.get(group) ?? [])].sort((a, b) => String(a.date ?? "9").localeCompare(String(b.date ?? "9")));
   const places = D.nearby.features.filter((f) => f.properties.routes.split(", ").includes(group) && f.properties.feetFromRoute <= state.feet);
-  const counts = Object.entries(D.kinds).map(([k, v]) => [v.label, places.filter((f) => f.properties.kind === k).length]).filter(([, n]) => n);
+  const counts = Object.entries(D.kinds).filter(([k]) => state.kinds.has(k)).map(([k, v]) => [v.label, places.filter((f) => f.properties.kind === k).length]).filter(([, n]) => n);
   const paths = D.walking.features.filter((f) => f.properties.route === group).map((f) => f.properties);
   const line = routeLine.get(group)?.properties;
   el.innerHTML = `<h2>${esc(group)}</h2>
     <div class="sure">${esc(line?.town ?? "")}${line ? `, ${line.miles} miles, ${line.review === "developer-reviewed" ? "reviewed by a developer" : "unreviewed trace"}` : ""}</div>
     <h3>Parades on this route</h3>
     <ul>${list.map((p) => `<li><b>${esc(p.name)}</b><br>${when(p)}<div class="sure">${EV[p.evidence][1]}</div></li>`).join("") || "<li>None</li>"}</ul>
-    <h3>Near the route (within ${state.feet} feet)</h3>
+    <h3>Near the route (within ${state.feet} feet, the kinds you have ticked)</h3>
     <div>${counts.map(([l, n]) => `${esc(l)}: ${n}`).join("<br>") || "Nothing listed"}</div>
     <h3>Getting there on foot</h3>
     <ul>${paths.map((p) => `<li>${esc(p.direction)}${p.name ? ": " + esc(p.name) : ""}<div class="sure">${p.feet} feet, about ${p.minutes} min</div></li>`).join("") || "<li>No path found</li>"}</ul>
@@ -144,7 +156,7 @@ map.on("click", () => { if (state.route) pickRoute(null); });
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-pick]"); if (b) pickRoute(b.dataset.pick); });
 
 // Panel: kinds, counts
-for (const [group, el] of [["Services", $("near-services")], ["Drinks", $("near-drinks")]]) {
+for (const [group, el] of [["Services", $("near-services")], ["Drinks", $("near-drinks")], ["Nightlife and food", $("near-food")], ["Smoke and cannabis", $("near-smoke")]]) {
   for (const [k, v] of Object.entries(D.kinds).filter(([, v]) => v.group === group)) {
     const n = D.nearby.features.filter((f) => f.properties.kind === k).length;
     const lab = document.createElement("label");
@@ -154,7 +166,7 @@ for (const [group, el] of [["Services", $("near-services")], ["Drinks", $("near-
 }
 for (const ev of Object.keys(EV)) $("n-" + ev).textContent = D.parades.features.filter((f) => f.properties.evidence === ev).length;
 $("n-walking").textContent = D.walking.features.length || "";
-if (!D.nearby.features.length) { $("near-services").hidden = $("near-drinks").hidden = $("feet").parentElement.hidden = true; }
+if (!D.nearby.features.length) { $("near-services").hidden = $("near-drinks").hidden = $("near-food").hidden = $("near-smoke").hidden = $("feet").parentElement.hidden = true; }
 if (!D.walking.features.length) $("l-walking").closest("fieldset").hidden = true;
 
 const dotBox = document.createElement("label");
@@ -181,6 +193,8 @@ $("feet").addEventListener("input", (e) => { state.feet = Number(e.target.value)
 // Views: one tap each, the same as the phone project's map themes
 const SERVICES = Object.keys(D.kinds).filter((k) => D.kinds[k].group === "Services");
 const DRINKS = Object.keys(D.kinds).filter((k) => D.kinds[k].group === "Drinks");
+const FOOD = Object.keys(D.kinds).filter((k) => D.kinds[k].group === "Nightlife and food");
+const SMOKE = Object.keys(D.kinds).filter((k) => D.kinds[k].group === "Smoke and cannabis");
 const THEMES = {
   "Everything": { kinds: [...SERVICES, ...DRINKS], dots: true, routes: true, walking: false },
   "Routes only": { kinds: [], dots: false, routes: true, walking: false },
@@ -188,6 +202,8 @@ const THEMES = {
   "Walking plan": { kinds: SERVICES, dots: false, routes: true, walking: false },
   "Getting there": { kinds: SERVICES, dots: true, routes: true, walking: true },
   "Drinks and fuel": { kinds: DRINKS, dots: false, routes: true, walking: false },
+  "Food and nightlife": { kinds: FOOD, dots: false, routes: true, walking: false },
+  "Smoke and cannabis": { kinds: SMOKE, dots: false, routes: true, walking: false },
 };
 for (const [name, t] of Object.entries(THEMES)) {
   if (name === "Getting there" && !D.walking.features.length) continue;

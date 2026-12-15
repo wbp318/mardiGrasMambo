@@ -14,6 +14,17 @@ EARTH_M = 6371008.8
 
 # kind -> label, group, tag test, map-service selectors
 KINDS = {
+    # The specific nightlife kinds come first: a place gets the first kind that fits, so a bar tagged jazz is a jazz club.
+    "jazz": ("Jazz club", "Nightlife and food",
+             lambda t: "jazz" in (t.get("music_genre") or "").lower() or (t.get("amenity") in ("music_venue", "bar", "pub", "nightclub") and "jazz" in (t.get("name") or "").lower()),
+             ['["music_genre"~"jazz",i]', '["amenity"~"^(music_venue|bar|pub|nightclub)$"]["name"~"jazz",i]']),
+    "comedy": ("Comedy club", "Nightlife and food",
+               lambda t: t.get("amenity") == "comedy_club" or t.get("theatre:genre") == "comedy" or (t.get("amenity") in ("theatre", "nightclub", "bar", "arts_centre", "music_venue") and "comedy" in (t.get("name") or "").lower()),
+               ['["amenity"="comedy_club"]', '["theatre:genre"="comedy"]', '["amenity"~"^(theatre|nightclub|bar|arts_centre|music_venue)$"]["name"~"comedy",i]']),
+    "stripclub": ("Gentlemen's club", "Nightlife and food", lambda t: t.get("amenity") == "stripclub", ['["amenity"="stripclub"]']),
+    "restaurant": ("Restaurant", "Nightlife and food", lambda t: t.get("amenity") == "restaurant", ['["amenity"="restaurant"]']),
+    "smoke": ("Smoke shop", "Smoke and cannabis", lambda t: t.get("shop") in ("tobacco", "e-cigarette"), ['["shop"~"^(tobacco|e-cigarette)$"]']),
+    "dispensary": ("Dispensary", "Smoke and cannabis", lambda t: t.get("shop") == "cannabis", ['["shop"="cannabis"]']),
     "bar": ("Bar", "Drinks", lambda t: t.get("amenity") in ("bar", "pub", "nightclub"), ['["amenity"~"^(bar|pub|nightclub)$"]']),
     "liquor": ("Liquor store", "Drinks", lambda t: t.get("shop") == "alcohol", ['["shop"="alcohol"]']),
     "fuel": ("Gas station", "Drinks", lambda t: t.get("amenity") == "fuel", ['["amenity"="fuel"]']),
@@ -108,6 +119,21 @@ def fetch(query, rounds=4, log=lambda m: None):
     raise RuntimeError("no map service would answer")
 
 
+def address_of(tags):
+    """A short street address from the map's address tags, or None."""
+    tags = tags or {}
+    street = " ".join(x for x in (tags.get("addr:housenumber"), tags.get("addr:street")) if x)
+    return ", ".join(x for x in (street, tags.get("addr:city")) if x) or None
+
+
+def lookup_url(name, address, lon, lat):
+    """A link that opens Google Maps on a place, so a person sees live hours there. Nothing is fetched from Google."""
+    if not name:
+        return None
+    q = " ".join([name, address or "%.5f,%.5f" % (lat, lon)])
+    return "https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(q, safe="")
+
+
 def nearby(elements, line, feet, kinds=None):
     """Places within `feet` of `line`, nearest first. `elements` is Overpass's list."""
     wanted = set(kinds or KINDS)
@@ -123,7 +149,9 @@ def nearby(elements, line, feet, kinds=None):
         away = feet_to_line((lon, lat), line)
         if away <= feet:
             out.append({"kind": kind, "kindLabel": KINDS[kind][0], "group": KINDS[kind][1],
-                        "name": (el.get("tags") or {}).get("name"), "feet": round(away), "osm": key, "lon": lon, "lat": lat})
+                        "name": (el.get("tags") or {}).get("name"), "feet": round(away), "osm": key, "lon": lon, "lat": lat,
+                        "hours": (el.get("tags") or {}).get("opening_hours"), "address": address_of(el.get("tags")),
+                        "lookup": lookup_url((el.get("tags") or {}).get("name"), address_of(el.get("tags")), lon, lat)})
     return sorted(out, key=lambda p: p["feet"])
 
 

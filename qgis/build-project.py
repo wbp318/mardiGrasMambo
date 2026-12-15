@@ -85,15 +85,19 @@ parades.setRenderer(categories("evidence", {
     "expected": ("#868e96", "Expected from the usual slot"),
 }, lambda: QgsMarkerSymbol.createSimple({"size": "2.6", "outline_color": "white"})))
 
-# Optional: places near one route, from node scripts/nearby-places.mjs (not part of the exported set).
+# Optional: places near the routes, from node scripts/nearby-places.mjs. Services, drinks and fuel are on; food and nightlife,
+# smoke shops and dispensaries are in the legend but switched off: tick them in the Layers panel to show them.
 layers = [parades, routes, regions]
-if os.path.exists(os.path.join(LAYERS, "nearby.geojson")):
-    nearby = load("nearby", "Near the route (OpenStreetMap, volunteer-edited)")
-    nearby.setRenderer(categories("kind", {
-        "bar": ("#c2255c", "Bar"),
-        "liquor": ("#7048e8", "Liquor store"),
-        "fuel": ("#e8590c", "Gas station"),
-    }, lambda: QgsMarkerSymbol.createSimple({"size": "3.2", "outline_color": "white"})))
+KINDS_PATH = os.path.join(LAYERS, "kinds.json")
+if os.path.exists(os.path.join(LAYERS, "nearby.geojson")) and os.path.exists(KINDS_PATH):
+    import json
+    kinds = json.load(open(KINDS_PATH, encoding="utf8"))
+    nearby = load("nearby", "Near the routes (OpenStreetMap, volunteer-edited)")
+    nearby.setRenderer(categories("kind", {k: (v["color"], v["label"]) for k, v in kinds.items()},
+                                  lambda: QgsMarkerSymbol.createSimple({"size": "3.2", "outline_color": "white"})))
+    for i, cat in enumerate(nearby.renderer().categories()):
+        if kinds[cat.value()]["group"] in ("Nightlife and food", "Smoke and cannabis"):
+            nearby.renderer().updateCategoryRenderState(i, False)
     label(nearby, "name", 7)
     layers.insert(0, nearby)
 

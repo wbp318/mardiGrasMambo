@@ -8,6 +8,7 @@ import { flat, readModel } from "../lib/data-files.mjs";
 import { newestSeason } from "../lib/occurrences.mjs";
 import { paradeLayer, paradeRouteLayer, regionLayer, routeLayer, routeProblems, routeStartsOf } from "../lib/qgis-layers.mjs";
 import { regionOfLine } from "../lib/region-files.mjs";
+import { KINDS } from "../lib/nearby-places.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const data = flat(readModel(root));
@@ -29,6 +30,8 @@ const parades = paradeLayer(data.events, towns, season, routeStartsOf(routeFiles
 write("parades", parades);
 const paradeRoutes = paradeRouteLayer(data.events, routeFiles, season);
 write("parade_routes", paradeRoutes);
+// The kinds of place (label, color, group) in one file the QGIS scripts read, so every tool shows the same ones.
+writeFileSync(`${out}kinds.json`, JSON.stringify(Object.fromEntries(Object.entries(KINDS).map(([k, v]) => [k, { label: v.label, color: v.color, group: v.group }]))));
 
 console.log(`season ${season}: ${Object.keys(data.regions).length} regions, ${routes.features.length} routes, ${parades.features.length} parades (${data.events.length - parades.features.length} have no town on the map)`);
 let problems = 0;

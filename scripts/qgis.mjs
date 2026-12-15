@@ -4,6 +4,7 @@
 //   node scripts/qgis.mjs check       export, then check the layers with QGIS's geometry engine
 //   node scripts/qgis.mjs package     export, then write qgis/mobile/: a GeoPackage for QField (iOS and Android), plus GPX and KML
 //   node scripts/qgis.mjs qfield     package, then build qgis/qfield/mardi-gras-qfield.zip: a project that works with no signal
+//   node scripts/qgis.mjs qfield-check  check the newest QField package works with no signal (reads only its own GeoPackage)
 //   node scripts/qgis.mjs plugin-test  run both plugin algorithms in QGIS (no network); see docs/qgis-plugin.md
 //   node scripts/qgis.mjs render <west,south,east,north> <out.png>   draw the project over the street map (needs the network)
 // Looks for QGIS in QGIS_PREFIX (default C:\OSGeo4W on Windows, /usr elsewhere). See docs/qgis.md.
@@ -16,8 +17,13 @@ const [cmd = "project", ...rest] = process.argv.slice(2);
 const run = (file, args, env = {}) => spawnSync(file, args, { stdio: "inherit", env: { ...process.env, ...env } });
 
 const isRender = cmd === "render";
-if (!["export", "project", "check", "render", "package", "qfield", "plugin-test"].includes(cmd)) {
-  console.error("usage: node scripts/qgis.mjs export|project|check|package|qfield|plugin-test|render <box> <out.png>");
+if (cmd === "qfield-check") {
+  // Pure Python, no QGIS: checks the newest QField package reads only from its own GeoPackage (works with no signal).
+  const r = spawnSync(process.platform === "win32" ? "python" : "python3", ["-I", `${root}qgis/check-offline.py`, ...rest], { stdio: "inherit" });
+  process.exit(r.status ?? 1);
+}
+if (!["export", "project", "check", "render", "package", "qfield", "qfield-check", "plugin-test"].includes(cmd)) {
+  console.error("usage: node scripts/qgis.mjs export|project|check|package|qfield|qfield-check|plugin-test|render <box> <out.png>");
   process.exit(2);
 }
 if (!isRender && cmd !== "plugin-test") {
@@ -56,11 +62,17 @@ async function packageMobile(prefix, win) {
   const gdal = (...args) => { const r = run(bin, args, env); if (r.status) code = r.status; };
   for (const f of ["mardi-gras.gpkg", "routes.gpx", "routes.kml"]) rmSync(`${out}${f}`, { force: true });
   const layers = [["regions", "regions"], ["routes", "routes"], ["parade_routes", "parade_routes"], ["parades", "parades"]];
-  if (existsSync(`${root}qgis/layers/nearby.geojson`)) layers.push(["nearby", "near_routes"]);
+  // Places near the routes go in three layers so a phone can switch groups on and off: services, drinks and fuel (on),
+  // and food and nightlife, and smoke shops and dispensaries (in the project but switched off).
+  const { KINDS } = await import("../lib/nearby-places.mjs");
+  const inGroup = (...groups) => `kind IN (${Object.keys(KINDS).filter((k) => groups.includes(KINDS[k].group)).map((k) => `'${k}'`).join(", ")})`;
+  if (existsSync(`${root}qgis/layers/nearby.geojson`)) {
+    layers.push(["nearby", "near_routes", inGroup("Services", "Drinks")], ["nearby", "near_nightlife", inGroup("Nightlife and food")], ["nearby", "near_smoke", inGroup("Smoke and cannabis")]);
+  }
   if (existsSync(`${root}qgis/layers/walking.geojson`)) layers.push(["walking", "walking"]);
   for (const b of ["streets", "tram", "water", "parks"]) if (existsSync(`${root}qgis/layers/base-${b}.geojson`)) layers.push([`base-${b}`, `base_${b}`]);
-  for (const [layer, name] of layers) {
-    gdal("-f", "GPKG", "-append", "-update", `${out}mardi-gras.gpkg`, `${root}qgis/layers/${layer}.geojson`, "-nln", name, "-a_srs", "EPSG:4326");
+  for (const [layer, name, where] of layers) {
+    gdal("-f", "GPKG", "-append", "-update", `${out}mardi-gras.gpkg`, `${root}qgis/layers/${layer}.geojson`, "-nln", name, "-a_srs", "EPSG:4326", ...(where ? ["-where", where] : []));
   }
   gdal("-f", "GPX", `${out}routes.gpx`, `${root}qgis/layers/routes.geojson`, "-nlt", "LINESTRING", "-nln", "tracks", "-dsco", "GPX_USE_EXTENSIONS=YES");
   gdal("-f", "KML", `${out}routes.kml`, `${root}qgis/layers/routes.geojson`, "-nln", "Traced_routes");

@@ -26,21 +26,27 @@ const rawDir = `${root}qgis/layers/nearby-raw/`;
 mkdirSync(rawDir, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-// One saved answer per cluster of nearby routes. Each saved file remembers the box it covered
-// (`_box`), so a saved answer is reused by any later cluster that lies inside it.
+// One saved answer per cluster of nearby routes. Each saved file remembers the box it covered (`_box`) and the
+// kinds it asked for (`_kinds`; a file from before the kinds were listed asked for the first eight). A cluster reuses
+// every saved answer whose box holds it, and asks the map service only for the kinds no saved answer covers.
+const FIRST_EIGHT = ["bar", "liquor", "fuel", "toilets", "parking", "pharmacy", "medical", "transit"];
 const saved = readdirSync(rawDir).filter((f) => f.endsWith(".json")).map((f) => ({ f, json: JSON.parse(readFileSync(`${rawDir}${f}`, "utf8")) })).filter((x) => x.json._box);
 const inside = (need, have) => need[0] >= have[0] && need[1] >= have[1] && need[2] <= have[2] && need[3] <= have[3];
 async function fetchCluster(c, i) {
   const box = widen(c.bbox, Math.max(feet, 500));
-  const hit = saved.find((x) => inside(box, x.json._box));
-  if (hit) return hit.json.elements;
-  console.log(`asking for cluster ${i + 1} (${c.ids.length} routes)`);
-  const json = await overpass(overpassQuery(box), { log: (m) => console.log("  " + m) });
+  const covering = saved.filter((x) => inside(box, x.json._box));
+  const have = new Set(covering.flatMap((x) => x.json._kinds ?? FIRST_EIGHT));
+  const missing = Object.keys(KINDS).filter((k) => !have.has(k));
+  const elements = covering.flatMap((x) => x.json.elements);
+  if (!missing.length) return elements;
+  console.log(`asking for cluster ${i + 1} (${c.ids.length} routes): ${missing.length} kinds not saved yet`);
+  const json = await overpass(overpassQuery(box, missing), { log: (m) => console.log("  " + m) });
   json._box = box;
-  writeFileSync(`${rawDir}cluster-${box.map((v) => v.toFixed(3)).join("_")}.json`, JSON.stringify(json));
+  json._kinds = missing;
+  writeFileSync(`${rawDir}cluster-${box.map((v) => v.toFixed(3)).join("_")}-${missing.length}k.json`, JSON.stringify(json));
   saved.push({ f: "new", json });
   await sleep(3000);
-  return json.elements;
+  return [...elements, ...json.elements];
 }
 
 const lines = Object.fromEntries(groups.map((g) => [g, JSON.parse(readFileSync(`${root}data/routes/${g}.geojson`, "utf8")).geometry.coordinates]));
