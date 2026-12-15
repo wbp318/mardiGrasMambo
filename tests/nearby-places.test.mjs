@@ -47,3 +47,32 @@ test("the query names all three kinds and sends only a box", () => {
   assert.match(q, /fuel/);
   assert.match(q, /29\.900000,-90\.100000,29\.910000,-90\.090000/);
 });
+
+test("a place near two routes is merged once, with both routes and the shorter distance", async () => {
+  const { mergeNearby } = await import("../lib/nearby-places.mjs");
+  const f = (route, feet) => ({ type: "Feature", properties: { osm: "node/1", kind: "bar", feetFromRoute: feet, route }, geometry: { type: "Point", coordinates: [0, 0] } });
+  const m = mergeNearby([{ features: [f("a", 300)] }, { features: [f("b", 120)] }]);
+  assert.equal(m.features.length, 1);
+  assert.equal(m.features[0].properties.feetFromRoute, 120);
+  assert.equal(m.features[0].properties.routes, "a, b");
+});
+
+test("every kind has a label, a colour, a group and a selector", async () => {
+  const { KINDS } = await import("../lib/nearby-places.mjs");
+  for (const [k, v] of Object.entries(KINDS)) assert.ok(v.label && /^#[0-9a-f]{6}$/.test(v.color) && v.group && v.sel.length, k);
+  assert.equal(kindOf({ amenity: "toilets" }), "toilets");
+  assert.equal(kindOf({ railway: "tram_stop" }), "transit");
+});
+
+test("near routes share a group and far routes do not", async () => {
+  const { clusterLines, widen } = await import("../lib/nearby-places.mjs");
+  const items = [
+    { id: "a", line: [[-90.1, 29.9], [-90.09, 29.91]] },
+    { id: "b", line: [[-90.08, 29.92], [-90.07, 29.93]] },
+    { id: "c", line: [[-89.0, 30.4], [-88.99, 30.41]] },
+  ];
+  const g = clusterLines(items);
+  assert.deepEqual(g.map((x) => x.ids), [["a", "b"], ["c"]]);
+  const [s, w, n, e] = widen(g[0].bbox, 500);
+  assert.ok(s < 29.9 && w < -90.1 && n > 29.93 && e > -90.07);
+});

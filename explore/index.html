@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mardi Gras Mambo: explore the map</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Explore the map</h1>
+  <button id="help-open" type="button">How to use</button>
+</header>
+<aside id="panel" aria-label="Map layers and filters">
+  <section>
+    <h2>Find</h2>
+    <label class="field">Search parades or routes
+      <input id="search" type="search" placeholder="Type a name, town or route" autocomplete="off">
+    </label>
+    <ul id="results" aria-live="polite"></ul>
+  </section>
+  <section>
+    <h2>Layers</h2>
+    <fieldset><legend>Base</legend>
+      <label><input type="checkbox" id="l-regions" checked> Regions</label>
+      <label><input type="checkbox" id="l-routes" checked> Traced routes</label>
+    </fieldset>
+    <fieldset><legend>Parades (2027)</legend>
+      <label><span class="dot" style="background:#1b7f3b"></span><input type="checkbox" data-ev="confirmed" checked> Confirmed <small id="n-confirmed"></small></label>
+      <label><span class="dot" style="background:#1971c2"></span><input type="checkbox" data-ev="reported" checked> Reported <small id="n-reported"></small></label>
+      <label><span class="dot" style="background:#868e96"></span><input type="checkbox" data-ev="expected" checked> Expected <small id="n-expected"></small></label>
+    </fieldset>
+    <fieldset id="near-services"><legend>Near the routes: services</legend></fieldset>
+    <fieldset id="near-drinks"><legend>Near the routes: drinks and fuel</legend></fieldset>
+    <label class="field">Show places within <output id="feet-out">500</output> feet of a route
+      <input id="feet" type="range" min="100" max="500" step="50" value="500">
+    </label>
+    <p class="note" id="route-note" hidden></p>
+  </section>
+  <section class="legal">
+    <p>Places come from OpenStreetMap, which volunteers edit. There are no hours and a place may have closed. A line on this map is a lead, not a promise.</p>
+    <p>Check each city's rules on glass, to-go cups and open containers. Do not drink and drive.</p>
+    <p>Map data (c) OpenStreetMap contributors, Open Database License.</p>
+  </section>
+</aside>
+<div id="map" role="application" aria-label="Map"></div>
+
+<dialog id="help">
+  <h2>How to use this map</h2>
+  <ol>
+    <li><b>Move around.</b> Drag the map. Scroll or pinch to zoom. The buttons at the top left zoom too.</li>
+    <li><b>Turn layers on and off.</b> Use the boxes on the left. Start with only Routes and Parades, then add services.</li>
+    <li><b>Read a dot.</b> Green is Confirmed on an organizer, city or transit page. Blue is Reported by tourism or news. Grey is Expected from the usual slot. Tap a dot for the date, time and town.</li>
+    <li><b>Pick a route.</b> Tap a route line. It turns bold, and only the places near that route stay on the map. Tap an empty spot, or Clear, to see them all.</li>
+    <li><b>Set the distance.</b> The slider hides places farther than that many feet from a route.</li>
+    <li><b>Search.</b> Type a parade, a town or a route name and tap a result to fly there.</li>
+  </ol>
+  <p>The full walkthrough is in <code>docs/explore-tutorial.md</code>.</p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
