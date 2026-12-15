@@ -55,8 +55,9 @@ async function packageMobile(prefix, win) {
   let code = 0;
   const gdal = (...args) => { const r = run(bin, args, env); if (r.status) code = r.status; };
   for (const f of ["mardi-gras.gpkg", "routes.gpx", "routes.kml"]) rmSync(`${out}${f}`, { force: true });
-  const layers = [["regions", "regions"], ["routes", "routes"], ["parades", "parades"]];
+  const layers = [["regions", "regions"], ["routes", "routes"], ["parade_routes", "parade_routes"], ["parades", "parades"]];
   if (existsSync(`${root}qgis/layers/nearby.geojson`)) layers.push(["nearby", "near_routes"]);
+  if (existsSync(`${root}qgis/layers/walking.geojson`)) layers.push(["walking", "walking"]);
   for (const b of ["streets", "tram", "water", "parks"]) if (existsSync(`${root}qgis/layers/base-${b}.geojson`)) layers.push([`base-${b}`, `base_${b}`]);
   for (const [layer, name] of layers) {
     gdal("-f", "GPKG", "-append", "-update", `${out}mardi-gras.gpkg`, `${root}qgis/layers/${layer}.geojson`, "-nln", name, "-a_srs", "EPSG:4326");

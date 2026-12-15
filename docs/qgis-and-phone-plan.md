@@ -10,6 +10,7 @@ Everything here is on the fork. Nothing is proposed upstream. The maintainer dec
 | Explore web map with layer switches and a route filter | Done: `explore/`, build with `scripts/build-explore.mjs` |
 | Tutorial | Done: `docs/explore-tutorial.md` |
 | QGIS plugin, Mardi Gras Tools (nearby places, track vs route) | Built: `qgis/plugin/`, docs in `docs/qgis-plugin.md` |
+| Parade route lines, parades at route start, walking paths ("Getting there") | Built: `scripts/walking-links.mjs`, `lib/walking.mjs` |
 | Offline street map (own streets, parks, water) | In progress: `scripts/offline-basemap.mjs` |
 | QField project package for iPhone | In progress: `node scripts/qgis.mjs qfield` |
 | Mississippi Coast routes | Included (22 routes) |
