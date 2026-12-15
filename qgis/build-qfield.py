@@ -32,7 +32,7 @@ except ImportError:  # pragma: no cover
 HERE = os.path.dirname(os.path.abspath(__file__))
 GPKG = os.path.join(HERE, "mobile", "mardi-gras.gpkg")
 OUTDIR = os.path.join(HERE, "qfield")
-VERSION = "v5"
+VERSION = "v6"
 NAME = "mardi-gras-nola-" + VERSION  # a new name per version: QField remembers the view of a project by name
 START = (-90.1200, 29.9150, -90.0450, 29.9750)  # New Orleans, Uptown to the Quarter: west, south, east, north
 if not os.path.exists(GPKG):
@@ -242,8 +242,8 @@ if parade_routes:
     visible_between(parade_routes, 400000)
     card(parade_routes, '"name"',
          {"name": "Parade", "place": "Town", "miles": "Route miles", "review": "Route reviewed?", "directionKnown": "Direction known", "date": "Date", "time": "Time", "evidence": "How sure"},
-         ["id", "group"],
-         [("When", "coalesce(\"date\", 'no date yet') || coalesce(', ' || \"time\", '')"),
+         ["id", "group", "date", "time"],
+         [("When", "coalesce(\"date\", 'no date yet') || CASE WHEN \"time\" IS NULL THEN ', time not posted yet' WHEN \"evidence\" = 'expected' THEN ', usually ' || lower(format_date(\"time\", 'h:mm AP')) ELSE ', ' || lower(format_date(\"time\", 'h:mm AP')) END"),
           ("Sure", "CASE \"evidence\" WHEN 'confirmed' THEN 'Confirmed on a page the organizer, city or transit authority runs' "
                    "WHEN 'reported' THEN 'Reported by tourism or news, not yet by the organizer' ELSE 'Expected: no date posted yet, so this is the usual slot' END")])
     order.append(parade_routes)
@@ -268,9 +268,9 @@ if parades:
     label(parades, "name", 5, zoomed_out_to=30000)
     card(parades, '"name"',
          {"name": "Parade", "place": "Town", "date": "Date", "time": "Time", "evidence": "How sure", "counties": "County or parish", "routeStatus": "Route"},
-         ["id", "region", "state", "tags", "group", "atRouteStart"],
+         ["id", "region", "state", "tags", "group", "atRouteStart", "date", "time"],
          [("Route line", "CASE WHEN \"group\" IS NOT NULL AND \"atRouteStart\" THEN 'Its route is drawn on the map from this dot' ELSE 'No traced route yet' END"),
-          ("When", "coalesce(\"date\", 'no date yet') || coalesce(', ' || \"time\", '')"),
+          ("When", "coalesce(\"date\", 'no date yet') || CASE WHEN \"time\" IS NULL THEN ', time not posted yet' WHEN \"evidence\" = 'expected' THEN ', usually ' || lower(format_date(\"time\", 'h:mm AP')) ELSE ', ' || lower(format_date(\"time\", 'h:mm AP')) END"),
           ("Sure", "CASE \"evidence\" WHEN 'confirmed' THEN 'Confirmed on a page the organizer, city or transit authority runs' "
                    "WHEN 'reported' THEN 'Reported by tourism or news, not yet by the organizer' ELSE 'Expected: no date posted yet, so this is the usual slot' END")])
     order.append(parades)

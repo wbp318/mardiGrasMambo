@@ -39,6 +39,31 @@ Then, after a test on a real phone:
 - **A QGIS plugin** with buttons for check routes, find nearby places and export the web map.
 - **Accessibility layer** from OpenStreetMap tags. Patchy, so a lead only.
 
+## Times: fill in as many as possible
+
+A first phone test (2026-12-15) showed a parade with a date and no time. That is the data rule working: a time with no cited page is null, and Confirmed comes only from an organizer's, city's or transit authority's own page. The aim now is to get a cited time onto as many parades as possible.
+
+Where the 2027 season stood on 2026-12-15 (303 parades in the QGIS layers):
+
+| Group | Parades | With a posted time | No time |
+|---|---|---|---|
+| Reported or Confirmed date | 190 | 179 | 11 |
+| Expected (no 2027 date yet) | 113 | 104 show last season's usual time, an estimate | 9 |
+| Total with no time | | | 20 |
+
+The 20 with no time, by region: New Orleans area 5, Baton Rouge and the Florida Parishes 5, Bayou and River Parishes 3, Acadiana 2, North and Central Louisiana 2, Mississippi Gulf Coast 1, Mobile and Baldwin 1, Southwest Louisiana 1. Of the 11 with a Reported or Confirmed date, one is Confirmed (a city's own page has the date but no hour).
+
+Steps, in order:
+
+1. **The 20 with no time.** For each, read the organizer's page, then the city's, then the tourism page, and record a time only where a page states one, with that page cited. A time from tourism or news makes the run Reported, never Confirmed.
+2. **Reported to Confirmed.** Where an organizer's, city's or transit authority's own page posts the time and date, move the run to Confirmed.
+3. **Expected to dated.** For the 104 Expected parades showing last season's usual time, replace it with the 2027 time as organizers post it. The late-December pass (issue 18, after the lists publish around 12-26) is the big one.
+4. **Source watch.** Teach `scripts/watch-sources.mjs` to flag a changed time on a source page, not only a changed date. It already misses dates written like "06 Feb" and does not press "Load More"; fix those too.
+5. **Say it plainly in every view.** On the phone and the web map, show "time not posted yet" instead of NULL, and "usually 6:00 pm" for an Expected parade so last season's time is not read as 2027's. Done in the phone project v6 and the explore map.
+6. **Count it.** After each pass, print how many parades have a time, by certainty, so progress is a number.
+
+Rules these steps keep: no fact without a cited page; a time with no cited page stays null; Confirmed only from an organizer, city or transit authority page; no people's names; feet and miles only.
+
 ## Rules this work keeps
 
 - OpenStreetMap data carries its credit and license (Open Database License) in every output.
