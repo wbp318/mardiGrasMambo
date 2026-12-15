@@ -70,3 +70,15 @@ test("a parade with a traced route sits at the route's start, and the route laye
   const noRoute = paradeLayer([{ ...e, route: { status: "none", group: null } }], { Town: [-91.5, 30.5] }, 2027, routeStartsOf([route]));
   assert.deepEqual(noRoute.features[0].geometry.coordinates, [-91.5, 30.5]);
 });
+
+test("a usual time from past seasons is never passed off as this season's posted time", () => {
+  const posted = series({ usualTime: "18:00", seasons: { 2027: { runs: [{ date: "2027-02-06", time: "14:00", evidence: "reported", sources: ["s"], checked: "2026-12-14" }] } } });
+  const noTime = series({ id: "krewe-b", usualTime: "18:00", seasons: { 2027: { runs: [{ date: "2027-02-07", time: null, evidence: "reported", sources: ["s"], checked: "2026-12-14" }] } } });
+  const expected = series({ id: "krewe-c", usualTime: "19:00" });
+  const { features } = paradeLayer([posted, noTime, expected], { Town: [-91.5, 30.5] }, 2027);
+  assert.equal(features[0].properties.time, "14:00");
+  assert.equal(features[1].properties.time, null, "a dated run with no posted time has no time, not the usual one");
+  assert.equal(features[1].properties.usualTime, "18:00");
+  assert.equal(features[2].properties.time, null);
+  assert.equal(features[2].properties.usualTime, "19:00");
+});

@@ -14,6 +14,7 @@ node scripts/qgis.mjs qfield                 # package, then qgis/qfield/mardi-g
 node scripts/nearby-places.mjs all           # places near every traced route (see docs/qgis-and-phone-plan.md)
 node scripts/offline-basemap.mjs             # streets, parks and water around the routes, for the offline project
 node scripts/walking-links.mjs                # walking paths from parking, stops and restrooms to each route (needs the two steps above)
+node scripts/statewide-places.mjs             # bars, liquor stores, gentlemen's clubs, smoke shops and dispensaries across Louisiana, near a route or not
 node scripts/build-explore.mjs               # the layered web map in explore/ (see docs/explore-tutorial.md)
 node scripts/build-plugin.mjs               # the QGIS plugin zip (see docs/qgis-plugin.md)
 ```
@@ -83,6 +84,7 @@ To test on an iPhone: get the zip onto the phone (AirDrop from a Mac, iCloud Dri
 - **Restrooms** come from OpenStreetMap (volunteer-edited), not from a city's own page, so they are leads on the fork. The project's own rule for the real page is restrooms only where a city posts them.
 - **More kinds of place, off until you tick them.** Restaurants, jazz clubs, comedy clubs and gentlemen's clubs are one layer; smoke shops and dispensaries are another. Both are in the project and switched off. Tick them in the layer list, or use the Food and nightlife or Smoke and cannabis themes. In desktop QGIS they are categories in the places layer, unticked in the legend. A place card shows its address, its hours if the map has them, and a Google Maps link for live hours.
 - **Works with no signal.** Every layer reads from the project's own GeoPackage except one online street map, which is blank with no signal. Offline streets draw from 1:150,000 and closer. `node scripts/qgis.mjs qfield-check` verifies it, and also that the project names nobody (QGIS records the saver's login, full name and author in a project file; the build blanks all three).
+- **Statewide places, off until you tick them.** Two layers hold bars and liquor stores, and gentlemen's clubs, jazz and comedy clubs, smoke shops and dispensaries, across all of Louisiana (`node scripts/statewide-places.mjs`). They draw from about 1:400,000 and closer and have their own themes. In desktop QGIS they are one layer, unticked.
 - **No NULL on a card.** Every line on a card says something: a parade with no time says `time not posted yet`, a place with no name on the map says `No name on the map`, and a route with no trace says why. Checked across every parade, parade route, place and walking path.
 - **Taps stay clean.** Only parades, parade routes, places near routes and walking paths answer a tap. The regions, streets, parks, water and online map do not, because QField highlights every layer under the finger and a region box would paint the whole screen yellow.
 - **Bookmarks** for the start and every region (QField draws each bookmark as a pin, so routes are found with the search button instead).

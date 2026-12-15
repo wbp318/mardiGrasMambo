@@ -88,6 +88,15 @@ Nothing in this section has been sent. The upstream contribution rules say: for 
 - Possible later, each its own issue and PR: the traced Louisiana routes (after the map release), a "download the offline project" idea, the walking paths between a route and parking or a stop.
 - Not a fit as is: places from OpenStreetMap (bars, smoke shops, dispensaries, clubs, restaurants), because the site's rule is nothing guessed and restrooms only where a city posts them, and a place's name may be a person's name. These stay on the fork.
 
+## Statewide places (added 2026-12-15)
+
+Gentlemen's clubs, jazz and comedy clubs, bars, liquor stores, smoke shops and dispensaries across all of Louisiana, near a parade route or not (`node scripts/statewide-places.mjs`; one question per kind to the public map services, saved in `qgis/layers/statewide-raw/`).
+
+- **Why a separate layer.** The near-the-route layer only looks within a set distance of a traced route (500 feet, 1,500 for the rare kinds). The French Quarter's clubs are outside that, and the map lists only a handful of them by tag: a first check found 3 in the Uptown-to-Quarter area, one of them 570 feet from a route, and two tagged as plain bars. The statewide layer has no route limit, and a bar named for a club (gentlemen's, cabaret, burlesque, strip club) is read as a club.
+- **Where it shows.** Web map: its own section, off until ticked, loaded from `statewide.js` only when ticked. QField: two layers (clubs, smoke shops, dispensaries; bars and liquor stores), switched off, drawn from about 1:400,000 and closer, with their own themes. Desktop QGIS: one layer, unticked.
+- **Limits.** OpenStreetMap is volunteer-edited, so a place that nobody mapped, or mapped without the right tag, is not here. Many clubs on Bourbon Street may be missing. The fix is more mapping, or a hand-made list of names to look up and add (a name, then a place found by a public address search), each marked as added by hand. Not built yet.
+- **Rules.** Same as every places layer: a lead, never a fact; hours only from the map; a Google Maps link for live status; off by default; fork only.
+
 ## Rules this work keeps
 
 - OpenStreetMap data carries its credit and license (Open Database License) in every output.

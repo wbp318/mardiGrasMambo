@@ -5,6 +5,7 @@ contributors, Open Database License. A place from the map is a lead, never a fac
 """
 import json
 import math
+import re
 import time
 import urllib.parse
 import urllib.request
@@ -21,7 +22,6 @@ KINDS = {
     "comedy": ("Comedy club", "Nightlife and food",
                lambda t: t.get("amenity") == "comedy_club" or t.get("theatre:genre") == "comedy" or (t.get("amenity") in ("theatre", "nightclub", "bar", "arts_centre", "music_venue") and "comedy" in (t.get("name") or "").lower()),
                ['["amenity"="comedy_club"]', '["theatre:genre"="comedy"]', '["amenity"~"^(theatre|nightclub|bar|arts_centre|music_venue)$"]["name"~"comedy",i]']),
-    "stripclub": ("Gentlemen's club", "Nightlife and food", lambda t: t.get("amenity") == "stripclub", ['["amenity"="stripclub"]']),
     "restaurant": ("Restaurant", "Nightlife and food", lambda t: t.get("amenity") == "restaurant", ['["amenity"="restaurant"]']),
     "smoke": ("Smoke shop", "Smoke and cannabis", lambda t: t.get("shop") in ("tobacco", "e-cigarette"), ['["shop"~"^(tobacco|e-cigarette)$"]']),
     "dispensary": ("Dispensary", "Smoke and cannabis", lambda t: t.get("shop") == "cannabis", ['["shop"="cannabis"]']),

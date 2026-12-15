@@ -108,3 +108,20 @@ test("a place carries its hours, address, cuisine and a Google Maps link, and an
   assert.equal(addressOf({}), null);
   assert.match(lookupUrl("A", null, [-90.1, 29.9]), /29\.90000%2C-90\.10000$/);
 });
+
+test("a club tagged as a bar is found by its name, and the rare kinds reach farther than 500 feet", async () => {
+  const { kindOf: k, nearbyLayer: nl, KINDS: K } = await import("../lib/nearby-places.mjs");
+  assert.equal(k({ amenity: "bar", name: "Rick's Cabaret" }), "stripclub");
+  assert.equal(k({ amenity: "bar", name: "Showcase Gentlemen's Club" }), "stripclub");
+  assert.equal(k({ amenity: "stripclub", name: "Hustler Club" }), "stripclub");
+  assert.equal(k({ amenity: "nightclub", club: "stripclub" }), "stripclub");
+  assert.equal(k({ amenity: "bar", name: "The Corner Bar" }), "bar", "an ordinary bar stays a bar");
+  assert.equal(k({ amenity: "bar", name: "Stripes Sports Pub" }), "bar", "a word that only starts with strip is not a club");
+  const els = [
+    { type: "node", id: 1, lat: 29.905, lon: -90.0983, tags: { amenity: "stripclub", name: "Far Club" } },
+    { type: "node", id: 2, lat: 29.905, lon: -90.0983, tags: { amenity: "restaurant", name: "Far Cafe" } },
+  ];
+  const kinds = nl(els, line, 500, "x").features.map((f) => f.properties.kind);
+  assert.deepEqual(kinds, ["stripclub"], "about 550 feet away: the club is kept, the restaurant is not");
+  assert.ok(K.stripclub.feet >= 1500 && K.restaurant.feet === undefined);
+});

@@ -33,20 +33,28 @@ const FIRST_EIGHT = ["bar", "liquor", "fuel", "toilets", "parking", "pharmacy", 
 const saved = readdirSync(rawDir).filter((f) => f.endsWith(".json")).map((f) => ({ f, json: JSON.parse(readFileSync(`${rawDir}${f}`, "utf8")) })).filter((x) => x.json._box);
 const inside = (need, have) => need[0] >= have[0] && need[1] >= have[1] && need[2] <= have[2] && need[3] <= have[3];
 async function fetchCluster(c, i) {
-  const box = widen(c.bbox, Math.max(feet, 500));
-  const covering = saved.filter((x) => inside(box, x.json._box));
-  const have = new Set(covering.flatMap((x) => x.json._kinds ?? FIRST_EIGHT));
-  const missing = Object.keys(KINDS).filter((k) => !have.has(k));
-  const elements = covering.flatMap((x) => x.json.elements);
-  if (!missing.length) return elements;
-  console.log(`asking for cluster ${i + 1} (${c.ids.length} routes): ${missing.length} kinds not saved yet`);
-  const json = await overpass(overpassQuery(box, missing), { log: (m) => console.log("  " + m) });
-  json._box = box;
-  json._kinds = missing;
-  writeFileSync(`${rawDir}cluster-${box.map((v) => v.toFixed(3)).join("_")}-${missing.length}k.json`, JSON.stringify(json));
-  saved.push({ f: "new", json });
-  await sleep(3000);
-  return [...elements, ...json.elements];
+  // The common kinds are searched within `feet` of a route; the rare kinds farther (KINDS[kind].feet). Each radius is
+  // one box, reused from any saved answer that holds it and has the kinds, else asked for only the kinds still missing.
+  const radii = [...new Set(Object.keys(KINDS).map((k) => Math.max(feet, KINDS[k].feet ?? 0)))].sort((a, b) => a - b);
+  const all = [];
+  for (const radius of radii) {
+    const wanted = Object.keys(KINDS).filter((k) => Math.max(feet, KINDS[k].feet ?? 0) === radius);
+    const box = widen(c.bbox, Math.max(radius, 500));
+    const covering = saved.filter((x) => inside(box, x.json._box));
+    const have = new Set(covering.flatMap((x) => x.json._kinds ?? FIRST_EIGHT));
+    const missing = wanted.filter((k) => !have.has(k));
+    all.push(...covering.flatMap((x) => x.json.elements));
+    if (!missing.length) continue;
+    console.log(`asking for cluster ${i + 1} (${c.ids.length} routes), ${radius} feet: ${missing.length} kinds not saved yet`);
+    const json = await overpass(overpassQuery(box, missing), { log: (m) => console.log("  " + m) });
+    json._box = box;
+    json._kinds = missing;
+    writeFileSync(`${rawDir}cluster-${box.map((v) => v.toFixed(3)).join("_")}-${missing.join("-").slice(0, 40)}.json`, JSON.stringify(json));
+    saved.push({ f: "new", json });
+    all.push(...json.elements);
+    await sleep(3000);
+  }
+  return all;
 }
 
 const lines = Object.fromEntries(groups.map((g) => [g, JSON.parse(readFileSync(`${root}data/routes/${g}.geojson`, "utf8")).geometry.coordinates]));

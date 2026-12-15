@@ -101,6 +101,18 @@ if os.path.exists(os.path.join(LAYERS, "nearby.geojson")) and os.path.exists(KIN
     label(nearby, "name", 7)
     layers.insert(0, nearby)
 
+# Optional: places across the whole state (node scripts/statewide-places.mjs), not tied to a route. In the layer list, unticked.
+if os.path.exists(os.path.join(LAYERS, "statewide.geojson")) and os.path.exists(KINDS_PATH):
+    statewide = load("statewide", "Statewide places (OpenStreetMap, volunteer-edited): tick to show")
+    statewide.setRenderer(categories("kind", {k: (v["color"], v["label"]) for k, v in kinds.items() if k in ("stripclub", "jazz", "comedy", "bar", "liquor", "smoke", "dispensary")},
+                                     lambda: QgsMarkerSymbol.createSimple({"size": "2.4", "outline_color": "white"})))
+    statewide.setScaleBasedVisibility(True)
+    statewide.setMinimumScale(1500000)
+    layers.insert(0, statewide)
+    statewide_layer = statewide
+else:
+    statewide_layer = None
+
 root = project.layerTreeRoot()
 for layer in layers:
     node = root.findLayer(layer.id())
@@ -108,6 +120,8 @@ for layer in layers:
     root.insertChildNode(0, clone)
     root.removeChildNode(node)
 
+if statewide_layer is not None:
+    root.findLayer(statewide_layer.id()).setItemVisibilityChecked(False)
 project.write(OUT)
 print("wrote", OUT)
 app.exitQgis()

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { FORK_NOTE, withForkNote, withoutDownload } from "../lib/publish-explore.mjs";
+import { FORK_NOTE, withForkNote, withoutDownload, withoutStatewide } from "../lib/publish-explore.mjs";
 
 test("the note goes in the header and its style in the head, once", () => {
   const html = "<html><head><title>x</title></head><body><header><h1>Map</h1><button>Help</button></header></body></html>";
@@ -28,4 +28,11 @@ test("the download section can be taken out, leaving the rest of the page", () =
   const header = withoutDownload('<header><h1>x</h1>\n  <a class="header-link" href="#download">Offline phone file</a>\n  <button>b</button></header>');
   assert.equal(header.includes("header-link"), false);
   assert.ok(header.includes("<button>b</button>"));
+});
+
+test("the statewide section can be taken out when its data was not built", () => {
+  const html = '<aside><fieldset id="a">x</fieldset>\n    <fieldset id="statewide"><legend>s</legend><p>n</p></fieldset>\n    <fieldset id="b">y</fieldset></aside>';
+  const out = withoutStatewide(html);
+  assert.equal(out.includes("statewide"), false);
+  assert.ok(out.includes('<fieldset id="a">x</fieldset>') && out.includes('<fieldset id="b">y</fieldset>'));
 });

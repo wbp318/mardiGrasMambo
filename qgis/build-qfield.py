@@ -33,7 +33,7 @@ except ImportError:  # pragma: no cover
 HERE = os.path.dirname(os.path.abspath(__file__))
 GPKG = os.path.join(HERE, "mobile", "mardi-gras.gpkg")
 OUTDIR = os.path.join(HERE, "qfield")
-VERSION = "v8"
+VERSION = "v9"
 NAME = "mardi-gras-nola-" + VERSION  # a new name per version: QField remembers the view of a project by name
 START = (-90.1200, 29.9150, -90.0450, 29.9750)  # New Orleans, Uptown to the Quarter: west, south, east, north
 if not os.path.exists(GPKG):
@@ -246,6 +246,14 @@ if nearby:
 nightlife = place_layer("near_nightlife", "Food and nightlife: restaurants, jazz, comedy, gentlemen's clubs (off until you tick it)", kinds_in("Nightlife and food"), off=True)
 smoke = place_layer("near_smoke", "Smoke shops and dispensaries (off until you tick it)", kinds_in("Smoke and cannabis"), off=True)
 
+state_clubs = place_layer("state_clubs", "Statewide: gentlemen's clubs, jazz and comedy clubs, smoke shops, dispensaries (off until you tick it)",
+                          kinds_in("Nightlife and food", "Smoke and cannabis"), off=True)
+state_bars = place_layer("state_bars", "Statewide: bars and liquor stores (off until you tick it)", kinds_in("Drinks"), off=True)
+for layer in (state_clubs, state_bars):
+    if layer:
+        layer.setScaleBasedVisibility(True)
+        layer.setMinimumScale(400000)  # these are many points: draw them from about 1:400,000 and closer
+
 walking = load("walking", "Getting there: walking paths (estimates)")
 if walking:
     walking.setRenderer(QgsSingleSymbolRenderer(QgsLineSymbol.createSimple({"color": "#212529", "width": "0.55", "line_style": "dash", "capstyle": "round"})))
@@ -278,8 +286,8 @@ if parade_routes:
     visible_between(parade_routes, 400000)
     card(parade_routes, '"name"',
          {"name": "Parade", "place": "Town", "miles": "Route miles", "review": "Route reviewed?", "directionKnown": "Direction known", "date": "Date", "time": "Time", "evidence": "How sure"},
-         ["id", "group", "date", "time"],
-         [("When", "coalesce(\"date\", 'no date yet') || CASE WHEN \"time\" IS NULL THEN ', time not posted yet' WHEN \"evidence\" = 'expected' THEN ', usually ' || format_date(\"time\", 'HH:mm') ELSE ', ' || format_date(\"time\", 'HH:mm') END"),
+         ["id", "group", "date", "time", "usualTime"],
+         [("When", "coalesce(\"date\", 'no date yet') || CASE WHEN \"time\" IS NOT NULL THEN ', ' || format_date(\"time\", 'HH:mm') WHEN \"usualTime\" IS NOT NULL THEN ', no time posted yet, usually ' || format_date(\"usualTime\", 'HH:mm') || ' (past seasons)' ELSE ', time not posted yet' END"),
           ("Sure", "CASE WHEN \"evidence\" = 'confirmed' THEN 'Confirmed on a page the organizer, city or transit authority runs' "
                    "WHEN \"evidence\" = 'reported' THEN 'Reported by tourism or news, not yet by the organizer' ELSE 'Expected: no date posted yet, so this is the usual slot' END")])
     order.append(parade_routes)
@@ -304,9 +312,9 @@ if parades:
     label(parades, "name", 5, zoomed_out_to=30000)
     card(parades, '"name"',
          {"name": "Parade", "place": "Town", "date": "Date", "time": "Time", "evidence": "How sure", "counties": "County or parish"},
-         ["id", "region", "state", "tags", "group", "atRouteStart", "date", "time", "routeStatus"],
+         ["id", "region", "state", "tags", "group", "atRouteStart", "date", "time", "usualTime", "routeStatus"],
          [("Route line", "CASE WHEN \"group\" IS NOT NULL AND \"atRouteStart\" THEN 'Its route is drawn on the map from this dot' WHEN \"routeStatus\" = 'map-seen' THEN 'A route map exists but is not traced yet' WHEN \"routeStatus\" = 'text' THEN 'Route described in words, not traced yet' ELSE 'No route posted yet' END"),
-          ("When", "coalesce(\"date\", 'no date yet') || CASE WHEN \"time\" IS NULL THEN ', time not posted yet' WHEN \"evidence\" = 'expected' THEN ', usually ' || format_date(\"time\", 'HH:mm') ELSE ', ' || format_date(\"time\", 'HH:mm') END"),
+          ("When", "coalesce(\"date\", 'no date yet') || CASE WHEN \"time\" IS NOT NULL THEN ', ' || format_date(\"time\", 'HH:mm') WHEN \"usualTime\" IS NOT NULL THEN ', no time posted yet, usually ' || format_date(\"usualTime\", 'HH:mm') || ' (past seasons)' ELSE ', time not posted yet' END"),
           ("Sure", "CASE WHEN \"evidence\" = 'confirmed' THEN 'Confirmed on a page the organizer, city or transit authority runs' "
                    "WHEN \"evidence\" = 'reported' THEN 'Reported by tourism or news, not yet by the organizer' ELSE 'Expected: no date posted yet, so this is the usual slot' END")])
     order.append(parades)
@@ -364,6 +372,10 @@ if routes and parades:
         theme("Drinks and fuel", [(l, "drinks" if l is nearby else None) for l in base + [parade_routes, nearby]])
         if nightlife:
             theme("Food and nightlife", [(l, "services" if l is nearby else None) for l in base + [x for x in (parade_routes, nightlife) if x]])
+        if state_bars:
+            theme("Statewide bars and liquor", [(l, None) for l in base + [state_bars]])
+        if state_clubs:
+            theme("Statewide clubs, smoke shops, dispensaries", [(l, None) for l in base + [state_clubs]])
         if smoke:
             theme("Smoke and cannabis", [(l, None) for l in base + [x for x in (parade_routes, smoke) if x]])
         if walking:
