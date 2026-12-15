@@ -32,7 +32,7 @@ except ImportError:  # pragma: no cover
 HERE = os.path.dirname(os.path.abspath(__file__))
 GPKG = os.path.join(HERE, "mobile", "mardi-gras.gpkg")
 OUTDIR = os.path.join(HERE, "qfield")
-VERSION = "v3"
+VERSION = "v4"
 NAME = "mardi-gras-nola-" + VERSION  # a new name per version: QField remembers the view of a project by name
 START = (-90.1200, 29.9150, -90.0450, 29.9750)  # New Orleans, Uptown to the Quarter: west, south, east, north
 if not os.path.exists(GPKG):
@@ -75,10 +75,11 @@ def categories(field, table, symbol):
     return QgsCategorizedSymbolRenderer(field, cats)
 
 
-def label(layer, field, size=5, zoomed_in_to=None, zoomed_out_to=None, along_line=False):
+def label(layer, field, size=5, zoomed_in_to=None, zoomed_out_to=None, along_line=False, expression=False):
     """Labels show between two scale denominators: not farther out than `zoomed_out_to`, not closer than `zoomed_in_to`."""
     s = QgsPalLayerSettings()
     s.fieldName = field
+    s.isExpression = expression
     f = QgsTextFormat()
     f.setFont(QFont("Arial"))
     f.setSize(size)
@@ -198,6 +199,16 @@ if nearby:
          [("Note", "'OpenStreetMap, volunteer-edited: hours and open or closed are not known'")])
     order.append(nearby)
 
+walking = load("walking", "Getting there: walking paths (estimates)")
+if walking:
+    walking.setRenderer(QgsSingleSymbolRenderer(QgsLineSymbol.createSimple({"color": "#212529", "width": "0.55", "line_style": "dash", "capstyle": "round"})))
+    label(walking, "\"minutes\" || ' min'", 5, zoomed_out_to=8000, along_line=True, expression=True)
+    visible_between(walking, 25000)
+    card(walking, '"direction"',
+         {"direction": "Path", "name": "From or to", "feet": "Feet", "minutes": "Minutes on foot", "note": "Note"},
+         ["route", "kind", "kindLabel"])
+    order.append(walking)
+
 routes = load("routes", "Traced routes")
 if routes:
     routes.setRenderer(categories("review", {
@@ -208,6 +219,21 @@ if routes:
     card(routes, '"group"', {"group": "Route", "town": "Town", "miles": "Miles", "legs": "Legs", "parades": "Parades on it", "review": "Review", "season": "Season"},
          ["region", "year", "directionKnown"])
     order.append(routes)
+
+parade_routes = load("parade_routes", "Parade routes (colored by how sure the date is)")
+if parade_routes:
+    parade_routes.setRenderer(categories("evidence", {
+        "confirmed": ("#1b7f3b", "Confirmed", 0.9), "reported": ("#1971c2", "Reported", 0.9), "expected": ("#868e96", "Expected", 0.9),
+    }, lambda w: QgsLineSymbol.createSimple({"width": str(w), "capstyle": "round", "joinstyle": "round"})))
+    label(parade_routes, "name", 5, zoomed_out_to=15000, along_line=True)
+    visible_between(parade_routes, 400000)
+    card(parade_routes, '"name"',
+         {"name": "Parade", "place": "Town", "miles": "Route miles", "review": "Route reviewed?", "directionKnown": "Direction known", "date": "Date", "time": "Time", "evidence": "How sure"},
+         ["id", "group"],
+         [("When", "coalesce(\"date\", 'no date yet') || coalesce(', ' || \"time\", '')"),
+          ("Sure", "CASE \"evidence\" WHEN 'confirmed' THEN 'Confirmed on a page the organizer, city or transit authority runs' "
+                   "WHEN 'reported' THEN 'Reported by tourism or news, not yet by the organizer' ELSE 'Expected: no date posted yet, so this is the usual slot' END")])
+    order.append(parade_routes)
 
 parades = load("parades", "Parades (season date)")
 if parades:
@@ -229,8 +255,9 @@ if parades:
     label(parades, "name", 5, zoomed_out_to=30000)
     card(parades, '"name"',
          {"name": "Parade", "place": "Town", "date": "Date", "time": "Time", "evidence": "How sure", "counties": "County or parish", "routeStatus": "Route"},
-         ["id", "region", "state", "tags", "group"],
-         [("When", "coalesce(\"date\", 'no date yet') || coalesce(', ' || \"time\", '')"),
+         ["id", "region", "state", "tags", "group", "atRouteStart"],
+         [("Route line", "CASE WHEN \"group\" IS NOT NULL AND \"atRouteStart\" THEN 'Its route is drawn on the map from this dot' ELSE 'No traced route yet' END"),
+          ("When", "coalesce(\"date\", 'no date yet') || coalesce(', ' || \"time\", '')"),
           ("Sure", "CASE \"evidence\" WHEN 'confirmed' THEN 'Confirmed on a page the organizer, city or transit authority runs' "
                    "WHEN 'reported' THEN 'Reported by tourism or news, not yet by the organizer' ELSE 'Expected: no date posted yet, so this is the usual slot' END")])
     order.append(parades)
@@ -241,6 +268,9 @@ for layer in order:  # `order` runs bottom to top; each one inserted at 0 goes a
     clone = node.clone()
     root.insertChildNode(0, clone)
     root.removeChildNode(node)
+
+if routes:
+    root.findLayer(routes.id()).setItemVisibilityChecked(False)  # the parade routes below it carry the same lines, colored by how sure the date is
 
 # Start on New Orleans.
 to_map = QgsCoordinateTransform(WGS84, project.crs(), project)
@@ -276,11 +306,13 @@ def theme(name, layers_and_styles):
 base = [l for l in (online, water, parks, streets, tram) if l]
 if routes and parades:
     theme("Everything", [(l, None) for l in order] if not nearby else [(l, "everything" if l is nearby else None) for l in order])
-    theme("Routes only", [(l, None) for l in base + [x for x in (regions, routes) if x]])
+    theme("Routes only", [(l, None) for l in base + [x for x in (regions, parade_routes) if x]])
     theme("Parades only", [(l, None) for l in base + [x for x in (regions, parades) if x]])
     if nearby:
-        theme("Walking plan", [(l, "services" if l is nearby else None) for l in base + [routes, nearby]])
-        theme("Drinks and fuel", [(l, "drinks" if l is nearby else None) for l in base + [routes, nearby]])
+        theme("Walking plan", [(l, "services" if l is nearby else None) for l in base + [parade_routes, nearby]])
+        theme("Drinks and fuel", [(l, "drinks" if l is nearby else None) for l in base + [parade_routes, nearby]])
+        if walking:
+            theme("Getting there", [(l, "services" if l is nearby else None) for l in base + [x for x in (parade_routes, walking, nearby, parades) if x]])
 
 out = os.path.join(OUTDIR, NAME + ".qgz")
 project.write(out)
