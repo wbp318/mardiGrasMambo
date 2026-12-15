@@ -104,7 +104,7 @@ function drawNear() {
 
 // Statewide places: every bar, liquor store, gentlemen's club, smoke shop and dispensary the map lists in the state, near a route or not.
 // The data is a separate file (statewide.js), fetched the first time one is ticked.
-const SW_KINDS = ["stripclub", "jazz", "comedy", "bar", "liquor", "smoke", "dispensary"];
+const SW_KINDS = ["stripclub", "poker", "jazz", "comedy", "bar", "liquor", "smoke", "dispensary"];
 let swData = null;
 let swLoading = null;
 function loadStatewide() {
@@ -128,7 +128,7 @@ function drawStatewide() {
     if (!state.sw.has(p.kind)) continue;
     const link = p.lookup && p.lookup.startsWith("https://www.google.com/maps/") ? `<br><a href="${esc(p.lookup)}" target="_blank" rel="noopener noreferrer">Check hours and open or closed on Google Maps</a>` : "<br>No name to look up on Google Maps";
     L.circleMarker([p.lat, p.lon], { radius: 5, color: "#fff", weight: 1, fillColor: D.kinds[p.kind].color, fillOpacity: 0.95 })
-      .bindPopup(`<div class="pop"><b>${esc(p.name ?? "No name on the map")}</b>${esc(p.kindLabel)}<br>${p.address ? esc(p.address) + "<br>" : ""}Hours: ${p.hours ? esc(p.hours) + " (from the map, may be out of date)" : "not listed on the map"}${link}<br><small>OpenStreetMap, volunteer-edited: a place may have closed. Open or closed now is not known here.</small></div>`, { maxHeight: 280 })
+      .bindPopup(`<div class="pop"><b>${esc(p.name ?? "No name on the map")}</b>${esc(p.kindLabel)}<br>${p.address ? esc(p.address) + "<br>" : ""}Hours: ${p.hours ? esc(p.hours) + " (from the map, may be out of date)" : "not listed on the map"}${link}<br><small>${p.note ? esc(p.note) : "OpenStreetMap, volunteer-edited: a place may have closed. Open or closed now is not known here."}</small></div>`, { maxHeight: 280 })
       .addTo(swLayer);
   }
   swLayer.addTo(map);

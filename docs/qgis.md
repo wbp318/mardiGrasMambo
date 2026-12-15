@@ -15,7 +15,8 @@ node scripts/qgis.mjs render <west,south,east,north> <out.png>   # draw the proj
 
 # 2. Places and streets, from OpenStreetMap (needs a network; answers are saved and reused)
 node scripts/nearby-places.mjs all           # places near every traced route
-node scripts/statewide-places.mjs            # bars, liquor stores, clubs, smoke shops and dispensaries across Louisiana
+node scripts/places-by-hand.mjs              # places added by hand from places/by-hand.json (a real address or pin each)
+node scripts/statewide-places.mjs            # bars, liquor stores, clubs, video poker, smoke shops and dispensaries across Louisiana, plus the hand-added ones
 node scripts/offline-basemap.mjs             # streets, parks and water around the routes, for the offline project
 node scripts/walking-links.mjs               # walking paths from parking, stops and restrooms to each route
 

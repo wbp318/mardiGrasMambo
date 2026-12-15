@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { STATEWIDE_KINDS, areaQuery, regionOfPoint, statewideLayer } from "../lib/statewide-places.mjs";
+import { STATEWIDE_KINDS, areaQuery, regionOfPoint, statewideLayer, withByHand } from "../lib/statewide-places.mjs";
 
 test("the query names the state's code and the kind's tags, and nothing about a person", () => {
   const q = areaQuery("US-LA", "stripclub");
@@ -33,4 +33,15 @@ test("a point is assigned to the first region box that holds it, or to none", ()
   assert.equal(regionOfPoint([-90.5, 29.5], boxes), "a");
   assert.equal(regionOfPoint([-90.5, 30.5], boxes), "b");
   assert.equal(regionOfPoint([-95, 40], boxes), null);
+});
+
+test("places added by hand join the layer with their own source and note, and a place the map already has is not doubled", () => {
+  const osm = statewideLayer([{ type: "node", id: 1, lat: 32.8, lon: -91.3, tags: { amenity: "bar", name: "Corner Tavern" } }]);
+  const hand = { features: [
+    { type: "Feature", properties: { kind: "bar", name: "Corner Tavern", source: "hand", note: "by hand" }, geometry: { type: "Point", coordinates: [-91.30005, 32.80005] } },
+    { type: "Feature", properties: { kind: "bar", name: "Other Bar", source: "hand", note: "by hand" }, geometry: { type: "Point", coordinates: [-91.4, 32.9] } },
+  ] };
+  const l = withByHand(osm, hand);
+  assert.deepEqual(l.features.map((f) => `${f.properties.name}:${f.properties.source}`), ["Corner Tavern:osm", "Other Bar:hand"]);
+  assert.equal(osm.features[0].properties.source, "osm");
 });

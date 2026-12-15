@@ -33,7 +33,7 @@ except ImportError:  # pragma: no cover
 HERE = os.path.dirname(os.path.abspath(__file__))
 GPKG = os.path.join(HERE, "mobile", "mardi-gras.gpkg")
 OUTDIR = os.path.join(HERE, "qfield")
-VERSION = "v9"
+VERSION = "v10"
 NAME = "mardi-gras-nola-" + VERSION  # a new name per version: QField remembers the view of a project by name
 START = (-90.1200, 29.9150, -90.0450, 29.9750)  # New Orleans, Uptown to the Quarter: west, south, east, north
 if not os.path.exists(GPKG):
@@ -212,7 +212,12 @@ PLACE_LINES = [
 ]
 
 
-def place_layer(name, title, renderer_table, off=False):
+STATE_LINES = [(n, e) for n, e in PLACE_LINES if n != "Note"] + [
+    ("Note", "coalesce(\"note\", 'OpenStreetMap, volunteer-edited: a place may have closed. Open or closed now is not known here.')"),
+]
+
+
+def place_layer(name, title, renderer_table, off=False, lines=None):
     """A layer of places near the routes. `off` leaves it in the project but switched off, to tick on when wanted."""
     layer = load(name, title)
     if not layer:
@@ -220,7 +225,7 @@ def place_layer(name, title, renderer_table, off=False):
     layer.setRenderer(categories("kind", renderer_table, DOT))
     label(layer, "name", 4.5, zoomed_out_to=4000)
     visible_between(layer, 40000)
-    card(layer, 'coalesce("name", "kindLabel")', PLACE_ALIASES, PLACE_HIDDEN, PLACE_LINES)
+    card(layer, 'coalesce("name", "kindLabel")', PLACE_ALIASES, PLACE_HIDDEN + ["note", "source"] if lines else PLACE_HIDDEN, lines or PLACE_LINES)
     order.append(layer)
     if off:
         switched_off.append(layer)
@@ -247,8 +252,8 @@ nightlife = place_layer("near_nightlife", "Food and nightlife: restaurants, jazz
 smoke = place_layer("near_smoke", "Smoke shops and dispensaries (off until you tick it)", kinds_in("Smoke and cannabis"), off=True)
 
 state_clubs = place_layer("state_clubs", "Statewide: gentlemen's clubs, jazz and comedy clubs, smoke shops, dispensaries (off until you tick it)",
-                          kinds_in("Nightlife and food", "Smoke and cannabis"), off=True)
-state_bars = place_layer("state_bars", "Statewide: bars and liquor stores (off until you tick it)", kinds_in("Drinks"), off=True)
+                          kinds_in("Nightlife and food", "Smoke and cannabis"), off=True, lines=STATE_LINES)
+state_bars = place_layer("state_bars", "Statewide: bars and liquor stores (off until you tick it)", kinds_in("Drinks"), off=True, lines=STATE_LINES)
 for layer in (state_clubs, state_bars):
     if layer:
         layer.setScaleBasedVisibility(True)

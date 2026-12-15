@@ -74,3 +74,5 @@ explore/data.js
 __pycache__/
 *.pyc
 explore/statewide.js
+# The places added by hand hold business names and a person's local knowledge: they stay on the machine and in the private notes (places/by-hand.example.json shows the format).
+places/by-hand.json

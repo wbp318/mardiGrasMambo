@@ -6,8 +6,8 @@ Everything here is on the fork. The only things sent upstream or to others are l
 
 | Piece | State |
 |---|---|
-| Places near the routes: 14 kinds, 1,511 places near 55 traced routes (22 Mississippi Coast, 18 New Orleans area, 11 Mobile area, 4 Louisiana) | Done: `scripts/nearby-places.mjs` |
-| Statewide places across Louisiana (618: bars, liquor, clubs, smoke shops, dispensaries) | Done: `scripts/statewide-places.mjs` |
+| Places near the routes: 15 kinds, 1,525 places near 55 traced routes (22 Mississippi Coast, 18 New Orleans area, 11 Mobile area, 4 Louisiana) | Done: `scripts/nearby-places.mjs` |
+| Statewide places across Louisiana (bars, liquor, clubs, video poker, smoke shops, dispensaries; thin outside New Orleans) plus a hand-made list for what the map lacks | Done: `scripts/statewide-places.mjs`, `scripts/places-by-hand.mjs` |
 | Parade route lines, parades at route start, walking paths ("Getting there", 151 paths) | Done: `scripts/walking-links.mjs`, `lib/walking.mjs` |
 | Offline street map (27,084 streets, parks, water, streetcar lines) | Done: `scripts/offline-basemap.mjs` |
 | Offline QField project, tested on an iPhone | Done: `node scripts/qgis.mjs qfield`, checked by `qfield-check` |
@@ -103,11 +103,14 @@ Not a fit as is: places from OpenStreetMap (bars, smoke shops, dispensaries, clu
 
 ## Statewide places (added 2026-12-15)
 
-Gentlemen's clubs, jazz and comedy clubs, bars, liquor stores, smoke shops and dispensaries across all of Louisiana, near a parade route or not (`node scripts/statewide-places.mjs`; one question per kind to the public map services, saved in `qgis/layers/statewide-raw/`).
+Gentlemen's clubs, video poker and casinos, jazz and comedy clubs, bars, liquor stores, smoke shops and dispensaries across all of Louisiana, near a parade route or not (`node scripts/statewide-places.mjs`; one question per kind to the public map services, saved in `qgis/layers/statewide-raw/`), plus a short list added by hand (below).
 
 - **Why a separate layer.** The near-the-route layer only looks within a set distance of a traced route (500 feet, 1,500 for the rare kinds). The French Quarter's clubs are outside that, and the map lists only a handful of them by tag: a first check found 3 in the Uptown-to-Quarter area, one of them 570 feet from a route, and two tagged as plain bars. The statewide layer has no route limit, and a bar named for a club (gentlemen's, cabaret, burlesque, strip club) is read as a club.
-- **Where it shows.** Web map: its own section, off until ticked, loaded from `statewide.js` only when ticked. QField: two layers (clubs, smoke shops, dispensaries; bars and liquor stores), switched off, drawn from about 1:400,000 and closer, with their own themes. Desktop QGIS: one layer, unticked.
-- **Limits.** OpenStreetMap is volunteer-edited, so a place that nobody mapped, or mapped without the right tag, is not here. Many clubs on Bourbon Street may be missing. The fix is more mapping, or a hand-made list of names to look up and add (a name, then a place found by a public address search), each marked as added by hand. Not built yet.
+- **Where it shows.** Web map: its own section, off until ticked, loaded from `statewide.js` only when ticked. QField: two layers (clubs, video poker, smoke shops, dispensaries; bars and liquor stores), switched off, drawn from about 1:400,000 and closer, with their own themes. Desktop QGIS: one layer, unticked.
+- **The data is thin outside New Orleans.** OpenStreetMap is volunteer-edited, so a place nobody mapped, or mapped without the right tag, is not here. A search of the whole northeast (Arkansas line to south of Winnsboro, Ouachita River to the Mississippi: East Carroll, Madison, Tensas, Richland, Franklin, West Carroll, Morehouse and neighbors) found 6 bars and pubs, 10 liquor stores, 6 vape shops, one place tagged video poker, and none of the places a local named. Many clubs on Bourbon Street may also be missing.
+- **No bulk public list.** Louisiana's Office of Alcohol and Tobacco Control and the State Police gaming division license these businesses, but neither publishes a downloadable list of retail permits or video poker locations that was found; a permit can only be looked up one at a time on a search page, and that is not automated here.
+- **Added by hand (`places/by-hand.json`, kept off the repository because it holds business names; `places/by-hand.example.json` shows the format; `node scripts/places-by-hand.mjs`).** For what the map lacks, from a person's local knowledge. Each entry needs a real address or a pin (lat and lon). An address is found with the U.S. Census Bureau's address geocoder, then OpenStreetMap's Nominatim, and only the address and parish go out. An entry with neither is listed and left out, never placed in a town by guess. Where an exact number has no match, `positionAddress` names the nearest number on the same road that does, and the note says so. Each is labeled "added by hand" in every view, is a lead like every place here, and can be a bar and video poker at once (two points on one spot). Directory pages (not scraped; found one search at a time) agreed on the addresses of five East Carroll, Madison and Richland places; one still needs a pin.
+- **To add more:** give a name, a parish and an address, or a Google Maps pin (right-click a spot, then "What's here?", for the latitude and longitude). Better still, add the place to OpenStreetMap: it then shows up here, and for everyone else.
 - **Rules.** Same as every places layer: a lead, never a fact; hours only from the map; a Google Maps link for live status; off by default; fork only.
 
 ## Rules this work keeps

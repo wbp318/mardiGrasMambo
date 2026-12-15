@@ -8,7 +8,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { overpass } from "../lib/overpass.mjs";
-import { STATEWIDE_KINDS, areaQuery, regionOfPoint, statewideLayer } from "../lib/statewide-places.mjs";
+import { STATEWIDE_KINDS, areaQuery, regionOfPoint, statewideLayer, withByHand } from "../lib/statewide-places.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const iso = process.argv[2] ?? "US-LA";
@@ -31,7 +31,12 @@ for (const kind of STATEWIDE_KINDS) {
   console.log(`${kind.padEnd(11)} ${els.length} elements`);
   elements.push(...els);
 }
-const layer = statewideLayer(elements);
+const osmLayer = statewideLayer(elements);
+// Places added by hand (node scripts/places-by-hand.mjs) join the layer, labeled as added by hand.
+const byHandFile = `${root}qgis/layers/byhand.geojson`;
+const byHand = existsSync(byHandFile) ? JSON.parse(readFileSync(byHandFile, "utf8")) : { features: [] };
+const layer = withByHand(osmLayer, byHand);
+console.log(`${osmLayer.features.length} from the map, ${layer.features.length - osmLayer.features.length} added by hand`);
 mkdirSync(`${root}qgis/layers/`, { recursive: true });
 writeFileSync(`${root}qgis/layers/statewide.geojson`, JSON.stringify(layer));
 

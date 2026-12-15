@@ -22,6 +22,11 @@ KINDS = {
                   ['["amenity"="stripclub"]', '["club"~"strip",i]', '["adult_entertainment"]',
                    '["amenity"~"^(bar|pub|nightclub)$"]["name"~"gentlem[ae]n|strip ?club|cabaret|burlesque|hustler|go-?go",i]']),
     # A bar tagged jazz is a jazz club, not a plain bar.
+    "poker": ("Video poker or casino", "Nightlife and food",
+              lambda t: t.get("amenity") in ("casino", "gambling") or t.get("leisure") == "adult_gaming_centre" or bool(t.get("gambling"))
+              or (t.get("amenity") in ("bar", "pub", "restaurant", "fuel", "nightclub") and re.search(r"video poker|poker|casino|gaming", t.get("name") or "", re.I) is not None),
+              ['["amenity"~"^(casino|gambling)$"]', '["leisure"="adult_gaming_centre"]', '["gambling"]',
+               '["name"~"video poker|poker|casino|gaming",i]["amenity"~"^(bar|pub|restaurant|fuel|nightclub)$"]']),
     "jazz": ("Jazz club", "Nightlife and food",
              lambda t: "jazz" in (t.get("music_genre") or "").lower() or (t.get("amenity") in ("music_venue", "bar", "pub", "nightclub") and "jazz" in (t.get("name") or "").lower()),
              ['["music_genre"~"jazz",i]', '["amenity"~"^(music_venue|bar|pub|nightclub)$"]["name"~"jazz",i]']),

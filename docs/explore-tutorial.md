@@ -42,7 +42,7 @@ The fork's page is served from the `gh-pages` branch. Rebuild the data, run the 
 
 ## Statewide places
 
-The panel has a **Statewide** section: gentlemen's clubs, jazz and comedy clubs, bars, liquor stores, smoke shops and dispensaries across all of Louisiana, not only near a parade route. Tick one and the page loads the statewide file (about a minute on a slow phone connection, once). When a kind is ticked statewide, the near-the-route copy of it is hidden so dots do not double up. The map lists only what volunteers have mapped, so some places are missing.
+The panel has a **Statewide** section: gentlemen's clubs, video poker and casinos, jazz and comedy clubs, bars, liquor stores, smoke shops and dispensaries across all of Louisiana, not only near a parade route. Tick one and the page loads the statewide file (about a minute on a slow phone connection, once). When a kind is ticked statewide, the near-the-route copy of it is hidden so dots do not double up. The map lists only what volunteers have mapped, so some places are missing, especially outside New Orleans. A short list of places added by hand from local knowledge is included; each says "added by hand" in its popup.
 
 ## Use it with no signal
 
