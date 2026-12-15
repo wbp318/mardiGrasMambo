@@ -32,7 +32,7 @@ let result;
 if (win) {
   const bat = [`${prefix}\\bin\\python-qgis-ltr.bat`, `${prefix}\\bin\\python-qgis.bat`].find(existsSync);
   if (!bat) { console.error(`no QGIS Python under ${prefix}\\bin; set QGIS_PREFIX`); process.exit(2); }
-  result = run("cmd.exe", ["/c", bat, script, ...scriptArgs], { QT_QPA_PLATFORM: "offscreen" });
+  result = run("cmd.exe", ["/c", bat, script, ...scriptArgs], { QT_QPA_PLATFORM: "offscreen", QT_QPA_FONTDIR: process.env.QT_QPA_FONTDIR ?? "C:\\Windows\\Fonts" });
 } else {
   result = run("python3", [script, ...scriptArgs], { QT_QPA_PLATFORM: "offscreen", QGIS_PREFIX_PATH: prefix });
 }

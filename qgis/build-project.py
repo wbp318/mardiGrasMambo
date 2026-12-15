@@ -85,8 +85,20 @@ parades.setRenderer(categories("evidence", {
     "expected": ("#868e96", "Expected from the usual slot"),
 }, lambda: QgsMarkerSymbol.createSimple({"size": "2.6", "outline_color": "white"})))
 
+# Optional: places near one route, from node scripts/nearby-places.mjs (not part of the exported set).
+layers = [parades, routes, regions]
+if os.path.exists(os.path.join(LAYERS, "nearby.geojson")):
+    nearby = load("nearby", "Near the route (OpenStreetMap, volunteer-edited)")
+    nearby.setRenderer(categories("kind", {
+        "bar": ("#c2255c", "Bar"),
+        "liquor": ("#7048e8", "Liquor store"),
+        "fuel": ("#e8590c", "Gas station"),
+    }, lambda: QgsMarkerSymbol.createSimple({"size": "3.2", "outline_color": "white"})))
+    label(nearby, "name", 7)
+    layers.insert(0, nearby)
+
 root = project.layerTreeRoot()
-for layer in (parades, routes, regions):
+for layer in layers:
     node = root.findLayer(layer.id())
     clone = node.clone()
     root.insertChildNode(0, clone)
