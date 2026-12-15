@@ -16,7 +16,7 @@ import zipfile
 
 from qgis.core import (
     QgsApplication, QgsBookmark, QgsCategorizedSymbolRenderer, QgsCoordinateReferenceSystem, QgsCoordinateTransform,
-    QgsEditorWidgetSetup, QgsField, QgsRasterLayer, QgsFillSymbol, QgsLineSymbol, QgsMapThemeCollection, QgsMarkerSymbol,
+    QgsEditorWidgetSetup, QgsField, QgsRasterLayer, QgsFillSymbol, QgsLineSymbol, QgsMapLayer, QgsMapThemeCollection, QgsMarkerSymbol,
     QgsPalLayerSettings, QgsPointClusterRenderer, QgsProject, QgsReferencedRectangle, QgsRectangle,
     QgsRendererCategory, QgsSingleSymbolRenderer, QgsTextBufferSettings, QgsTextFormat, QgsVectorLayer,
     QgsVectorLayerSimpleLabeling,
@@ -32,7 +32,7 @@ except ImportError:  # pragma: no cover
 HERE = os.path.dirname(os.path.abspath(__file__))
 GPKG = os.path.join(HERE, "mobile", "mardi-gras.gpkg")
 OUTDIR = os.path.join(HERE, "qfield")
-VERSION = "v4"
+VERSION = "v5"
 NAME = "mardi-gras-nola-" + VERSION  # a new name per version: QField remembers the view of a project by name
 START = (-90.1200, 29.9150, -90.0450, 29.9750)  # New Orleans, Uptown to the Quarter: west, south, east, north
 if not os.path.exists(GPKG):
@@ -108,6 +108,12 @@ def visible_between(layer, zoomed_out_to):
     layer.setMaximumScale(0)
 
 
+def not_tappable(layer):
+    """A tap highlights every identifiable layer under the finger, so a region box or a park paints the whole screen yellow.
+    Backdrop layers are made not identifiable: only parades, routes, places and walking paths answer a tap."""
+    layer.setFlags(layer.flags() & ~QgsMapLayer.Identifiable)
+
+
 def card(layer, title_expr, aliases, hidden, virtual=()):
     """What a tap shows: a title, readable field names, no codes, and short summary lines."""
     layer.setDisplayExpression(title_expr)
@@ -117,7 +123,7 @@ def card(layer, title_expr, aliases, hidden, virtual=()):
         i = layer.fields().indexFromName(field)
         if i >= 0:
             layer.setFieldAlias(i, alias)
-    for field in hidden:
+    for field in list(hidden) + ["fid"]:
         i = layer.fields().indexFromName(field)
         if i >= 0:
             layer.setEditorWidgetSetup(i, QgsEditorWidgetSetup("Hidden", {}))
@@ -134,6 +140,7 @@ online = QgsRasterLayer(
 )
 if online.isValid():
     project.addMapLayer(online)
+    not_tappable(online)
     order.append(online)
 LINE = lambda w: QgsLineSymbol.createSimple({"width": str(w), "capstyle": "round", "joinstyle": "round"})
 DOT = lambda size: QgsMarkerSymbol.createSimple({"size": str(size), "outline_color": "white", "outline_width": "0.2"})
@@ -142,11 +149,13 @@ water = load("base_water", "Water")
 if water:
     water.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple({"color": "#aad3df", "outline_style": "no"})))
     visible_between(water, 150000)
+    not_tappable(water)
     order.append(water)
 parks = load("base_parks", "Parks")
 if parks:
     parks.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple({"color": "#cdebb0", "outline_style": "no"})))
     visible_between(parks, 80000)
+    not_tappable(parks)
     order.append(parks)
 streets = load("base_streets", "Streets (OpenStreetMap)")
 if streets:
@@ -161,11 +170,13 @@ if streets:
     label(streets, "name", 5, zoomed_out_to=12000, along_line=True)
     visible_between(streets, 80000)
     card(streets, '"name"', {"name": "Street", "kind": "Kind"}, ["osm"])
+    not_tappable(streets)
     order.append(streets)
 tram = load("base_tram", "Streetcar lines")
 if tram:
     tram.setRenderer(QgsSingleSymbolRenderer(QgsLineSymbol.createSimple({"color": "#7f7f7f", "width": "0.4", "line_style": "dash"})))
     visible_between(tram, 80000)
+    not_tappable(tram)
     order.append(tram)
 
 regions = load("regions", "Regions")
@@ -173,6 +184,7 @@ if regions:
     regions.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple({"color": "0,0,0,0", "outline_color": "#5b2c83", "outline_width": "0.2", "outline_style": "dash"})))
     label(regions, "name", 5, zoomed_in_to=300000)  # region names only while zoomed far out
     card(regions, '"name"', {"name": "Region", "counties": "Parishes and counties", "places": "Places"}, ["id", "slug"])
+    not_tappable(regions)
     order.append(regions)
 
 SERVICES = {
@@ -218,6 +230,7 @@ if routes:
     visible_between(routes, 400000)
     card(routes, '"group"', {"group": "Route", "town": "Town", "miles": "Miles", "legs": "Legs", "parades": "Parades on it", "review": "Review", "season": "Season"},
          ["region", "year", "directionKnown"])
+    not_tappable(routes)  # hidden by default; parade_routes carries the same lines
     order.append(routes)
 
 parade_routes = load("parade_routes", "Parade routes (colored by how sure the date is)")
