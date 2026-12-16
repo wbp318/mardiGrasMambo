@@ -92,12 +92,15 @@ Added 2026-12-15: smoke shops, dispensaries, gentlemen's clubs, jazz clubs, come
 
 The upstream contribution rules say: for a new feature, open an issue first; one change per pull request. The maintainer's page (mardigrasmambo.app) is an installable offline-first site, so one "big" pull request of everything here would not fit. Sent so far, each at the owner's request:
 
-- **Upstream pull requests:** the QGIS tooling (#274) and the Louisiana data (#279, idea issue #278). Neither has had a reply.
-- **Upstream idea issue #281:** an optional places-near-the-route layer, stating where it conflicts with the rules (nothing guessed, no person's name, no dependency, no paid service). One later comment corrected the counts and described the statewide layer. No reply yet.
+- **Louisiana data (#279, idea issue #278):** the maintainer took it, after two fixes (a start time with no cited page was set to unknown, and one source link now points at the parade page). Both are pushed; it waits for his merge.
+- **Traced routes (#284):** four Lake Charles and Alexandria routes as their own small pull request on top of #279. The map manifest is left alone, because he cuts the map release himself.
+- **Small ones:** #285 makes a manifest test pass on Windows, #286 links this fork's QGIS guide from `docs/how-it-works.md`, and #287 (a draft until #279 merges) adds parsers for the Visit Baton Rouge and Cajun Coast listing pages.
+- **Declined, so kept in this fork:** the QGIS tooling (#274, which he will close), the QGIS package pull request (#283, closed by us), the offline QField project, the QGIS plugin, the places layers and this explore map. Nothing upstream depends on them.
+- **Upstream idea issue #281:** an optional places-near-the-route layer, stating where it conflicts with the rules (nothing guessed, no person's name, no dependency, no paid service). No reply yet, and the answer to the pull request above suggests it stays here.
 - **QGIS project issue 68619:** a Processing algorithm to compare a GPS track with a reference line. No reply yet.
 - **A thank-you issue** on the repository of the site whose public API was used for a read-only cross-check (all 46 matched dates agreed, 28 of 30 routes agreed within 150 feet). None of that site's data is stored here.
 
-Possible later, each its own issue and pull request: the traced Louisiana routes (after the map release), a "download the offline project" idea, the walking paths between a route and parking or a stop.
+He also welcomed parsers for the other listing pages. Visit Lake Charles and Explore Houma refuse automated readers, and the Monroe-West Monroe page still shows 2026, so those wait.
 
 Not a fit as is: places from OpenStreetMap (bars, smoke shops, dispensaries, clubs, restaurants), because the site's rule is nothing guessed and restrooms only where a city posts them, and a place's name may be a person's name. These stay on the fork.
 
@@ -125,7 +128,7 @@ Gentlemen's clubs, video poker and casinos, jazz and comedy clubs, bars, liquor 
 
 ## Open questions
 
-- Whether the maintainer wants any of the places layer on the real site, and if so which piece (issue #281 asks).
+- Whether the maintainer wants any of the places layer on the real site (issue #281 asks; his answer on the other pull requests says no).
 - Whether QGIS wants a track-versus-line algorithm in core (issue 68619 asks), or the plugin stays a plugin.
 - Whether the field notes layer needs a place to sync other than a person's own files.
 - Whether to publish the plugin on the official QGIS plugin site (it needs a free account the owner would create).
