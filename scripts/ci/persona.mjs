@@ -51,6 +51,7 @@ const FACTS = `(() => {
   const label = (el) => (el.getAttribute('aria-label') || el.textContent || el.title || '').trim().replace(/\\s+/g, ' ').slice(0, 28) || el.outerHTML.slice(0, 40);
   const inSentence = (el) => {
     if (el.tagName !== 'A') return false;
+    if (el.closest('.credit, .maplibregl-ctrl-attrib')) return true; // the required map credit: text, not a button
     const p = el.parentElement;
     if (!p || /^(LI|NAV|DIV|SECTION|MAIN)$/.test(p.tagName) && ![...p.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 12)) return false;
     return [...p.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 12);
@@ -98,6 +99,7 @@ const FACTS = `(() => {
     targets: targets.length,
     small: small.map((t) => t.label + ' ' + Math.round(t.w) + 'x' + Math.round(t.h)),
     short: short.length,
+    shortNames: short.slice(0, 5).map((t) => t.label + ' ' + Math.round(t.w) + 'x' + Math.round(t.h) + ' ' + (t.el.className || t.el.tagName)),
     crowded: crowded.slice(0, 6),
     crowdedCount: crowded.length,
     smallest,
@@ -163,7 +165,7 @@ try {
       if (f.bodyPx < 16) add("Older person", d.name, name, `body text is ${f.bodyPx} px (want 16 or more)`);
       if (f.lineHeightMin !== null && f.lineHeightMin < 1.4) add("Older person", d.name, name, `tightest line height is ${f.lineHeightMin.toFixed(2)} (want 1.4 or more)`);
       if (f.small.length) add("Older person and child", d.name, name, `${f.small.length} target(s) under 44 px: ${f.small.slice(0, 3).join("; ")}`);
-      if (f.short > 0) add("Tipsy", d.name, name, `${f.short} target(s) under 48 px high`);
+      if (f.short > 0) add("Tipsy", d.name, name, `${f.short} target(s) under 48 px high: ${f.shortNames.join('; ')}`);
       if (f.crowdedCount) add("Tipsy", d.name, name, `${f.crowdedCount} pair(s) of targets less than 8 px apart, e.g. "${f.crowded[0][0]}" and "${f.crowded[0][1]}" (${f.crowded[0][2]} px)`);
       if (f.longSentences.length) add("Child", d.name, name, `${f.longSentences.length} sentence(s) over 25 words: ${f.longSentences[0]}`);
       if (/list|parade page|Today/.test(name) && f.typing) add("Tipsy", d.name, name, `${f.typing} text box(es) to type in on a screen that needs none`);
