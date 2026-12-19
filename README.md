@@ -25,6 +25,153 @@ Live at **[mardigrasmambo.app](https://mardigrasmambo.app/)**. <!-- facts:promis
 
 This copy is a fork, an unofficial experiment, not the live site. It adds Louisiana parades outside New Orleans, QGIS tooling for checking routes, an offline QField phone project, a layered explore map (live on the fork's GitHub Pages) and a QGIS plugin. Most of it is not proposed upstream. [docs/fork-guide.md](docs/fork-guide.md) is the one-page map, and [docs/qgis-and-phone-plan.md](docs/qgis-and-phone-plan.md) says what is done, what is not and what has been sent upstream.
 
+### How the fork and upstream fit
+
+```mermaid
+flowchart LR
+  up["Upstream<br/>BirchDesignLab"] -->|"catch up, one commit"| fork["This fork<br/>main"]
+  fork -->|"fork pull request,<br/>CI, merge"| fork
+  up -->|"branch from<br/>upstream main"| small["Small data branch"]
+  small -->|"owner says yes"| pr["Upstream pull request"]
+  pr -->|"maintainer decides"| up
+  fork --- keep["Stays here<br/>tooling, places,<br/>QField, explore map, plugin"]
+```
+
+### What the fork adds
+
+```mermaid
+mindmap
+  root((This fork))
+    Data
+      Louisiana outside New Orleans
+      Rechecks and times from own pages
+    QGIS
+      Route checks
+      Plugin
+    Phone
+      QField project
+      Offline street map
+      Walking paths
+    Web
+      Explore map
+      Download page
+    Notes
+      Plan and to-do
+      Funding research
+```
+
+### How a date earns its label
+
+```mermaid
+stateDiagram-v2
+  [*] --> Expected: usual slot only
+  Expected --> Reported: tourism or news page names the date
+  Reported --> Confirmed: organizer, city or transit page names it
+  Expected --> Confirmed: organizer, city or transit page names it
+  Confirmed --> Moved: the same page says it moved
+  Confirmed --> Canceled: the same page says so
+  Moved --> Confirmed
+```
+
+### Where a time comes from
+
+```mermaid
+flowchart TD
+  q{"Does a cited page state<br/>this season's date and time?"}
+  q -->|"yes"| posted["Show the time, with its source<br/>and the day it was read"]
+  q -->|"no, but past seasons had one"| usual["Show usually HH:MM<br/>from past seasons"]
+  q -->|"no time anywhere"| none["Show time not posted yet"]
+  other["Another site's list"] -.->|"a lead, never a source"| q
+```
+
+### The phone project, built in order
+
+```mermaid
+flowchart LR
+  a["Export the layers"] --> b["Places near<br/>the routes"]
+  b --> c["Places added<br/>by hand"]
+  c --> d["Statewide places"]
+  d --> e["Offline<br/>street map"]
+  e --> f["Walking paths"]
+  f --> g["Package<br/>GeoPackage, GPX, KML"]
+  g --> h["QField project zip"]
+  h --> i{"qfield-check<br/>reads only its own file,<br/>names nobody?"}
+  i -->|"yes"| j["Ready to hand out"]
+  i -->|"no"| h
+```
+
+### What the phone does with and without signal
+
+```mermaid
+flowchart LR
+  gp[("One GeoPackage<br/>parades, routes, places,<br/>paths, regions, streets")] --> qf["QField"]
+  online["One online<br/>street map"] -.->|"only with signal"| qf
+  qf --> sig{"Signal?"}
+  sig -->|"yes"| both["Street map underneath,<br/>everything else as usual"]
+  sig -->|"no"| off["Street map blank,<br/>offline streets draw<br/>as you zoom in"]
+```
+
+### Shipping work to the fork
+
+```mermaid
+sequenceDiagram
+  participant Me as Branch
+  participant Fork as Fork pull request
+  participant CI as CI checks
+  participant Main as Fork main
+  participant Vault as Notes vault
+  Me->>Fork: push, open the pull request
+  Fork->>CI: every check runs
+  CI-->>Fork: all pass
+  Fork->>Main: merge
+  Main->>Vault: sync the notes
+```
+
+### Catching up with upstream
+
+```mermaid
+flowchart TD
+  start["Upstream has moved on"] --> wt["Scratch worktree<br/>from fork main"]
+  wt --> merge["Merge upstream main,<br/>take upstream for data conflicts"]
+  merge --> keep["Keep every ledger id and publisher,<br/>mark withdrawn sources gone"]
+  keep --> tree["Take the merged tree"]
+  tree --> one["One ordinary commit<br/>with the fork main as its only parent"]
+  one --> checks["check, ids check,<br/>tests, build"]
+  checks --> pr["Fork pull request"]
+  merge -.->|"never push the merge itself"| bad["Public record check fails<br/>on upstream's commit authors"]
+```
+
+### Sending a change upstream
+
+```mermaid
+sequenceDiagram
+  participant Me as Fork branch<br/>from upstream main
+  participant Owner as Owner
+  participant Up as Upstream CI
+  participant M as Maintainer
+  Me->>Me: add-run, check, test, build
+  Me->>Owner: ready, shows the diff
+  Owner-->>Me: yes
+  Me->>Up: open the pull request
+  Up-->>Me: checks pass
+  Up->>M: review
+  M-->>Up: merge or close
+```
+
+### Cutting a release
+
+```mermaid
+flowchart LR
+  v["Name the new version"] --> build["Build the package"]
+  build --> scan{"Zip and page folder<br/>free of login, name,<br/>email and paths?"}
+  scan -->|"no"| fix["Fix and rebuild"]
+  fix --> build
+  scan -->|"yes"| yes{"Owner says yes?"}
+  yes -->|"yes"| page["Publish the page"]
+  page --> rel["Create the release<br/>with the same zip"]
+  yes -->|"no"| wait["Hold"]
+```
+
 ## The problem
 
 A parade route is where a phone is least useful. The crowd packs the same few blocks, the network sags, and the one fact you need (did it move? which street? how do I get back to the car?) is on a krewe page, a city notice, a news list or a transit alert that will not load. Those sources often disagree with each other anyway.

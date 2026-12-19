@@ -11,7 +11,7 @@ The live page is at [mardigrasmambo.app](https://mardigrasmambo.app/). The fork'
 | Louisiana parades outside New Orleans, in five more regions (upstream pull request #279, merged after two fixes; four traced routes are upstream pull request #284, also merged) | `data/regions/la-*` | `docs/data-format.md` |
 | QGIS tooling to check traced routes (upstream pull request #274, closed by the maintainer; it stays here) | `scripts/qgis*.mjs`, `qgis/`, `lib/qgis-layers.mjs` | `docs/qgis.md` |
 | Places near the routes, statewide places, places added by hand, walking paths, an offline street map | `scripts/nearby-places.mjs`, `statewide-places.mjs`, `places-by-hand.mjs` (the list is local and gitignored; `places/by-hand.example.json` shows the format), `walking-links.mjs`, `offline-basemap.mjs` | `docs/qgis.md` |
-| An offline QField phone project | `qgis/build-qfield.py`, `node scripts/qgis.mjs qfield` | `docs/qgis.md` |
+| An offline QField phone project (v12, released on the fork as `qfield-v12`) | `qgis/build-qfield.py`, `node scripts/qgis.mjs qfield` | `docs/qgis.md` |
 | A layered explore web map with a QField download | `explore/`, `scripts/build-explore.mjs`, `publish-explore.mjs` | `docs/explore-tutorial.md` |
 | A QGIS plugin, Mardi Gras Tools | `qgis/plugin/` | `docs/qgis-plugin.md` |
 | A plan, what is done and what is not | | `docs/qgis-and-phone-plan.md` |
@@ -57,6 +57,24 @@ The shared map services (Overpass) are slow and often at capacity; the scripts r
 
 1. Branch from `origin/main`.
 2. Run `npm run check`, `npm test`, `npm run build` and the go-live check. CI also checks every tracked file, so scan for em dashes, compiled files and generated data before pushing.
-3. Open a pull request in the fork, wait for all 12 checks, then merge it.
+3. Open a pull request in the fork, wait for every check to pass, then merge it.
 4. Republish the page when its files changed (the `gh-pages` branch is a build, not history, so it is the one push without a pull request).
 5. Re-sync the notes vault.
+
+## Keeping level with upstream
+
+Upstream moves every day, and fork `main` carries its own tooling on top. To catch up:
+
+1. In a scratch worktree, merge `upstream/main`, and for the data files both sides changed take upstream's version.
+2. Do not push that merge. The public record check refuses the author addresses on upstream's own commits. Make one ordinary commit instead: `git write-tree`, then `git commit-tree <tree> -p origin/main`, then reset the branch to it.
+3. Keep the append-only rules: every id already in `data/ids.json` stays, with its earlier date; publishers never disappear; a withdrawn source or notice gets `gone` with the day.
+4. Run `npm run check`, `node scripts/check-ids.mjs --base origin/main`, `npm test` and `npm run build`, then open the pull request in the fork.
+5. Afterwards rebuild the QField package (see the build steps above) under a new version name, and say so in `docs/todo.md`.
+
+Work meant for upstream is branched from `upstream/main`, never from fork `main`. Each upstream pull request is one change, and nothing goes upstream without the owner's yes.
+
+## Cutting a release
+
+1. Build in order, as above, with the new `VERSION` in `qgis/build-qfield.py`; `qfield-check` must pass.
+2. Search inside the zip, and the folder that will be published, for the owner's login, account name, email and local paths. None may be found.
+3. Publish the page from an empty folder, then create the release with the same zip attached, in the style of the earlier ones. Both are public, so each needs the owner's yes.
