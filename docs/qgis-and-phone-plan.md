@@ -1,19 +1,19 @@
 # QGIS, the explore map and the phone project: plan (fork only)
 
-Everything here is on the fork. The only things sent upstream or to others are listed under "Upstream and others" below. The maintainer decides what, if anything, he takes. Anything that might go upstream follows `CONTRIBUTING.md`: every fact cites a page, no people's names, feet and miles only, no em dashes. `docs/fork-guide.md` is the one-page map of how it all fits.
+Everything here is on the fork. The only things sent upstream or to others are listed under "Upstream and others" below. The maintainer decides what, if anything, to take. Anything that might go upstream follows `CONTRIBUTING.md`: every fact cites a page, no people's names, feet and miles only, no em dashes. `docs/fork-guide.md` is the one-page map of how it all fits.
 
-## Status (2026-12-15)
+## Status (2026-12-19)
 
 | Piece | State |
 |---|---|
-| Places near the routes: 15 kinds, 1,525 places near 55 traced routes (22 Mississippi Coast, 18 New Orleans area, 11 Mobile area, 4 Louisiana) | Done: `scripts/nearby-places.mjs` |
+| Places near the routes: 15 kinds, 2,380 places within 500 feet of 113 route lines (package v12, built 2026-12-19) | Done: `scripts/nearby-places.mjs` |
 | Statewide places across Louisiana (bars, liquor, clubs, video poker, smoke shops, dispensaries; thin outside New Orleans) plus a hand-made list for what the map lacks | Done: `scripts/statewide-places.mjs`, `scripts/places-by-hand.mjs` |
-| Parade route lines, parades at route start, walking paths ("Getting there", 151 paths) | Done: `scripts/walking-links.mjs`, `lib/walking.mjs` |
-| Offline street map (27,084 streets, parks, water, streetcar lines) | Done: `scripts/offline-basemap.mjs` |
-| Offline QField project, tested on an iPhone | Done: `node scripts/qgis.mjs qfield`, checked by `qfield-check` |
+| Parade route lines, parades at route start, walking paths ("Getting there", 287 paths) | Done: `scripts/walking-links.mjs`, `lib/walking.mjs` |
+| Offline street map (58,293 streets, 1,505 parks, 511 water areas, 296 streetcar lines) | Done: `scripts/offline-basemap.mjs` |
+| Offline QField project (v12 is the newest; released on the fork as `qfield-v12`), tested on an iPhone in earlier versions | Done: `node scripts/qgis.mjs qfield`, checked by `qfield-check` |
 | Explore web map, public on the fork's GitHub Pages | Done: `explore/`, `scripts/build-explore.mjs`, `scripts/publish-explore.mjs` |
 | QGIS plugin, Mardi Gras Tools (nearby places, track vs route) | Done: `qgis/plugin/`, `docs/qgis-plugin.md` |
-| New Orleans start times read from the krewes' own pages | Done for 15 parades; see "Times" |
+| New Orleans start times read from the krewes' own pages | Done for 15 parades on 2026-12-15; nine of those, read again on 2026-12-19, went upstream in #364; see "Times" |
 | Android steps for the QField download | Written from QField's documentation, not tested |
 | GPS track layer and field notes layer in QField | Not built (see below) |
 
@@ -48,18 +48,20 @@ Later:
 
 A first phone test (2026-12-15) showed a parade with a date and no time. That is the data rule working: a time with no cited page is null, and Confirmed comes only from an organizer's, city's or transit authority's own page. The aim now is to get a cited time onto as many parades as possible.
 
-Where the 2027 season stood on 2026-12-15, after the New Orleans pass below (303 parades in the QGIS layers):
+Where the 2027 season stood on 2026-12-19, after the fork caught up with upstream (351 series in the data, 350 parades in the QGIS layers):
 
 | Group | Parades | With a posted 2027 time | Without |
 |---|---|---|---|
-| Confirmed or Reported date | 191 | 141 | 50 |
-| Expected (no 2027 date yet) | 112 | 0 (an Expected parade has no posted time) | 112, shown as "usually HH:MM (past seasons)" when a past season has one |
+| Confirmed or Reported date (146 Confirmed, 98 Reported) | 244 | 199 | 45 |
+| Expected (no 2027 date yet) | 107 | 0 (an Expected parade has no posted time) | 107, shown as "usually HH:MM (past seasons)" when a past season has one (85 do) |
 
-Of the 50 dated parades with no posted time, 37 show "usually HH:MM (past seasons)" and 13 show "time not posted yet". 19 of all 303 have no time of any kind.
+Of the 45 dated parades with no posted time, 31 show "usually HH:MM (past seasons)" and 14 show "time not posted yet". 22 Expected parades have no time of any kind. The upstream maintainer runs the date passes now (upstream issues 292 and 361), so these numbers move every week; `node scripts/add-run.mjs --todo <region>` lists what a region still lacks.
 
 **Found and fixed 2026-12-15:** before this, the phone and web views fell back to a parade's usual (past seasons) time and showed it as a plain time when a dated run had none: 53 parades showed last season's time as if it were this season's. The layers now keep `time` (posted for 2027) apart from `usualTime`, and every view says "usually" or "not posted yet".
 
 **New Orleans pass, 2026-12-15 (fork PR 17):** a comparison with another site's list (the same dates on all 46 matches) pointed at parades whose own pages might state a time. Read on each krewe's own page: 15 start times added (Confirmed), 7 dates confirmed without a time, and one new 2027 run (N.O.M.T.O.C.). That site is not a source: its listing says its times are "based on each parade's traditional day to roll". Endymion's "4:00 pm" (Samedi Gras, the block party) and Bosom Buddies' 11:15 AM (a ceremony) were not used. About 24 New Orleans parades still show no 2027 time on a page that could be read, among them Rex, Zulu, Thoth, Bacchus, Proteus, Chaos, Babylon, d'Etat and Iris; re-read their own pages after the late-December lists.
+
+**Caught up with upstream, 2026-12-18 and 19 (fork pull request 43):** the maintainer read many of those pages itself, so the fork took upstream's version of the New Orleans files. Eight of the fork's times were then missing upstream. On 2026-12-19 each was read again on the krewe's own page, and nine times (two of them new runs, for Femme Fatale and Orpheus) went upstream as pull request 364.
 
 Steps, in order:
 
@@ -132,7 +134,7 @@ Gentlemen's clubs, video poker and casinos, jazz and comedy clubs, bars, liquor 
 
 ## Open questions
 
-- Whether the maintainer wants any of the places layer on the real site (issue #281 asks; his answer on the other pull requests says no).
-- Whether QGIS wants a track-versus-line algorithm in core (issue 68619 asks), or the plugin stays a plugin.
+- Whether any of the places layer belongs on the real site: asked in issue #281, closed as not planned. The places layers stay in this fork.
+- A track-versus-line algorithm in QGIS core: asked in issue 68619. A QGIS maintainer answered that new algorithms must be written in C++, so the plugin stays a plugin.
 - Whether the field notes layer needs a place to sync other than a person's own files.
 - Whether to publish the plugin on the official QGIS plugin site (it needs a free account the owner would create).
