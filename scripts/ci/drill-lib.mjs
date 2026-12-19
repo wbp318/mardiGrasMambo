@@ -2,6 +2,8 @@
 // routes a request, and its report. scripts/ci/offline-drill.mjs does the rest in real Chrome.
 import { extname, join, resolve, sep } from "node:path";
 import { routeGroups } from "../../lib/occurrences.mjs";
+import { seriesNeeds } from "../../lib/offline.mjs";
+import { publish } from "./publish.mjs";
 
 // The page's registration, or null when there is none within 2 s (an eval must not hang on it).
 export const REG = `Promise.race([navigator.serviceWorker.ready, new Promise((r) => setTimeout(() => r(null), 2000))])`;
@@ -46,6 +48,36 @@ export function drillArgs(argv) {
 // One report per flag mode, so the two drills of a pull request do not overwrite each other.
 export const reportNameFor = (flags) => (Object.values(flags ?? {}).some(Boolean) ? "offline-drill-flags" : "offline-drill");
 
+// The scenarios a run drills: all three, or with --before only the update. The failed install and
+// the packs are about one build alone and ran in the plain run.
+export const scenariosFor = (before) => (before ? ["The update"] : ["The update", "A failed install", "Repeatable packs"]);
+
+// What the update scenario does with A's and B's versions. { run, ok, skip }: `run` false is an
+// explicit skip (said in `skip`): a --before run whose two builds are the same version has nothing
+// to update. In the plain run B must differ from A, and `ok` false is that failure.
+export function updateVerdict(before, aVersion, bVersion) {
+  const same = aVersion === bVersion;
+  if (before && same) return { run: false, ok: true, skip: `The update: skipped, main's build and this one have the same version (${aVersion}), so a phone has nothing to update.` };
+  return { run: true, ok: !same, skip: null };
+}
+
+// The map B must serve for the parade A saved a map for (`savedMap`, null when A had none). B's
+// `needs` for that parade must still list a map, under any id; none left is a lost map, not a skip.
+export function mapExpectation(savedMap, needs) {
+  if (!savedMap) return { ok: true, map: null, detail: "skipped: main's build saved no map for this parade" };
+  const map = (needs ?? []).find((id) => id.startsWith("map:")) ?? null;
+  if (!map) return { ok: false, map: null, detail: `this build no longer lists a map for the parade; main saved ${savedMap}` };
+  return { ok: true, map, detail: map === savedMap ? map : `${map}, main saved ${savedMap}` };
+}
+
+// The drill's report goes to the console, the job summary and ci-out/. A --before run adds its
+// section to what the plain run wrote; the plain run overwrites.
+export function publishDrill({ before, flags, results, dir }) {
+  const md = drillReport(before ? { ...results, title: BEFORE_TITLE, outcome: results.outcome ?? "update" } : results);
+  publish(reportNameFor(flags), md, { append: Boolean(before), ...(dir ? { dir } : {}) });
+}
+const BEFORE_TITLE = "Offline drill, from main's version to this one";
+
 const drawn = (inputs) => (e) => routeGroups(e).some((g) => Object.hasOwn(inputs.routeFeatures, g));
 
 // The data change B ships: one series renamed, by default the first with a drawn route in the
@@ -75,23 +107,38 @@ export function standInPacks(inputs) {
   return Object.fromEntries([...groups].sort().map((g) => [g, new TextEncoder().encode(`offline drill stand-in map pack ${g}\n`)]));
 }
 
+// The packs one series needs (without core) in `build`: main's older builds list them per series, this
+// one lists maps per division, so the series itself (`events`, its region's) says which maps it uses.
+// An older entry always leads with its `region:` pack; a division's list (which may share the series' id) never does.
+// Null when the build lists no needs, or the series is not in `events`.
+export function needsOfSeries(build, series, events = []) {
+  if (!build.needs) return null;
+  const listed = build.needs[series];
+  if (Array.isArray(listed) && String(listed[0]).startsWith("region:")) return listed;
+  const own = events.find((e) => e.id === series);
+  return own ? seriesNeeds(own, build.packs ?? {}) : null;
+}
+
 // The region card to tap and the series to open: the first region (in the picker's order) with a
 // series that needs a map, and its first such series. With no map anywhere, the first series.
 // `packs` is null when the build lists no needs (a build from before packs).
-export function drillPick(build, regionsIndex) {
-  const needs = build.needs ?? null;
-  const ids = Object.keys(regionsIndex.index);
-  const mapOf = (id) => needs?.[id]?.find((p) => p.startsWith("map:")) ?? null;
+// `eventsOf(region)` gives the region's series (data/r/<region>/events.json), for a build that lists maps per division.
+// Older builds carry the index in the region list and have no separate file.
+export function drillPick(build, { regions, index }, eventsOf = () => [], readIndex) {
+  index ??= readIndex().index;
+  const ids = Object.keys(index);
+  const needsOf = (id) => needsOfSeries(build, id, eventsOf(index[id]));
+  const mapOf = (id) => needsOf(id)?.find((p) => p.startsWith("map:")) ?? null;
   const pick = (series) => {
-    const r = regionsIndex.regions.find((x) => x.id === regionsIndex.index[series]);
-    return { region: r.id, slug: r.slug, series, packs: needs?.[series] ?? null, map: mapOf(series) };
+    const r = regions.find((x) => x.id === index[series]);
+    return { region: r.id, slug: r.slug, path: r.path ?? r.slug, series, packs: needsOf(series), map: mapOf(series) };
   };
-  for (const r of regionsIndex.regions) {
-    const series = ids.find((id) => regionsIndex.index[id] === r.id && mapOf(id));
+  for (const r of regions) {
+    const series = ids.find((id) => index[id] === r.id && mapOf(id));
     if (series) return pick(series);
   }
-  const first = regionsIndex.regions.map((r) => ids.find((id) => regionsIndex.index[id] === r.id)).find(Boolean);
-  if (!first) throw new Error("data/regions.json lists no series");
+  const first = regions.map((r) => ids.find((id) => index[id] === r.id)).find(Boolean);
+  if (!first) throw new Error("the parade index lists no series");
   return pick(first);
 }
 
@@ -161,13 +208,18 @@ export async function installCheck(send) {
 // `results`: { maps: "real" | "stand-in" | "none", steps: [{ scenario, label, ok, detail }],
 // install: [installability error ids] or null when not reached or not run, installError: why the
 // install check could not run, or null, notes: [lines] }.
-export function drillReport({ maps, steps, install = null, installError = null, notes = [] }) {
+// `outcome`: "plain" (the default), "update" (a --before run that went through) or "skipped" (a --before
+// run with nothing to update). Failed steps come first whatever the outcome. `mapSkipped`: the update had
+// no saved map to check, so its headline does not claim one came back.
+export function drillReport({ title = "Offline drill", outcome = "plain", mapSkipped = false, maps, steps, install = null, installError = null, notes = [] }) {
   const failed = steps.filter((s) => !s.ok);
   const headline = failed.length
     ? `**${failed.length} of ${steps.length} steps failed.**`
+    : outcome === "skipped" ? "**Skipped.** No step ran: main's build and this one are the same version, so there is nothing to update."
+    : outcome === "update" ? `Every step passed: a parade saved on main's version, this version installed whole beside it, the signal lost, the browser killed and reopened, and the list, the parade${mapSkipped ? "" : ", its map"} and a day were there and current${mapSkipped ? " (main's build saved no map for it, so no map was checked)" : ""}.`
     : "Every step passed: a parade saved, a data change installed whole, the signal lost, the browser killed and reopened, and everything saved was there and current; a failed install left the old copy working.";
   return [
-    "## Offline drill",
+    `## ${title}`,
     "",
     headline,
     ...(failed.length ? ["", ...failed.map((s) => `- ${s.scenario}: ${s.label}: ${s.detail}`)] : []),

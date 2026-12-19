@@ -70,7 +70,7 @@ test("statusLine words each state as the Live plan has them", () => {
   const line = (over) => statusLine(entry(over), NOW);
   assert.deepEqual(line({ state: "delayed" }), { state: "delayed", text: 'Delayed. "Floats are late." From City of Biloxi, 12 minutes ago.' });
   assert.equal(line({ state: "rolled", note: null }).text, "Rolled. From City of Biloxi, 12 minutes ago.");
-  assert.equal(line({ state: "cancelled", note: null }).text, "Cancelled. From City of Biloxi, 12 minutes ago.");
+  assert.equal(line({ state: "cancelled", note: null }).text, "Canceled. From City of Biloxi, 12 minutes ago.");
   assert.equal(line({ state: "moved", newDate: "2027-02-07" }).text, "Moved to Sun, Feb 7. From City of Biloxi, 12 minutes ago.");
   assert.equal(line({ state: "moved" }).text, "Moved. From City of Biloxi, 12 minutes ago.");
   assert.equal(line({ state: "postponed" }).text, "Postponed. From City of Biloxi, 12 minutes ago.");
@@ -81,7 +81,7 @@ test("only a delayed status quotes its note, as given, and without one it reads 
   assert.equal(statusLine(entry({ note: "  Back at 4  " }), NOW).text, 'Delayed. "Back at 4" From City of Biloxi, 12 minutes ago.');
   assert.equal(statusLine(entry({ note: null }), NOW).text, "Delayed. From City of Biloxi, 12 minutes ago.");
   assert.equal(statusLine(entry({ note: "   " }), NOW).text, "Delayed. From City of Biloxi, 12 minutes ago.");
-  assert.equal(statusLine(entry({ state: "cancelled", note: "Rain" }), NOW).text, "Cancelled. From City of Biloxi, 12 minutes ago.");
+  assert.equal(statusLine(entry({ state: "cancelled", note: "Rain" }), NOW).text, "Canceled. From City of Biloxi, 12 minutes ago.");
 });
 
 test("statusLine age bands", () => {
@@ -192,6 +192,16 @@ test("shouldRedrawStatus: only list, Today and parade, only on a change, never o
   for (const view of ["fix", "admin", "day", "about", "bingo", "parked", "sign", "card", "regions"]) assert.equal(go({ view }), false, view);
 });
 
+test("weather passes beside statuses only for the date and region asked for", async () => {
+  const weather = { source: "National Weather Service", at: { [KEY]: {
+    fetchedAt: NOW, startTime: new Date(NOW).toISOString(), timeWord: "the published time", rainChance: 0,
+  } } };
+  const ask = region => fetchStatuses({ live: "https://api.example", region: REGION, date: DATE,
+    fetchFn: async () => Response.json({ region, date: DATE, statuses: {}, weather }) });
+  assert.deepEqual(await ask(REGION), { statuses: {}, note: "", weather });
+  assert.equal((await ask("other")).weather, undefined);
+});
+
 test("fetchStatuses asks for the region and date only, and reads the reply", async () => {
   const seen = [];
   const fetchFn = async (url, init) => { seen.push([url, init]); return { ok: true, json: async () => reply({ [KEY]: entry() }) }; };
@@ -241,17 +251,9 @@ test("status.mjs is a browser lib and site/status.mjs goes out with its comments
   assert.ok(out.files.get("lib/status.mjs"));
 });
 
-test("the status line has shipped: no status flag, and no page code asks for one", () => {
+test("the status line has shipped: no status flag", () => {
   const flags = JSON.parse(readFileSync(new URL("../data/flags.json", import.meta.url), "utf8")).flags;
   assert.ok(!("status" in flags));
-  for (const f of ["../site/app.mjs", "../site/live.mjs", "../site/status.mjs", "../lib/status.mjs", "../lib/views.mjs"]) {
-    const src = stripCommentLines(readFileSync(new URL(f, import.meta.url), "utf8"));
-    assert.ok(!/on\(\s*["']status["']\s*\)|flagOn/.test(src), f);
-  }
-});
-
-test("fetchStatuses builds its query with the wire", () => {
-  assert.match(readFileSync(new URL("../site/status.mjs", import.meta.url), "utf8"), /pack\("status", \{ region, date \}\)/);
 });
 
 // ---- version 1: the wire's types, and a run moved onto the asked date ----

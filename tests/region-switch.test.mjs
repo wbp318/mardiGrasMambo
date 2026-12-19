@@ -3,13 +3,13 @@ import assert from "node:assert/strict";
 import { regionPacks } from "../lib/offline.mjs";
 import { regionsView } from "../lib/views.mjs";
 
+// build.json lists a division's maps and the map code; its own data pack is implied by its id.
 const needs = {
-  a: ["region:coast", "map:g1", "mapcode"],
-  b: ["region:coast"],
-  c: ["region:nola", "map:g2", "mapcode"],
+  coast: ["map:g1", "mapcode"],
+  nola: ["map:g2", "mapcode"],
 };
-const index = { a: "coast", b: "coast", c: "nola" };
 const packs = {
+  "region:plain": { files: [["data/r/plain/events.json", "h", 1000]] },
   "region:coast": { files: [["data/r/coast/events.json", "h", 3000]] },
   "region:nola": { files: [["data/r/nola/events.json", "h", 2000]] },
   "map:g1": { files: [["map/g/g1.aaaaaaaa.pmtiles", "h", 1500000]] },
@@ -20,12 +20,13 @@ const regions = [
   { id: "coast", slug: "coast", name: "Mississippi Coast", count: 2, first: null, last: null },
   { id: "nola", slug: "nola", name: "New Orleans area", count: 1, first: null, last: null },
 ];
-const view = (over = {}) => regionsView({ regions, current: "coast", config: { name: "Mambo" }, packs, needs, index, built: "2027-01-10T12:00:00Z", timeZone: "America/Chicago", ...over });
+const view = (over = {}) => regionsView({ regions, current: "coast", config: { name: "Mambo" }, packs, needs, built: "2027-01-10T12:00:00Z", timeZone: "America/Chicago", ...over });
 
 test("regionPacks: a region's list first, then its route maps and the map code, each once", () => {
-  assert.deepEqual(regionPacks({ needs, index, id: "coast" }), ["region:coast", "map:g1", "mapcode"]);
-  assert.deepEqual(regionPacks({ needs, index, id: "nola" }), ["region:nola", "map:g2", "mapcode"]);
-  assert.deepEqual(regionPacks({ needs, index, id: "none" }), []);
+  assert.deepEqual(regionPacks({ needs, packs, id: "coast" }), ["region:coast", "map:g1", "mapcode"]);
+  assert.deepEqual(regionPacks({ needs, packs, id: "nola" }), ["region:nola", "map:g2", "mapcode"]);
+  assert.deepEqual(regionPacks({ needs, packs, id: "plain" }), ["region:plain"], "a division with parades and no map");
+  assert.deepEqual(regionPacks({ needs, packs, id: "none" }), []);
   assert.deepEqual(regionPacks({}), []);
 });
 
@@ -96,7 +97,7 @@ test("guessRegion: the region whose box holds the position; else the nearest wit
 });
 
 test("suggestion: in, near and none, in feet-and-miles words, offered not forced", () => {
-  assert.deepEqual(suggestion(guessRegion({ regions: boxed, lat: 30.69, lon: -88.05 })), { kind: "offer", slug: "mobile", name: "Mobile and Baldwin County", text: "You look to be in Mobile and Baldwin County. Show Mobile and Baldwin County?" });
+  assert.deepEqual(suggestion(guessRegion({ regions: boxed, lat: 30.69, lon: -88.05 })), { kind: "offer", path: "mobile", name: "Mobile and Baldwin County", text: "You look to be in Mobile and Baldwin County. Show Mobile and Baldwin County?" });
   const near = suggestion({ region: boxed[1], inside: false, miles: 12.3 });
   assert.match(near.text, /^You look to be about 12\.3 miles from Mobile and Baldwin County\. Show Mobile and Baldwin County\?$/);
   assert.equal(suggestion(null).kind, "none");
@@ -109,7 +110,7 @@ test("picker: Suggest my place appears only when regions have boxes; the offer h
   assert.doesNotMatch(regionsView({ regions: [boxed[2]], current: null, config: { name: "Mambo" } }), /Suggest my place/);
   const offer = regionsView({ regions: boxed.slice(0, 2), current: "coast", config: { name: "Mambo" }, suggest: suggestion(guessRegion({ regions: boxed, lat: 30.69, lon: -88.05 })) });
   assert.match(offer, /You look to be in Mobile and Baldwin County\. Show Mobile and Baldwin County\?/);
-  assert.match(offer, /data-action="suggest-yes" data-slug="mobile">Yes, show Mobile and Baldwin County<\/button><button type="button" data-action="suggest-no">No<\/button>/);
+  assert.match(offer, /data-action="suggest-yes" data-path="mobile">Yes, show Mobile and Baldwin County<\/button><button type="button" data-action="suggest-no">No<\/button>/);
 });
 
 test("regionBoxes: each region's routes padded about 3.5 miles; a region with no drawn route has none", () => {

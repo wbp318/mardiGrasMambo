@@ -46,6 +46,7 @@
         }
       ],
       "checkedText": "Wed, Dec 9, 2026",
+      "checkedDays": 24,
       "tags": [
         "day"
       ],
@@ -61,9 +62,9 @@
       "routeStatus": "none",
       "routeNote": "",
       "rolling": false,
-      "stateWord": "Cancelled",
+      "stateWord": "Canceled",
       "stateLine": null,
-      "stateText": "Cancelled."
+      "stateText": "Canceled."
     }
   ]
 }

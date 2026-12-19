@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { UNCACHED, mapPackName, needsFor, packOf, planPacks } from "../lib/packs.mjs";
+import { seriesNeeds } from "../lib/offline.mjs";
+import { FEATURE_PACKS, MAP_LIBS, UNCACHED, mapPackName, needsFor, packOf, planPacks } from "../lib/packs.mjs";
 
 const sha = (b) => createHash("sha256").update(b).digest("hex");
+const sha32 = (b) => sha(b).slice(0, 32);
 
 test("packOf: each row of the table", () => {
   const rows = [
@@ -17,6 +19,9 @@ test("packOf: each row of the table", () => {
     ["map/layers-light.json", "mapcode"],
     ["map/layers-dark.json", "mapcode"],
     ["map/no-fflate.mjs", "mapcode"],
+    ["lib/walk-rings.mjs", "mapcode"],
+    ["lib/map-data.mjs", "mapcode"],
+    ["lib/map-legend.mjs", "core"],
     ["admin/app.mjs", "admin"],
     ["admin/lib/admin.mjs", "admin"],
     ["card/p1.svg", UNCACHED],
@@ -34,6 +39,7 @@ test("packOf: each row of the table", () => {
     ["app.mjs", "core"],
     ["theme.js", "core"],
     ["lib/views.mjs", "core"],
+    ["data/index.json", UNCACHED],
     ["data/regions.json", "core"],
     ["data/edition.json", "core"],
     ["fonts/hepta-slab-900.woff2", "core"],
@@ -43,6 +49,29 @@ test("packOf: each row of the table", () => {
     ["something-new.txt", "core"],
   ];
   for (const [path, pack] of rows) assert.equal(packOf(path), pack, path);
+});
+
+test("packOf: each map lib is in the map code pack, and a core lib with a similar name is not", () => {
+  assert.deepEqual(MAP_LIBS, ["walk-rings.mjs", "map-data.mjs"]);
+  for (const name of MAP_LIBS) assert.equal(packOf(`lib/${name}`), "mapcode", name);
+  assert.equal(packOf("walk-rings.mjs"), "core");
+  assert.equal(packOf("lib/map-data.mjs"), "mapcode");
+  assert.equal(packOf("lib/map-legend.mjs"), "core");
+});
+
+test("packOf: a feature's modules are its own pack with its flag off, core with it on or no flags given", () => {
+  for (const [flag, paths] of Object.entries(FEATURE_PACKS)) {
+    for (const path of paths) {
+      assert.equal(packOf(path, { [flag]: false }), `feature:${flag}`, path);
+      assert.equal(packOf(path, {}), `feature:${flag}`, path);
+      assert.equal(packOf(path, { [flag]: true }), "core", path);
+      assert.equal(packOf(path), "core", path);
+    }
+  }
+  assert.equal(packOf("app.mjs", { "my-block": false }), "core");
+  const { packs } = planPacks(new Map([["block.mjs", "a"], ["lib/block.mjs", "b"], ["app.mjs", "c"]]), { "my-block": false });
+  assert.deepEqual(Object.keys(packs), ["core", "feature:my-block"]);
+  assert.deepEqual(packs["feature:my-block"].files.map((f) => f[0]), ["block.mjs", "lib/block.mjs"]);
 });
 
 test("packOf: a name under map/g/ that is not <group>.<8 hex>.pmtiles throws", () => {
@@ -57,7 +86,7 @@ test("mapPackName: group and the first 8 hex of the bytes' SHA-256", () => {
   assert.equal(packOf(mapPackName("biloxi-main", bytes)), "map:biloxi-main");
 });
 
-test("planPacks: [path, sha256, bytes] per file, sorted, text counted as UTF-8", () => {
+test("planPacks: [path, first 32 hex of sha256, bytes] per file, sorted, text counted as UTF-8", () => {
   const bin = Buffer.from([0, 1, 2, 255]);
   const files = new Map([
     ["index.html", "<p>café</p>"],
@@ -69,10 +98,10 @@ test("planPacks: [path, sha256, bytes] per file, sorted, text counted as UTF-8",
   ]);
   const { packs } = planPacks(files);
   assert.deepEqual(Object.keys(packs), ["admin", "core", "map:g1", "mapcode", "region:r1"]);
-  assert.deepEqual(packs.core.files, [["app.mjs", sha("export {};\n"), 11], ["index.html", sha("<p>café</p>"), Buffer.byteLength("<p>café</p>")]]);
+  assert.deepEqual(packs.core.files, [["app.mjs", sha32("export {};\n"), 11], ["index.html", sha32("<p>café</p>"), Buffer.byteLength("<p>café</p>")]]);
   assert.equal(packs.core.files[1][2], 12, "the e acute is two bytes");
-  assert.deepEqual(packs["map:g1"].files, [["map/g/g1.00000000.pmtiles", sha(bin), 4]]);
-  assert.deepEqual(packs["region:r1"].files, [["data/r/r1/events.json", sha("{}"), 2]]);
+  assert.deepEqual(packs["map:g1"].files, [["map/g/g1.00000000.pmtiles", sha32(bin), 4]]);
+  assert.deepEqual(packs["region:r1"].files, [["data/r/r1/events.json", sha32("{}"), 2]]);
 });
 
 test("planPacks: every cached path once; build.json, sw.js and the uncached never appear", () => {
@@ -89,35 +118,41 @@ test("planPacks: every cached path once; build.json, sw.js and the uncached neve
 
 const packsOf = (...ids) => Object.fromEntries(ids.map((id) => [id, { files: [] }]));
 
-test("needsFor: a map pack for a group adds the pack and the map code", () => {
-  const series = [{ id: "p1", region: "ms-coast" }, { id: "p2", region: "ms-coast" }];
-  const groups = { p1: ["biloxi-main"], p2: [] };
-  const needs = needsFor({ series, routeGroupOf: (s) => groups[s.id], packs: packsOf("core", "region:ms-coast", "map:biloxi-main", "mapcode") });
-  assert.deepEqual(needs, { p1: ["region:ms-coast", "map:biloxi-main", "mapcode"], p2: ["region:ms-coast"] });
+const withGroups = (id, region, ...groups) => ({ id, region, ...(groups[0] ? { route: { group: groups[0] } } : {}), seasons: Object.fromEntries(groups.slice(1).map((g, i) => [String(2020 + i), { route: { group: g } }])) });
+
+test("needsFor: a division lists the maps its series use, then the map code", () => {
+  const series = [withGroups("p1", "ms-coast", "biloxi-main"), withGroups("p2", "ms-coast"), withGroups("p3", "la-nola")];
+  const needs = needsFor({ series, packs: packsOf("core", "region:ms-coast", "map:biloxi-main", "mapcode") });
+  assert.deepEqual(needs, { "ms-coast": ["map:biloxi-main", "mapcode"] });
 });
 
-test("needsFor: a group with no pack needs only the region; every group with a pack is listed", () => {
-  const series = [{ id: "p1", region: "r" }, { id: "p2", region: "r" }];
-  const groups = { p1: ["no-pack"], p2: ["g-b", "no-pack", "g-a"] };
-  const needs = needsFor({ series, routeGroupOf: (s) => groups[s.id], packs: packsOf("region:r", "map:g-a", "map:g-b", "mapcode") });
-  assert.deepEqual(needs, { p1: ["region:r"], p2: ["region:r", "map:g-a", "map:g-b", "mapcode"] });
+test("needsFor: a group with no pack is left out; every group with a pack is listed once, sorted, seasons included", () => {
+  const series = [withGroups("p1", "r", "no-pack", "g-b"), withGroups("p2", "r", "g-b", "g-a"), withGroups("p3", "r", "g-a", "g-a")];
+  const needs = needsFor({ series, packs: packsOf("region:r", "map:g-a", "map:g-b", "mapcode") });
+  assert.deepEqual(needs, { r: ["map:g-a", "map:g-b", "mapcode"] });
 });
 
-test("needsFor: no group at all, or no map packs in the build, needs only the region", () => {
-  const series = [{ id: "p1", region: "r" }];
-  assert.deepEqual(needsFor({ series, routeGroupOf: () => [], packs: packsOf("region:r") }), { p1: ["region:r"] });
-  assert.deepEqual(needsFor({ series, routeGroupOf: () => ["g"], packs: packsOf("region:r") }), { p1: ["region:r"] });
-  assert.deepEqual(needsFor({ series, routeGroupOf: () => undefined, packs: packsOf("region:r") }), { p1: ["region:r"] });
+test("needsFor: no group at all, or no map packs in the build, lists no division", () => {
+  assert.deepEqual(needsFor({ series: [withGroups("p1", "r")], packs: packsOf("region:r") }), {});
+  assert.deepEqual(needsFor({ series: [withGroups("p1", "r", "g")], packs: packsOf("region:r") }), {});
+  assert.deepEqual(needsFor({ series: [{ id: "p1", region: "r" }], packs: packsOf("region:r", "map:g", "mapcode") }), {});
+});
+
+test("needsFor: the division list is the maps of its series' seriesNeeds, so the two cannot drift", () => {
+  const series = [withGroups("p1", "r", "g-b", "g-a"), withGroups("p2", "r", "g-c")];
+  const packs = packsOf("region:r", "map:g-a", "map:g-b", "map:g-c", "mapcode");
+  const maps = new Set(series.flatMap((s) => seriesNeeds(s, packs)).filter((id) => id.startsWith("map:")));
+  assert.deepEqual(needsFor({ series, packs }).r, [...[...maps].sort(), "mapcode"]);
 });
 
 test("needsFor: a map pack with no mapcode pack in the build throws", () => {
-  assert.throws(() => needsFor({ series: [{ id: "p1", region: "r" }], routeGroupOf: () => ["g"], packs: packsOf("region:r", "map:g") }), /mapcode/);
-  assert.throws(() => needsFor({ series: [], routeGroupOf: () => [], packs: packsOf("map:g") }), /mapcode/);
+  assert.throws(() => needsFor({ series: [withGroups("p1", "r", "g")], packs: packsOf("region:r", "map:g") }), /mapcode/);
+  assert.throws(() => needsFor({ series: [], packs: packsOf("map:g") }), /mapcode/);
 });
 
-test("needsFor: keys are sorted by series id and core is never listed", () => {
-  const series = [{ id: "z", region: "r" }, { id: "a", region: "r" }];
-  const needs = needsFor({ series, routeGroupOf: () => [], packs: packsOf("core", "region:r") });
+test("needsFor: keys are sorted by division, and core and the division's own pack are never listed", () => {
+  const series = [withGroups("a", "z", "g"), withGroups("b", "a", "g")];
+  const needs = needsFor({ series, packs: packsOf("core", "region:z", "region:a", "map:g", "mapcode") });
   assert.deepEqual(Object.keys(needs), ["a", "z"]);
-  for (const list of Object.values(needs)) assert.ok(!list.includes("core"));
+  for (const list of Object.values(needs)) assert.ok(!list.includes("core") && !list.some((id) => id.startsWith("region:")));
 });

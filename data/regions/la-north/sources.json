@@ -16,7 +16,7 @@
     "alexandria-mardi-gras-2027": {
       "name": "Alexandria Mardi Gras Association, parades (2027)",
       "kind": "organiser",
-      "url": "https://alexmardigras.net/",
+      "url": "https://alexmardigras.net/parades",
       "publisher": "alexandria-mardi-gras-association"
     },
     "minden-main-street-2027": {
@@ -96,6 +96,126 @@
       "kind": "organiser",
       "url": "https://www.kreweofjanus.com",
       "publisher": "krewe-of-janus"
+    },
+    "dionysos-2027": {
+      "name": "Krewe of Dionysos (2027 parade)",
+      "kind": "organiser",
+      "url": "https://kreweofdionysos.com/",
+      "publisher": "krewe-of-dionysos"
+    },
+    "travel-avoyelles-2027": {
+      "name": "Travel Avoyelles, events calendar (2027)",
+      "kind": "tourism",
+      "url": "https://travelavoyelles.com/events2/",
+      "publisher": "travel-avoyelles"
+    },
+    "krewe-of-harambee-route-2026": {
+      "name": "City of Shreveport, Krewe of Harambee parade (2026)",
+      "kind": "city",
+      "url": "https://www.shreveportla.gov/DocumentCenter/View/29729/Krewe-of-Harambee-2026?bidId=#page=1",
+      "publisher": "city-of-shreveport"
+    },
+    "krewe-of-centaur-route": {
+      "name": "Krewe of Centaur, Krewe of Centaur parade",
+      "kind": "krewe",
+      "url": "https://www.kreweofcentaur.org/parade-day-tips",
+      "publisher": "krewe-of-centaur"
+    },
+    "shreveport-centaur-gemini-route-2026": {
+      "name": "City of Shreveport, Centaur and Gemini parade route (2026)",
+      "kind": "city",
+      "url": "https://www.shreveportla.gov/DocumentCenter/View/29730/Krewe-of-Centaur-2026#page=1",
+      "publisher": "city-of-shreveport"
+    },
+    "alexandria-krewes-route-2027": {
+      "name": "Alexandria Mardi Gras Association, Alexandria Krewes parade (2027)",
+      "kind": "organiser",
+      "url": "https://alexmardigras.net/parades/krewes-parade/",
+      "publisher": "alexandria-mardi-gras-association"
+    },
+    "pineville-night-of-lights-route-2026": {
+      "name": "Rapides Parish Journal, Pineville Night of Lights parade (2026)",
+      "kind": "news",
+      "url": "https://rapidesparishjournal.com/2026/02/06/road-closure-for-night-of-lights-mardi-gras-parade/",
+      "publisher": "rapides-parish-journal"
+    },
+    "krewe-of-dionysos-route": {
+      "name": "Explore Natchitoches, Krewe of Dionysos parade",
+      "kind": "tourism",
+      "url": "https://www.explorenatchitoches.com/events-and-festivals/krewe-of-dionysus-mardi-gras-parade/",
+      "publisher": "explore-natchitoches"
+    },
+    "marksville-mardi-gras-route-2026": {
+      "name": "Avoyelles Online News, Marksville Mardi Gras parade (2026)",
+      "kind": "news",
+      "url": "https://avoyellesonlinenews.com/2025/12/31/rotary-club-of-avoyelles-announces-date-of-new-parade-route-for-mardi-gras/",
+      "publisher": "avoyelles-online-news"
+    },
+    "springhill-main-street-2026": {
+      "name": "Visit Webster Parish, Springhill Main Street Mardi Gras Parade (2026)",
+      "kind": "tourism",
+      "url": "https://www.visitwebster.net/events/mardi-gras-on-main/",
+      "publisher": "webster-tourism"
+    },
+    "krewe-de-riviere-2027": {
+      "name": "Discover Monroe-West Monroe, Krewe de Rivière parade (2027)",
+      "kind": "tourism",
+      "url": "https://www.monroe-westmonroe.org/events/krewe-de-riviere-6th-annual-mardi-gras-parade/",
+      "publisher": "monroe-west-monroe-cvb"
+    },
+    "krewe-of-the-9-2026": {
+      "name": "Red River Parish Journal, Krewe of the 9 parade (2026)",
+      "kind": "news",
+      "url": "https://redriverparishjournal.com/2026/02/13/throw-me-something-mister-local-parade-dates-2-2-2-2/",
+      "publisher": "red-river-parish-journal"
+    },
+    "janus-parade-2027": {
+      "name": "Krewe of Janus, parade page (2027)",
+      "kind": "organiser",
+      "url": "https://www.kreweofjanus.com/parade",
+      "publisher": "krewe-of-janus"
+    },
+    "krewe-de-riviere-site-2027": {
+      "name": "Krewe de Rivière, home page (2027)",
+      "kind": "organiser",
+      "url": "https://www.krewederiviere.com",
+      "publisher": "krewe-de-riviere"
+    },
+    "leesville-mardi-gras-2026": {
+      "name": "Vernon Parish Tourism, Leesville Mardi Gras Parade (2026)",
+      "kind": "tourism",
+      "url": "https://vernonparish.org/event/greater-vernon-chamber-of-commerce-mardi-gras-parade/",
+      "publisher": "vernon-tourism"
+    },
+    "krewe-of-darbonne-2026": {
+      "name": "KNOE, Krewe of D’Arbonne parade (2026)",
+      "kind": "news",
+      "url": "https://www.knoe.com/2026/01/28/krewe-darbonne-reschedules-mardi-gras-parade-amid-cold-concerns/",
+      "publisher": "knoe"
+    },
+    "many-mardi-gras-2027": {
+      "name": "HappeningNext, Many Mardi Gras Parade (2027)",
+      "kind": "news",
+      "url": "https://happeningnext.com/event/2027-many-gras-parade-eid3a0eggptn3",
+      "publisher": "happeningnext"
+    },
+    "krewe-of-kingfish-2025": {
+      "name": "Winn Parish Journal, Krewe of Kingfish Mardi Gras Parade (2025)",
+      "kind": "news",
+      "url": "https://winnparishjournal.com/mardi-gras-parade-festival-comes-to-main-street-february-22/",
+      "publisher": "winn-parish-journal"
+    },
+    "shreveport-centaur-gemini-psa-2024": {
+      "name": "City of Shreveport, Centaur and Gemini parade notice (2024)",
+      "kind": "city",
+      "url": "https://www.shreveportla.gov/DocumentCenter/View/23772/02012024ParadeInfoTheKreweCentaurGeminiPSA",
+      "publisher": "city-of-shreveport"
+    },
+    "shreveport-spd-safety-2026": {
+      "name": "City of Shreveport, Police Department Mardi Gras safety release (2026)",
+      "kind": "city",
+      "url": "https://www.shreveportla.gov/DocumentCenter/View/29915/02032026mardigrad",
+      "publisher": "city-of-shreveport"
     }
   }
 }

@@ -23,8 +23,10 @@ const firstPoint = (coords) => (typeof coords[0] === "number" ? coords : firstPo
 // Returns Map<path, JSON value or text>: every file and field the vocabulary names.
 export async function snapshotFiles({ repo, model, flags: mode = "none" }) {
   const mod = (name) => import(pathToFileURL(join(repo, "lib", name)).href);
-  const [vm, viewModule, regionsLib, mapData, along, links, ics, build, occ, files, flagsLib] = await Promise.all(
-    ["view-model.mjs", "views.mjs", "regions.mjs", "map-data.mjs", "along.mjs", "links.mjs", "ics.mjs", "build-site.mjs", "occurrences.mjs", "data-files.mjs", "flags.mjs"].map(mod));
+  const [vm, viewModule, regionsLib, along, links, ics, build, occ, files, flagsLib] = await Promise.all(
+    ["view-model.mjs", "views.mjs", "regions.mjs", "along.mjs", "links.mjs", "ics.mjs", "build-site.mjs", "occurrences.mjs", "data-files.mjs", "flags.mjs"].map(mod));
+  // The legend words are in lib/map-legend.mjs in a tree that has split them out of lib/map-data.mjs, and in map-data.mjs before.
+  const legendLib = await mod(existsSync(join(repo, "lib", "map-legend.mjs")) ? "map-legend.mjs" : "map-data.mjs");
   const read = (...p) => readFileSync(join(repo, ...p), "utf8");
   const has = (...p) => existsSync(join(repo, ...p));
   // The live screens are in their own module in newer trees; an older tree has them in views.mjs.
@@ -53,6 +55,7 @@ export async function snapshotFiles({ repo, model, flags: mode = "none" }) {
     closures: dataHas("data", "closures.json") ? JSON.parse(dataRead("data", "closures.json")) : undefined,
   });
   const fetched = (path) => (plan.files.has(path) ? JSON.parse(plan.files.get(path)) : null);
+  const routeCode = has("lib", "route-code.mjs") ? await mod("route-code.mjs") : null;
   const config = fetched("data/edition.json");
   const facts = fetched("facts.json");
   const buildInfo = fetched("build.json");
@@ -67,15 +70,16 @@ export async function snapshotFiles({ repo, model, flags: mode = "none" }) {
     out.set(path, value);
   };
 
-  put(FILES.index(), { season: list.season, regions: list.regions, index: list.index });
+  put(FILES.index(), { season: list.season, ...(list.states ? { states: list.states } : {}), regions: list.regions, index: list.index ?? fetched("data/index.json").index });
   const pickable = regionsLib.pickable(list.regions);
-  put(FILES.regions(), views.regionsView({ regions: pickable, current: null, config }));
+  put(FILES.regions(), views.regionsView({ regions: pickable, states: list.states ?? [], current: null, config }));
   const current = Object.fromEntries(TODAYS.map((t) => [t, {}]));
 
   for (const region of pickable) {
     const dir = `data/r/${region.id}/`;
     const data = fetched(`${dir}events.json`);
-    const routes = fetched(`${dir}routes.json`);
+    // A tree that writes its lines as strings (lib/route-code.mjs) has the page decode them on load.
+    const routes = routeCode ? routeCode.decodeRoutes(fetched(`${dir}routes.json`)) : fetched(`${dir}routes.json`);
     const drive = fetched(`${dir}drive-times.json`);
     const closures = fetched(`${dir}closures.json`);
     const rowsOf = (season, today) => vm.paradeRows(data, season, today);
@@ -119,18 +123,18 @@ export async function snapshotFiles({ repo, model, flags: mode = "none" }) {
     for (const season of seasons) {
       const rows = rowsOf(season, PAGE_TODAY);
       for (const row of firstOfEach(rows)) {
-        put(FILES.parade(row.id, season), paradePage({ vm, views, mapData, config, data, routes, closures, rows, row, season }));
+        put(FILES.parade(row.id, season), paradePage({ vm, views, legendLib, config, data, routes, closures, rows, row, season }));
         // The page offers the single download only for a run with a day to add.
         if (!ics.canDownload || ics.canDownload(row)) put(FILES.ics(row.id, season), ics.paradeIcs(row, config, { stamp: STAMP }));
       }
       // A series not rolling this season keeps its page, which says why.
-      for (const row of notRollingOf(season)) put(FILES.parade(row.id, season), paradePage({ vm, views, mapData, config, data, routes, closures, rows, row, season }));
+      for (const row of notRollingOf(season)) put(FILES.parade(row.id, season), paradePage({ vm, views, legendLib, config, data, routes, closures, rows, row, season }));
       put(FILES.seasonIcs(region.id, season), ics.seasonIcs(rows, config, { stamp: STAMP }));
       put(FILES.firstTime(region.id, season), views.firstTimerView({ posted: vm.postedByCity(data, season), year: season }));
       const counts = vm.aboutCounts ? vm.aboutCounts(rows) : aboutCountsOld(rows);
       put(FILES.about(region.id, season), views.aboutView({
         config, build: buildInfo, counts, year: season, about: config.about, regionCounts: facts?.bySeason?.[season],
-        region: regionsLib.regionById(list.regions, region.id), regions: pickable,
+        region: regionsLib.regionById(list.regions, region.id), regions: pickable, states: list.states ?? [],
         privacy: wire ? wire.privacyLine({ botCheck: Boolean(config.turnstileSiteKey) }) : undefined,
       }));
     }
@@ -168,7 +172,7 @@ function firstOfEach(rows) {
 
 // The parade page as the page draws it: the map shown, no spot in the address, nothing kept on the
 // phone and no answer from the backend yet.
-function paradePage({ vm, views, mapData, config, data, routes, closures, rows, row, season }) {
+function paradePage({ vm, views, legendLib, config, data, routes, closures, rows, row, season }) {
   const feature = routes[row.routeGroup] ?? null;
   const withMap = feature !== null;
   const parking = vm.parkingInfo(data, row, season, closures);
@@ -176,7 +180,7 @@ function paradePage({ vm, views, mapData, config, data, routes, closures, rows, 
   const crowdOn = Boolean(config.live) && canSee;
   return views.paradeView({
     row, routeInfo: vm.routeInfo(row, feature, season, { hasMap: withMap, parking }), config, spot: undefined,
-    mapLegend: withMap ? mapData.mapLegend(feature, { closures: parking.closures != null }) : null,
+    mapLegend: withMap ? legendLib.mapLegend(feature, { closures: parking.closures != null }) : null,
     parking, rules: vm.rulesInfo(data, row, season), hasRings: withMap,
     krewe: vm.kreweCardInfo(data, row, season), places: vm.placesInfo(data, row, season),
     dayOthers: vm.othersOnDay ? vm.othersOnDay(rows, row) : (vm.dayCounts(rows)[row.date] ?? 1) - 1,

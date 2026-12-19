@@ -80,7 +80,11 @@ const page = createServer((req, res) => {
   }
   // A newer version is a newer worker too: the update bar shows only once one is installed and waiting.
   if (rel === "/sw.js" && servedVersion !== null) {
-    const sw = readFileSync(join(dist, "sw.js"), "utf8").replace(`const VERSION = ${JSON.stringify(build.version)};`, `const VERSION = ${JSON.stringify(servedVersion)};`);
+    // The worker may be minified (`const VERSION="...",PREFIX=...`), so the quoted version itself is swapped.
+    // A worker that does not carry it would never change, and the check below would fail for the wrong reason.
+    const text = readFileSync(join(dist, "sw.js"), "utf8");
+    if (!text.includes(JSON.stringify(build.version))) throw new Error(`live: sw.js does not carry the version ${build.version}`);
+    const sw = text.replace(JSON.stringify(build.version), JSON.stringify(servedVersion));
     res.writeHead(200, headers(rel)).end(sw);
     return;
   }
@@ -98,7 +102,7 @@ function servedEdition() {
 }
 function servedBuild() {
   const text = servedEdition();
-  const entry = ["data/edition.json", createHash("sha256").update(text).digest("hex"), Buffer.byteLength(text)];
+  const entry = ["data/edition.json", createHash("sha256").update(text).digest("hex").slice(0, 32), Buffer.byteLength(text)];
   const core = { ...build.packs.core, files: build.packs.core.files.map((f) => (f[0] === entry[0] ? entry : f)) };
   return JSON.stringify({ ...build, version: servedVersion ?? build.version, packs: { ...build.packs, core } });
 }
@@ -298,6 +302,34 @@ try {
     check(A, "after that, polling has stopped: no read 12 minutes on", reads(from) === 4, `${reads(from)} read(s)`);
   }
 
+  // A hidden page does not ask the backend. Timers are shortened so a page that kept polling would show it.
+  {
+    const A = "Hidden page";
+    await setClock(`${DATE}T13:45`);
+    await back(`/day/${DATE}T13:45`);
+    const from = captured.length;
+    await open();
+    const until = Date.now() + 5000;
+    while (Date.now() < until && !sent("/v1/live?", from).some((c) => c.status !== null)) await sleep(100);
+    await tab.eval(`(() => { const real = globalThis.setTimeout; globalThis.setTimeout = (fn, ms, ...a) => real(fn, ms >= 5000 ? 300 : ms, ...a); })()`);
+    await later(12);
+    await resume();
+    // Wait for the third read to be asked, not for a fixed time.
+    for (const until = Date.now() + 10000; Date.now() < until && sent("/v1/live?", from).length < 3; await sleep(100));
+    const seen = sent("/v1/live?", from).length;
+    check(A, "visible, with timers shortened: it keeps reading", seen >= 3, `${seen} read(s)`);
+    await tab.eval(`Object.defineProperty(document, "visibilityState", { get: () => "hidden", configurable: true })`);
+    await resume();
+    // A read already in flight may land: wait until every read asked has been answered.
+    for (const until = Date.now() + 5000; Date.now() < until && sent("/v1/live?", from).some((c) => c.status === null); await sleep(100));
+    const atHide = sent("/v1/live?", from).length;
+    await later(12);
+    await sleep(3000); // an absence has no event to wait for: 3 s is ten of the shortened 300 ms timers
+    const after = sent("/v1/live?", from).length;
+    check(A, "hidden: no further read reaches the backend", after === atHide, `${after - atHide} new read(s)`);
+    await tab.eval(`delete document.visibilityState`);
+  }
+
   // 3 to 5. The parade's date in the window: other people's reports, then your own.
   await both(`${DATE}T13:30`);
   {
@@ -395,7 +427,7 @@ try {
     const asked = sent("/v1/status?", from).map((c) => new URL(c.url).search);
     check(A, "the page asks the fake's own /v1/status for the region and the date", asked.includes(`?region=${SERIES.region}&date=${DATE}`), asked.join(", ") || "no ask");
 
-    const slug = JSON.parse(readFileSync(join(dist, "data", "regions.json"), "utf8")).regions.find((r) => r.id === SERIES.region).slug;
+    const slug = JSON.parse(readFileSync(join(dist, "data", "regions.json"), "utf8")).regions.find((r) => r.id === SERIES.region).path;
     const row = `a[href="#/p/${PARADE}"]`;
     await go(`#/r/${slug}`, `!!document.querySelector(${JSON.stringify(row)})`);
     const chip = await waitText(`${row} .tag`, /Delayed/);
@@ -412,7 +444,7 @@ try {
     check(A, "a cancelled status is posted", cancelled.status < 300, `${cancelled.status} ${cancelled.text}`);
     await both(`${DATE}T14:09`);
     await open();
-    const gone = await waitText("[data-status-banner]", /^Cancelled\. From City of Biloxi/);
+    const gone = await waitText("[data-status-banner]", /^Canceled\. From City of Biloxi/);
     check(A, "a cancelled status replaces the banner", gone, gone || await text("[data-status-banner]"));
     check(A, "a cancelled run has no sighting buttons", (await buttons()).sight === 0, `${(await buttons()).sight} found`);
     const cleared = await admin("DELETE", `/v1/admin/status/${encodeURIComponent(O)}`);

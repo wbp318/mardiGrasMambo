@@ -1,6 +1,7 @@
 {
   "id": "la-southwest",
   "slug": "southwest",
+  "state": "LA",
   "name": "Southwest Louisiana",
   "shortName": "Southwest Louisiana",
   "title": "Every parade in Southwest Louisiana",
@@ -15,6 +16,8 @@
     "Lake Arthur",
     "Lake Charles",
     "Oberlin",
+    "Sulphur",
+    "Vinton",
     "Welsh"
   ],
   "steward": null

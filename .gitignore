@@ -3,6 +3,7 @@
 
 # Private working material: the original brief, raw fetched reviews, notes.
 private/
+.codex-input/
 *.local.md
 CLAUDE.local.md
 
@@ -59,6 +60,7 @@ tmp/
 !site/map/README.md
 !site/fonts/README.md
 !scripts/README.md
+!scripts/ci/tours/README.md
 !/.github/pull_request_template.md
 
 # The deploy copy of the worker config, with the account and resource ids filled in.

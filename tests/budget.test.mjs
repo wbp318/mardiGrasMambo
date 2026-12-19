@@ -50,17 +50,14 @@ test("line 1 is core plus the largest region pack, gzipped", () => {
   assert.equal(m.raw, 30 * KB + 100 * KB + 20 * KB + 200 * KB + 100 * KB);
   assert.equal(m.region, "region:big");
   assert.equal(m.ok, true);
-  assert.equal(CORE_BUDGET_KB, 200);
+  assert.ok(CORE_BUDGET_KB < 200, "the temporary 200 KB budget is gone");
 });
 
-test("line 1 fails over 200 KB gzipped, and passes a core that only the old 150 KB budget refused", () => {
-  const fat = { ...SIZES, "app.mjs": { raw: 900 * KB, gz: 200 * KB } };
-  const m = measureBuild({ build, sizeOf: (p) => fat[p] ?? null });
-  assert.equal(m.ok, false);
-  const between = { ...SIZES, "app.mjs": { raw: 900 * KB, gz: 130 * KB } };
-  const near = measureBuild({ build, sizeOf: (p) => between[p] ?? null });
-  assert.ok(near.gz > 150 * KB && near.gz < 200 * KB, String(near.gz));
-  assert.equal(near.ok, true);
+test("line 1 fails a byte over the budget and passes at it", () => {
+  const rest = 10 * KB + 20 * KB + 100 + 20 * KB + 10 * KB; // every line-1 file but app.mjs
+  const at = (gz) => measureBuild({ build, sizeOf: (p) => ({ ...SIZES, "app.mjs": { raw: 900 * KB, gz } })[p] ?? null });
+  assert.equal(at(CORE_BUDGET_KB * KB - rest).ok, true);
+  assert.equal(at(CORE_BUDGET_KB * KB - rest + 1).ok, false);
 });
 
 test("line 2 adds mapcode and the largest map pack, as transfer bytes", () => {
@@ -118,4 +115,56 @@ test("compareBuilds: per line against a base; an old base has line 1 only", () =
   assert.equal(compareBuilds(now, null), null);
   const none = measureBuild({ build: { packs: { core: build.packs.core, "region:big": build.packs["region:big"] } }, sizeOf });
   assert.equal(compareBuilds(none, now).parade, null);
+});
+
+test("held: build.json and sw.js, gzipped, are reported and are not in line 1", () => {
+  const withHeld = { ...SIZES, "build.json": { raw: 60 * KB, gz: 17 * KB }, "sw.js": { raw: 15 * KB, gz: 5 * KB } };
+  const m = measureBuild({ build, sizeOf: (p) => withHeld[p] ?? null });
+  assert.deepEqual(m.held.map((f) => [f.path, f.gz]), [["build.json", 17 * KB], ["sw.js", 5 * KB]]);
+  assert.equal(m.gz, 10 * KB + 30 * KB + 20 * KB + 100 + 20 * KB + 10 * KB, "line 1 does not count them");
+  assert.ok(!m.core.some((f) => f.path === "build.json" || f.path === "sw.js"));
+  assert.deepEqual(measureBuild({ build, sizeOf }).held, [], "a folder without them reports none");
+});
+
+test("every-flag line: a second build is measured against the core budget and lists its own files", () => {
+  const all = {
+    packs: {
+      ...build.packs,
+      core: { files: [...build.packs.core.files, file("extra.mjs")] },
+      "region:big": { files: [...build.packs["region:big"].files, file("data/r/big/extra.json")] },
+    },
+  };
+  const more = { ...SIZES, "extra.mjs": { raw: 10 * KB, gz: 4 * KB }, "data/r/big/extra.json": { raw: 20 * KB, gz: 6 * KB } };
+  const m = measureBuild({ build, sizeOf, all: { build: all, sizeOf: (p) => more[p] ?? null } });
+  assert.equal(m.every.gz, m.gz + 10 * KB);
+  assert.equal(m.every.ok, true);
+  assert.deepEqual(m.every.only, ["data/r/big/extra.json", "extra.mjs"]);
+  const fat = { ...more, "extra.mjs": { raw: 900 * KB, gz: CORE_BUDGET_KB * KB } };
+  const over = measureBuild({ build, sizeOf, all: { build: all, sizeOf: (p) => fat[p] ?? null } });
+  assert.equal(over.every.ok, false);
+  assert.equal(over.coreOk, true, "line 1 alone is within budget");
+  assert.equal(over.ok, false, "an every-flag line over the budget fails the measure");
+  assert.equal(m.ok, true, "within budget on both lines passes");
+  assert.equal(measureBuild({ build, sizeOf }).every, null);
+});
+
+test("every-flag line: only the core and the largest region are measured, so a missing optional map file is no error", () => {
+  const all = { packs: { ...build.packs, "map:gone": { files: [file("map/g/gone.pmtiles")] } } };
+  const m = measureBuild({ build, sizeOf, all: { build: all, sizeOf } });
+  assert.equal(m.every.gz, m.gz);
+  assert.equal(m.every.error, undefined);
+  assert.equal(m.ok, true, "the primary result is untouched");
+});
+
+test("every-flag line: an optional build that cannot be measured is reported, and the primary result stands", () => {
+  const lacksCore = { packs: { ...build.packs, core: { files: [file("index.html"), file("nowhere.mjs")] } } };
+  const a = measureBuild({ build, sizeOf, all: { build: lacksCore, sizeOf } });
+  assert.match(a.every.error, /nowhere\.mjs/);
+  assert.equal(a.gz, 10 * KB + 30 * KB + 20 * KB + 100 + 20 * KB + 10 * KB);
+  assert.equal(a.ok, true);
+  const b = measureBuild({ build, sizeOf, all: { build: {}, sw: null, sizeOf } });
+  assert.match(b.every.error, /no packs/);
+  const c = measureBuild({ build, sizeOf, all: { error: "build.json is not valid JSON" } });
+  assert.equal(c.every.error, "build.json is not valid JSON");
+  assert.throws(() => measureBuild({ build: lacksCore, sizeOf }), /nowhere\.mjs/, "a primary build error stays fatal");
 });

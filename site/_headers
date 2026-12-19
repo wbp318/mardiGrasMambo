@@ -25,6 +25,14 @@
   Cache-Control: no-cache
 /app.mjs
   Cache-Control: no-cache
+/block.mjs
+  Cache-Control: no-cache
+/near.mjs
+  Cache-Control: no-cache
+/display.mjs
+  Cache-Control: no-cache
+/weather.mjs
+  Cache-Control: no-cache
 /map.mjs
   Cache-Control: no-cache
 /offline.mjs
@@ -63,12 +71,6 @@
   Cache-Control: no-cache
 
 /p/*
-  Cache-Control: public, max-age=300
-/coast/*
-  Cache-Control: public, max-age=300
-/nola/*
-  Cache-Control: public, max-age=300
-/mobile/*
   Cache-Control: public, max-age=300
 /og/*
   Cache-Control: public, max-age=3600

@@ -48,6 +48,78 @@
       "kind": "tourism",
       "url": "https://cajuncoast.com/event/mardi-gras-2027/",
       "publisher": "cajun-coast"
+    },
+    "canailles-2027": {
+      "name": "Krewe des Canailles, membership (2027 parade)",
+      "kind": "organiser",
+      "url": "https://krewedecanailles.com/membership/",
+      "publisher": "krewe-des-canailles"
+    },
+    "rio-lafayette-2027": {
+      "name": "Krewe of Rio, Parada (2027)",
+      "kind": "organiser",
+      "url": "https://riolafayette.com/parada/",
+      "publisher": "krewe-of-rio-lafayette"
+    },
+    "carencro-mardi-gras-route-2027": {
+      "name": "StayHappening, Carencro Mardi Gras parade (2027)",
+      "kind": "business",
+      "url": "https://stayhappening.com/e/2027-carencro-mardi-gras-parade-E2IT052FU4R",
+      "publisher": "stayhappening"
+    },
+    "krewe-of-adonis-route-2026": {
+      "name": "KQKI News, Krewe of Adonis parade (2026)",
+      "kind": "news",
+      "url": "https://kqkinews.com/2026-mardi-gras-parade-routes/",
+      "publisher": "kqki-news"
+    },
+    "bayou-mardi-gras-association-2027": {
+      "name": "Iberia Parish Convention & Visitors Bureau, Bayou Mardi Gras Association Parade (2027)",
+      "kind": "tourism",
+      "url": "https://iberiatravel.com/events/bayou-mardi-gras-parade/",
+      "publisher": "iberia-tourism"
+    },
+    "jeanerette-mardi-gras-2027": {
+      "name": "Iberia Parish Convention & Visitors Bureau, Jeanerette Mardi Gras parade (2027)",
+      "kind": "tourism",
+      "url": "https://iberiatravel.com/events/krewe-of-ezana-jeanerette-mardi-gras-parade/",
+      "publisher": "iberia-tourism"
+    },
+    "scott-mardi-gras-2027": {
+      "name": "City of Scott, Scott Mardi Gras Parade (2027)",
+      "kind": "city",
+      "url": "https://www.cityofscott.org/2026-scott-mardi-gras-parade",
+      "publisher": "city-of-scott"
+    },
+    "youngsville-mardi-gras-2027": {
+      "name": "City of Youngsville, Youngsville Mardi Gras Parade (2027)",
+      "kind": "city",
+      "url": "https://www.youngsville.us/event/youngsville-mardi-gras-parade-7/",
+      "publisher": "city-of-youngsville"
+    },
+    "st-martinville-newcomers-2027": {
+      "name": "The Newcomers Club, St. Martinville Newcomers Club Mardi Gras Parade (2027)",
+      "kind": "organiser",
+      "url": "https://www.thenewcomersclub.com/parade-info",
+      "publisher": "newcomers-club"
+    },
+    "krewe-chic-a-la-pie-2026": {
+      "name": "Vermilion Parish Tourism, Krewe Chic-a-La-Pie Mardi Gras Parade (2026)",
+      "kind": "tourism",
+      "url": "https://mostcajun.com/event/touchets-jam-session-4/",
+      "publisher": "vermilion-tourism"
+    },
+    "sunset-kidz-wagon-2027": {
+      "name": "St. Landry Parish Tourism, Annual Sunset Kidz Mardi Gras Wagon Parade (2027)",
+      "kind": "tourism",
+      "url": "https://cajuntravel.com/events/sunset-kidz-wagon-parade/",
+      "publisher": "st-landry-tourism"
+    },
+    "lafayette-route-map-2026": {
+      "name": "City of Lafayette, 2026 Mardi Gras route map",
+      "kind": "city",
+      "url": "https://www.lafayettela.gov/media/m1xpsq0p/mardi-gras-map-2026.png",
+      "publisher": "city-of-lafayette"
     }
   }
 }

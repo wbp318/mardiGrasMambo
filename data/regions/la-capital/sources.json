@@ -90,6 +90,168 @@
       "kind": "organiser",
       "url": "https://www.caaws.org/special_events/krewe-of-mutts/",
       "publisher": "caaws"
+    },
+    "chemin-neuf-2027": {
+      "name": "Krewe of Chemin Neuf (2027 parade)",
+      "kind": "organiser",
+      "url": "https://www.kreweofcheminneuf.com/",
+      "publisher": "krewe-of-chemin-neuf"
+    },
+    "artemis-2027": {
+      "name": "Krewe of Artemis, parade day (2027)",
+      "kind": "organiser",
+      "url": "https://kreweofartemis.net/event/parade-day/",
+      "publisher": "krewe-of-artemis"
+    },
+    "shenandoah-2027": {
+      "name": "Krewe of Shenandoah (2027 parade)",
+      "kind": "organiser",
+      "url": "https://www.kreweofshenandoah.com/",
+      "publisher": "krewe-of-shenandoah"
+    },
+    "denham-springs-2027": {
+      "name": "Krewe of Denham Springs, parade page (2027)",
+      "kind": "organiser",
+      "url": "https://kreweofdenhamsprings.com/parade",
+      "publisher": "krewe-of-denham-springs"
+    },
+    "louisiana-record-mambo-2027": {
+      "name": "The Louisiana Record, Gonzales council meeting of Oct 12, 2026 (Mambo parade permit)",
+      "kind": "news",
+      "url": "https://thelouisianarecord.org/gonzales/meetings/2026-10-12-council-shoots-down-veterans-boulevard-development-district-3-1-but-lift-station-46d36e3e-c32b-4446-a101-d1e8872b173c",
+      "publisher": "the-louisiana-record"
+    },
+    "bogalusa-daily-news-mcca-2027": {
+      "name": "The Bogalusa Daily News, Krewe of MCCA royalty for the 47th carnival season (Dec 9, 2026)",
+      "kind": "news",
+      "url": "https://bogalusadailynews.com/2026/12/09/let-the-good-times-roll-krewe-of-mcca-unveils-royalty-for-47th-carnival-season/",
+      "publisher": "bogalusa-daily-news"
+    },
+    "mid-city-gras-site-2027": {
+      "name": "Mid City Gras, Mid City Gras (2027)",
+      "kind": "organiser",
+      "url": "https://www.midcitygras.org/event-calendar",
+      "publisher": "mid-city-gras"
+    },
+    "visit-baton-rouge-krewe-of-oshun-parade-and-fe-2027": {
+      "name": "Visit Baton Rouge, Krewe of Oshun Baton Rouge (2027)",
+      "kind": "tourism",
+      "url": "https://www.visitbatonrouge.com/events/krewe-of-oshun-parade-and-festival/",
+      "publisher": "visit-baton-rouge"
+    },
+    "ascension-parish-tourism-krewe-of-ascension-mambo-mar-2027": {
+      "name": "Ascension Parish Tourism, Krewe of Ascension Mambo (2027)",
+      "kind": "tourism",
+      "url": "https://visitlasweetspot.com/acf-event/krewe-of-ascension-mambo-mardi-gras-parade/",
+      "publisher": "ascension-parish-tourism"
+    },
+    "mid-city-gras-route-2027": {
+      "name": "Visit Baton Rouge, Mid City Gras parade (2027)",
+      "kind": "tourism",
+      "url": "https://www.visitbatonrouge.com/events/mid-city-gras-parade/",
+      "publisher": "visit-baton-rouge"
+    },
+    "zachary-mardi-gras-route-2026": {
+      "name": "WAFB, Zachary Mardi Gras parade (2026)",
+      "kind": "news",
+      "url": "https://www.wafb.com/2026/01/18/inaugural-zachary-mardi-gras-parade-roll-through-streets-2026/?outputType=amp",
+      "publisher": "wafb"
+    },
+    "krewe-of-comogo-route-2027": {
+      "name": "Louisiana Deals, Krewe of Comogo parade (2027)",
+      "kind": "business",
+      "url": "https://events.louisiana.deals/e/189509/krewe-of-comogo-parade/",
+      "publisher": "louisiana-deals"
+    },
+    "krewe-of-denham-springs-route-2026": {
+      "name": "Livingston Parish Chamber, Krewe of Denham Springs parade (2026)",
+      "kind": "business",
+      "url": "https://business.livingstonparishchamber.org/list/member/krewe-of-denham-springs-mardi-gras-parade-2712",
+      "publisher": "livingston-parish-chamber"
+    },
+    "new-roads-parades-route-2026": {
+      "name": "Pointe Coupee newspaper, New Roads parade routes (2026)",
+      "kind": "news",
+      "url": "https://alpha.creativecirclecdn.com/pointecoupee/files/20260211-202943-3b6-20260212.pdf#page=1",
+      "publisher": "pointe-coupee-news"
+    },
+    "livonia-carnival-association-route-2023": {
+      "name": "Pointe Coupee newspaper, Livonia Carnival Association parade (2023)",
+      "kind": "news",
+      "url": "https://alpha.creativecirclecdn.com/pointecoupee/files/20251125-082844-082-coupee_326373_20230223.pdf#page=12",
+      "publisher": "pointe-coupee-news"
+    },
+    "krewe-of-omega-hammond-2027": {
+      "name": "Krewe of Omega, Krewe of Omega parade (2027)",
+      "kind": "organiser",
+      "url": "https://kreweofomega.org/calendar-of-events",
+      "publisher": "omega-hammond"
+    },
+    "krewe-of-dville-2027": {
+      "name": "City of Donaldsonville, Krewe of D’Ville Mardi Gras Parade (2027)",
+      "kind": "city",
+      "url": "https://donaldsonville-la.gov/",
+      "publisher": "city-of-donaldsonville"
+    },
+    "royal-krewe-of-royalty-2027": {
+      "name": "Royal Krewe of Royalty, Royal Krewe of Royalty Parade (2027)",
+      "kind": "organiser",
+      "url": "https://www.royalkreweofroyalty.com/parade-entry-form",
+      "publisher": "royal-krewe-royalty"
+    },
+    "maringouin-mardi-gras-2026": {
+      "name": "Iberville Parish Government, Maringouin Mardi Gras Parade (2026)",
+      "kind": "city",
+      "url": "https://ibervilleparish.com/wp-content/uploads/Imagine-December-2025-low-res.pdf#page=10",
+      "publisher": "iberville-parish"
+    },
+    "white-castle-mardi-gras-2026": {
+      "name": "WAFB, Town of White Castle Mardi Gras Parade (2026)",
+      "kind": "news",
+      "url": "https://www.wafb.com/2026/02/18/white-castle-keeps-mardi-gras-spirit-alive-with-family-parade/",
+      "publisher": "wafb"
+    },
+    "wafb-downtown-route-2026": {
+      "name": "WAFB, downtown Baton Rouge parade route (2026)",
+      "kind": "news",
+      "url": "https://www.wafb.com/2026/02/07/big-weekend-parades-planned-br-area/",
+      "publisher": "wafb"
+    },
+    "southdowns-route-2024": {
+      "name": "City of Baton Rouge, Southdowns parade street closures (2024)",
+      "kind": "city",
+      "url": "https://city.brla.gov/gis/closuredet.asp?id=42562",
+      "publisher": "city-of-baton-rouge"
+    },
+    "addis-firemans-2027": {
+      "name": "Town of Addis, Addis Fireman's parade (2027)",
+      "kind": "city",
+      "url": "https://www.addisla.org/wp-content/uploads/2026/12/2027-MARDI-GRAS-PARADE-ENTRY-FORM-RULES-MAP.pdf",
+      "publisher": "town-of-addis"
+    },
+    "mutts-parade-map": {
+      "name": "CAAWS, Mystic Krewe of Mutts parade map",
+      "kind": "organiser",
+      "url": "https://caaws.org/wp-content/uploads/2020/06/Parade-Map.jpg",
+      "publisher": "caaws"
+    },
+    "spanish-town-parade-map-2027": {
+      "name": "Krewe of Spanish Town, parade map (2027 page)",
+      "kind": "organiser",
+      "url": "https://drive.google.com/file/d/1k683bAekovDJ1E-uFN04y77iiXFHXjnO/view",
+      "publisher": "spanish-town-mardi-gras"
+    },
+    "wbrz-new-roads-closures-2026": {
+      "name": "WBRZ, Pointe Coupee Sheriff's Office road closures for New Roads parades (2026)",
+      "kind": "news",
+      "url": "https://www.wbrz.com/news/pointe-coupee-sheriff-s-office-announces-road-closures-during-new-roads-parades",
+      "publisher": "wbrz"
+    },
+    "dotd-oshun-2026": {
+      "name": "Louisiana DOTD, LA 408 and US 61 parade closure (2026)",
+      "kind": "city",
+      "url": "https://wwwapps.dotd.la.gov/administration/announcements/announcement.aspx?key=40420",
+      "publisher": "louisiana-dotd"
     }
   }
 }

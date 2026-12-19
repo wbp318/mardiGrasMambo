@@ -33,7 +33,7 @@
               "time": "11:00",
               "evidence": "confirmed",
               "sources": ["carencro-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -71,7 +71,7 @@
               "time": "18:30",
               "evidence": "confirmed",
               "sources": ["gsw-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -95,9 +95,9 @@
       },
       "usualTime": "12:30",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No 2027 route in readable text. In 2026 most parades started at Pontiac Point (Jefferson Street at Surrey Street) and ended at Cajun Field."
+        "status": "map-seen",
+        "group": "lafayette-childrens",
+        "note": "The city's 2026 route; the 2027 route is not out yet."
       },
       "follows": null,
       "retired": null,
@@ -109,7 +109,7 @@
               "time": "12:30",
               "evidence": "confirmed",
               "sources": ["gsw-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -147,7 +147,7 @@
               "time": "18:30",
               "evidence": "confirmed",
               "sources": ["gsw-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -185,7 +185,7 @@
               "time": "18:00",
               "evidence": "confirmed",
               "sources": ["gsw-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -223,7 +223,7 @@
               "time": "10:00",
               "evidence": "confirmed",
               "sources": ["gsw-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -261,7 +261,7 @@
               "time": "13:00",
               "evidence": "confirmed",
               "sources": ["gsw-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -299,7 +299,7 @@
               "time": "14:30",
               "evidence": "confirmed",
               "sources": ["gsw-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -340,6 +340,17 @@
               "checked": "2026-12-14"
             }
           ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-29",
+              "time": "19:00",
+              "evidence": "confirmed",
+              "sources": ["canailles-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
         }
       }
     },
@@ -378,6 +389,17 @@
               "checked": "2026-12-14"
             }
           ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-30",
+              "time": "18:30",
+              "evidence": "confirmed",
+              "sources": ["rio-lafayette-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
         }
       }
     },
@@ -413,7 +435,7 @@
               "time": "13:00",
               "evidence": "reported",
               "sources": ["acadia-tourism-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -451,7 +473,7 @@
               "time": null,
               "evidence": "reported",
               "sources": ["acadia-tourism-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -489,7 +511,7 @@
               "time": "08:00",
               "evidence": "reported",
               "sources": ["acadia-tourism-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -527,7 +549,7 @@
               "time": "10:00",
               "evidence": "reported",
               "sources": ["acadia-tourism-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -679,7 +701,7 @@
               "time": "09:00",
               "evidence": "reported",
               "sources": ["st-landry-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -717,7 +739,7 @@
               "time": "07:00",
               "evidence": "reported",
               "sources": ["st-landry-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -755,7 +777,7 @@
               "time": "09:00",
               "evidence": "reported",
               "sources": ["st-landry-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -793,7 +815,7 @@
               "time": "18:00",
               "evidence": "reported",
               "sources": ["st-landry-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -831,7 +853,8 @@
               "time": "13:00",
               "evidence": "reported",
               "sources": ["st-landry-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18",
+              "note": "1 pm is the start of the whole Lebeau Mardi Gras Festival (1 pm to 8 pm on the cited page); the page gives no separate parade time."
             }
           ]
         }
@@ -869,7 +892,7 @@
               "time": "11:00",
               "evidence": "reported",
               "sources": ["iberia-tourism-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -893,9 +916,9 @@
       },
       "usualTime": "19:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "Begins on 2nd Street under the La. 182 bridge, continues down Sixth Street and ends at the Morgan City Auditorium on Myrtle Street."
+        "status": "text",
+        "group": "morgan-city-adonis",
+        "note": "Cajun Coast's 2027 list. The end is placed at Myrtle Street, the nearest cross street to the Morgan City Auditorium."
       },
       "follows": null,
       "retired": null,
@@ -918,7 +941,7 @@
               "time": "19:00",
               "evidence": "reported",
               "sources": ["cajun-coast-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-16"
             }
           ]
         }
@@ -967,7 +990,7 @@
               "time": "13:00",
               "evidence": "reported",
               "sources": ["cajun-coast-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-16"
             }
           ]
         }
@@ -1016,7 +1039,7 @@
               "time": "14:00",
               "evidence": "reported",
               "sources": ["cajun-coast-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-16"
             }
           ]
         }
@@ -1040,9 +1063,9 @@
       },
       "usualTime": "14:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet."
+        "status": "text",
+        "group": "morgan-city-galatea",
+        "note": "Cajun Coast's 2027 list. The end is placed at Myrtle Street, the nearest cross street to the Morgan City Auditorium."
       },
       "follows": null,
       "retired": null,
@@ -1065,7 +1088,7 @@
               "time": "14:00",
               "evidence": "reported",
               "sources": ["cajun-coast-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-16"
             }
           ]
         }
@@ -1089,9 +1112,9 @@
       },
       "usualTime": "14:30",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet."
+        "status": "text",
+        "group": "morgan-city-galatea",
+        "note": "Cajun Coast's 2027 list says Nike follows the Galatea parade, so the route is Galatea's. The end is placed at Myrtle Street, the nearest cross street to the Morgan City Auditorium."
       },
       "follows": null,
       "retired": null,
@@ -1114,7 +1137,7 @@
               "time": "14:30",
               "evidence": "reported",
               "sources": ["cajun-coast-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-16"
             }
           ]
         }
@@ -1138,9 +1161,9 @@
       },
       "usualTime": "14:45",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet."
+        "status": "text",
+        "group": "morgan-city-galatea",
+        "note": "Cajun Coast's 2027 list says Hannibal follows the Nike parade, which follows Galatea, so the route is Galatea's. The end is placed at Myrtle Street, the nearest cross street to the Morgan City Auditorium."
       },
       "follows": null,
       "retired": null,
@@ -1163,7 +1186,7 @@
               "time": "14:45",
               "evidence": "reported",
               "sources": ["cajun-coast-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-16"
             }
           ]
         }
@@ -1212,7 +1235,7 @@
               "time": "13:00",
               "evidence": "reported",
               "sources": ["cajun-coast-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-16"
             }
           ]
         }
@@ -1236,9 +1259,9 @@
       },
       "usualTime": "19:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet."
+        "status": "text",
+        "group": "morgan-city-galatea",
+        "note": "Cajun Coast's 2027 list gives Hera the same streets as Galatea. The end is placed at Myrtle Street, the nearest cross street to the Morgan City Auditorium."
       },
       "follows": null,
       "retired": null,
@@ -1261,7 +1284,7 @@
               "time": "19:00",
               "evidence": "reported",
               "sources": ["cajun-coast-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-16"
             }
           ]
         }
@@ -1310,7 +1333,7 @@
               "time": "13:00",
               "evidence": "reported",
               "sources": ["cajun-coast-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-16"
             }
           ]
         }
@@ -1359,7 +1382,7 @@
               "time": "13:00",
               "evidence": "reported",
               "sources": ["cajun-coast-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-16"
             }
           ]
         }
@@ -1383,9 +1406,9 @@
       },
       "usualTime": "14:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "From Sixth and Sycamore Streets to the Morgan City Auditorium."
+        "status": "text",
+        "group": "morgan-city-hephaestus",
+        "note": "Cajun Coast's 2027 list. The end is placed at Myrtle Street, the nearest cross street to the Morgan City Auditorium."
       },
       "follows": null,
       "retired": null,
@@ -1408,7 +1431,274 @@
               "time": "14:00",
               "evidence": "reported",
               "sources": ["cajun-coast-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-16"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bayou-mardi-gras-association",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Bayou Mardi Gras Association Parade",
+      "region": "la-acadiana",
+      "place": "New Iberia",
+      "counties": ["Iberia"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -24
+      },
+      "usualTime": "16:00",
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-16",
+              "time": "16:00",
+              "evidence": "reported",
+              "sources": ["bayou-mardi-gras-association-2027"],
+              "checked": "2026-12-16",
+              "note": "The tourism calendar lists 2027. The krewe page still lists January 16, 2026."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "jeanerette-mardi-gras",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Jeanerette Mardi Gras parade",
+      "region": "la-acadiana",
+      "place": "Jeanerette",
+      "counties": ["Iberia"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -10
+      },
+      "usualTime": "13:00",
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-30",
+              "time": "13:00",
+              "evidence": "reported",
+              "sources": ["jeanerette-mardi-gras-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scott-mardi-gras",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Scott Mardi Gras Parade",
+      "region": "la-acadiana",
+      "place": "Scott",
+      "counties": ["Lafayette"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -10
+      },
+      "usualTime": "11:00",
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-30",
+              "time": "11:00",
+              "evidence": "confirmed",
+              "sources": ["scott-mardi-gras-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "youngsville-mardi-gras",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Youngsville Mardi Gras Parade",
+      "region": "la-acadiana",
+      "place": "Youngsville",
+      "counties": ["Lafayette"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -3
+      },
+      "usualTime": "11:00",
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-06",
+              "time": "11:00",
+              "evidence": "confirmed",
+              "sources": ["youngsville-mardi-gras-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "st-martinville-newcomers",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "St. Martinville Newcomers Club Mardi Gras Parade",
+      "region": "la-acadiana",
+      "place": "St. Martinville",
+      "counties": ["St. Martin"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -2
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-07",
+              "time": null,
+              "evidence": "confirmed",
+              "sources": ["st-martinville-newcomers-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "krewe-chic-a-la-pie",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Krewe Chic-a-La-Pie Mardi Gras Parade",
+      "region": "la-acadiana",
+      "place": "Kaplan",
+      "counties": ["Vermilion"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": 0
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2026": {
+          "runs": [
+            {
+              "date": "2026-02-17",
+              "time": null,
+              "evidence": "reported",
+              "sources": ["krewe-chic-a-la-pie-2026"],
+              "checked": "2026-12-16"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sunset-kidz-wagon",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Annual Sunset Kidz Mardi Gras Wagon Parade",
+      "region": "la-acadiana",
+      "place": "Sunset",
+      "counties": ["St. Landry"],
+      "organiser": null,
+      "tags": ["day", "kids"],
+      "slot": {
+        "type": "offset",
+        "days": -9
+      },
+      "usualTime": "12:00",
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-31",
+              "time": "12:00",
+              "evidence": "reported",
+              "sources": ["sunset-kidz-wagon-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }

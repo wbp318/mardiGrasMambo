@@ -10,7 +10,8 @@
 //
 // A is --dist; B is built here from this tree with A's flags and A's map packs. A build with no
 // map packs is rebuilt here, A and B both, with a stand-in pack per drawn route group. With
-// --before <dir>, scenario 1 runs from that older build to --dist as built, with no data change.
+// --before <dir>, only scenario 1 runs, from that older build to --dist as built, with no data change,
+// and its section is added to the report the plain run wrote.
 //   node scripts/ci/offline-drill.mjs [--dist dist] [--before <dir>]
 import { createServer } from "node:http";
 import { existsSync, readFileSync, rmSync } from "node:fs";
@@ -18,8 +19,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { launch, sleep, tap } from "./chrome.mjs";
-import { REG, askScript, drillArgs, drillPick, drillReport, installCheck, readyLine, reportNameFor, serverRoutes, standInPacks, tweakData } from "./drill-lib.mjs";
-import { publish } from "./publish.mjs";
+import { REG, askScript, drillArgs, drillPick, installCheck, mapExpectation, needsOfSeries, publishDrill, readyLine, scenariosFor, serverRoutes, standInPacks, tweakData, updateVerdict } from "./drill-lib.mjs";
 import { dayHash, paradeHash, regionHash } from "../../lib/links.mjs";
 import { seasonRows } from "../../lib/season.mjs";
 import { currentSeason } from "../../lib/occurrences.mjs";
@@ -39,12 +39,14 @@ try {
   process.exit(1);
 }
 const readJson = (dir, path) => JSON.parse(readFileSync(join(dir, path), "utf8"));
+const eventsIn = (dir) => (region) => readJson(dir, `data/r/${region}/events.json`).events ?? [];
 const dist = resolve(args.dist);
 if (!existsSync(join(dist, "build.json"))) {
   console.error(`offline drill: no build.json in ${args.dist}; build first (npm run build)`);
   process.exit(1);
 }
 const distBuild = readJson(dist, "build.json");
+const pickIn = (dir, build) => drillPick(build, readJson(dir, "data/regions.json"), eventsIn(dir), () => readJson(dir, "data/index.json"));
 const scratch = join(tmpdir(), `mambo-drill-${process.pid}`);
 const mapsOf = (build) => (!build.packs ? "none" : Object.keys(build.packs).some((id) => id.startsWith("map:")) ? "real" : "stand-in");
 const results = { maps: mapsOf(distBuild), steps: [], install: null, installError: null, notes: [] };
@@ -133,6 +135,8 @@ const packStatus = (tab) => ask(tab, { type: "pack-status" }, ["status"], 10000)
 // Every [path, sha256] of `ids` in `build`.
 const filesOf = (build, ids) => ids.flatMap((id) => (build.packs?.[id]?.files ?? []).map(([path, sha]) => [path, sha]));
 
+// A listed hash is the first 32 hex of the SHA-256; a build from before that lists all 64, so only
+// the first 32 of either are compared.
 // What is wrong with the version cache `name` against `files`: missing or wrong files. Never opens
 // a cache that is not there (opening one makes it).
 const cacheProblems = (tab, name, files) => tab.eval(`(async () => {
@@ -143,16 +147,16 @@ const cacheProblems = (tab, name, files) => tab.eval(`(async () => {
     const hit = await cache.match(new URL(path, ${JSON.stringify(BASE)}).href);
     if (!hit) { out.push(path + ' missing'); continue; }
     const d = new Uint8Array(await crypto.subtle.digest('SHA-256', await hit.arrayBuffer()));
-    if ([...d].map((x) => x.toString(16).padStart(2, '0')).join('') !== want) out.push(path + ' has other bytes');
+    if ([...d].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 32) !== want.slice(0, 32)) out.push(path + ' has other bytes');
   }
   return out;
 })()`);
 
-// The SHA-256 of `path` as the page gets it (through the worker), or the error.
+// The first 32 hex of the SHA-256 of `path` as the page gets it (through the worker), or the error.
 const fetchedHash = (tab, path) => tab.eval(`fetch(${JSON.stringify(path)}).then(async (r) => {
   if (!r.ok) return 'status ' + r.status;
   const d = new Uint8Array(await crypto.subtle.digest('SHA-256', await r.arrayBuffer()));
-  return [...d].map((x) => x.toString(16).padStart(2, '0')).join('');
+  return [...d].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 32);
 }, (e) => 'failed: ' + e.message)`);
 
 const activeVersion = (tab) => tab.eval(`fetch('build.json').then((r) => r.json()).then((b) => b.version, () => null)`);
@@ -160,10 +164,10 @@ const activeVersion = (tab) => tab.eval(`fetch('build.json').then((r) => r.json(
 // The region picked with a tap, its parade opened, and every pack that parade needs saved. The page
 // saves on its own; whatever it has not saved after a while, the drill asks the worker for.
 async function saveOn(tab, a, say, scenario) {
-  const pick = drillPick(a.build, readJson(a.dir, "data/regions.json"));
+  const pick = pickIn(a.dir, a.build);
   const edition = readJson(a.dir, "data/edition.json");
   await tab.send("Page.navigate", { url: `${BASE}#/regions` });
-  const card = `a.region-pick[href="${regionHash(pick.slug)}"]`;
+  const card = `a.region-pick[href="${regionHash(pick.path)}"]`;
   say("Region picker", await tab.waitFor(`!!document.querySelector(${JSON.stringify(card)})`, 15000), `card for ${pick.region}`);
   await tap(tab, card);
   say("Region picked with a tap", await tab.waitFor(LIST_READY, 15000), `${pick.region}'s list`);
@@ -210,13 +214,15 @@ async function coldStart(state) {
   await state.tab.send("Page.navigate", { url: BASE });
 }
 
-// The parade's map pack, answered from the cache with the manifest's hash.
+// The parade's map pack, answered from the cache with the manifest's hash. `map` is what
+// mapExpectation settled on; null is a skip only when the saved build had no map.
 async function mapFromCache(tab, build, map, say) {
-  if (!map) return say("Map from the cache", true, "skipped: the build has no map packs");
+  if (!map) return say("Map from the cache", true, "skipped: the saved build has no map packs");
   const file = build.packs[map]?.files?.[0];
   if (!file) return say("Map from the cache", false, `${map} is not in this build`);
   const got = await fetchedHash(tab, file[0]);
-  say("Map from the cache", got === file[1], got === file[1] ? `${file[0]}, hash as listed` : `${file[0]}: ${got}`);
+  const listed = file[1].slice(0, 32);
+  say("Map from the cache", got === listed, got === listed ? `${file[0]}, hash as listed` : `${file[0]}: ${got}`);
 }
 
 async function onlyCaches(tab, prefix, version, say) {
@@ -250,6 +256,12 @@ await scenario("The update", async (say, state) => {
   } catch (err) {
     return say("Build A", false, args.before ? `--before: ${err.message}` : `build A with stand-in map packs: ${err.message}`);
   }
+  const verdict = updateVerdict(args.before, a.build.version, distBuild.version);
+  if (args.before && !verdict.run) {
+    results.outcome = "skipped";
+    results.notes.push(verdict.skip);
+    return;
+  }
   state.profile = join(scratch, "profile");
   state.server = await serve(a.dir);
   state.chrome = await launch({ profile: state.profile });
@@ -268,15 +280,20 @@ await scenario("The update", async (say, state) => {
     return say("Build B", false, `build B: ${err.message}`);
   }
   const what = b.tweak ? `${b.tweak.series} renamed "${b.tweak.name}"` : "--dist";
-  say("Build B", b.build.version !== a.build.version, `${what}, version ${b.build.version}${b.build.version === a.build.version ? ", the same as A" : ""}`);
+  say("Build B", updateVerdict(args.before, a.build.version, b.build.version).ok, `${what}, version ${b.build.version}${b.build.version === a.build.version ? ", the same as A" : ""}`);
+  if (args.before) results.outcome = "update";
   if (args.before) results.notes.push(`The update ran from the --before build (version ${a.build.version}) to --dist (version ${b.build.version}), with no data change.`);
 
   routes.root = b.dir;
   await state.tab.eval(`${REG}.then((reg) => reg?.update()).then(() => true, () => true)`);
   const waiting = await state.tab.waitFor(`${REG}.then((reg) => reg?.waiting?.state === 'installed')`, 60000);
   say("B installed beside A", waiting, waiting ? "a complete copy of B waits" : "no installed waiting worker in 60 s");
-  const needs = b.build.needs?.[pick.series] ?? [];
-  const map = needs.find((id) => id.startsWith("map:")) ?? null;
+  const needs = needsOfSeries(b.build, pick.series, eventsIn(b.dir)(pick.region)) ?? [];
+  // A map saved on A must still be listed for the parade on B; a dropped one is a failure, not a skip.
+  const expected = mapExpectation(pick.map, needs);
+  say("B still lists the saved map", expected.ok, expected.detail);
+  const map = expected.map;
+  if (!map) results.mapSkipped = true;
   const ids = ["core", ...needs];
   const problems = await cacheProblems(state.tab, pick.prefix + b.build.version, filesOf(b.build, ids));
   say("B's copy is whole", !problems.length, problems.length ? problems.slice(0, 5).join("; ") : `${ids.join(", ")}: every file with B's hash`);
@@ -312,7 +329,8 @@ await scenario("The update", async (say, state) => {
   }
 });
 
-await scenario("A failed install", async (say, state) => {
+// With --before only the update is drilled (scenariosFor): the failed install and the packs are about this build alone and ran in the plain run.
+if (scenariosFor(args.before).includes("A failed install")) await scenario("A failed install", async (say, state) => {
   let a;
   try {
     a = await buildA();
@@ -364,12 +382,12 @@ await scenario("A failed install", async (say, state) => {
   await onlyCaches(tab, pick.prefix, a.build.version, say);
 });
 
-await scenario("Repeatable packs", async (say) => {
+if (scenariosFor(args.before).includes("Repeatable packs")) await scenario("Repeatable packs", async (say) => {
   if (results.maps !== "real") {
     results.notes.push("Repeatable packs: skipped, the build has no real map packs.");
     return;
   }
-  const pick = drillPick(distBuild, readJson(dist, "data/regions.json"));
+  const pick = pickIn(dist, distBuild);
   let planned;
   try {
     planned = await planHere({ series: pick.series, mapPacks: distPacks(dist, distBuild) });
@@ -387,5 +405,6 @@ try {
   rmSync(scratch, { recursive: true, force: true });
 } catch { /* Windows can hold a profile a moment; it is in the temp folder */ }
 
-publish(reportNameFor(distBuild.flags), drillReport(results));
+// A --before run adds its section to the report the plain run wrote.
+publishDrill({ before: args.before, flags: distBuild.flags, results });
 process.exitCode = results.steps.some((s) => !s.ok) ? 1 : 0;

@@ -2872,6 +2872,2559 @@
         }
       ],
       "note": "The source reads Downtown Alexandria, Murray, Fifth Street, Jackson, Third Street to St. James Street. It names no start corner, so the line starts where Fifth Street meets Murray Street and leaves out any stretch of Murray Street before it."
+    },
+    "new-orleans-chewbacchus": {
+      "town": "New Orleans",
+      "bbox": [
+        29.95,
+        -90.07,
+        29.976,
+        -90.044
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Saint Claude Avenue",
+        "cross": "Franklin Avenue"
+      },
+      "legs": [
+        {
+          "along": "Saint Claude Avenue",
+          "to": "Elysian Fields Avenue"
+        },
+        {
+          "along": "Elysian Fields Avenue",
+          "to": "North Peters Street"
+        },
+        {
+          "along": "North Peters Street",
+          "to": "Decatur Street"
+        },
+        {
+          "along": "Decatur Street",
+          "to": "North Peters Street"
+        },
+        {
+          "along": "North Peters Street",
+          "to": "Conti Street"
+        }
+      ],
+      "read from": [
+        "krewe-of-chewbacchus-route-2026"
+      ],
+      "note": ""
+    },
+    "new-orleans-bosom-buddies": {
+      "town": "New Orleans",
+      "bbox": [
+        29.952,
+        -90.073,
+        29.963,
+        -90.06
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Bourbon Street",
+        "cross": "Saint Louis Street"
+      },
+      "legs": [
+        {
+          "along": "Bourbon Street",
+          "to": "Saint Ann Street"
+        },
+        {
+          "along": "Saint Ann Street",
+          "to": "Royal Street"
+        },
+        {
+          "along": "Royal Street",
+          "to": "Bienville Street"
+        },
+        {
+          "along": "Bienville Street",
+          "to": "Bourbon Street"
+        },
+        {
+          "along": "Bourbon Street",
+          "to": "Conti Street"
+        }
+      ],
+      "read from": [
+        "krewe-of-bosom-buddies-route-2026"
+      ],
+      "note": ""
+    },
+    "marrero-westbank": {
+      "town": "Marrero",
+      "bbox": [
+        29.86,
+        -90.14,
+        29.903,
+        -90.098
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Lapalco Boulevard",
+        "cross": "Berger Road"
+      },
+      "legs": [
+        {
+          "along": "Lapalco Boulevard",
+          "to": "Ames Boulevard"
+        },
+        {
+          "along": "Ames Boulevard",
+          "to": "Westbank Expressway"
+        },
+        {
+          "along": "Westbank Expressway",
+          "to": "Avenue K"
+        },
+        {
+          "along": "Westbank Expressway",
+          "to": "Garden Road"
+        }
+      ],
+      "read from": [
+        "mystic-krewe-of-music-route-2026",
+        "krewe-of-nandi-site-2027"
+      ],
+      "note": ""
+    },
+    "gretna-kuties": {
+      "town": "Gretna",
+      "bbox": [
+        29.905,
+        -90.074,
+        29.921,
+        -90.055
+      ],
+      "year": 2024,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Huey P. Long Avenue",
+        "cross": "2nd Street"
+      },
+      "legs": [
+        {
+          "along": "Huey P. Long Avenue",
+          "to": "8th Street"
+        },
+        {
+          "along": "Huey P. Long Avenue",
+          "to": "3rd Street"
+        }
+      ],
+      "read from": [
+        "krewe-of-kuties-route-2024"
+      ],
+      "note": ""
+    },
+    "saraland-us-43": {
+      "town": "Saraland",
+      "bbox": [
+        30.798,
+        -88.085,
+        30.86,
+        -88.05
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Jacintoport Avenue": [
+          "Jacintoport Boulevard"
+        ],
+        "Bayou Avenue": [
+          "East Bayou Avenue",
+          "West Bayou Avenue"
+        ]
+      },
+      "start": {
+        "street": "US 43",
+        "cross": "Bayou Avenue"
+      },
+      "legs": [
+        {
+          "along": "US 43",
+          "to": "Jacintoport Avenue"
+        }
+      ],
+      "read from": [
+        "mobile-county-2026"
+      ],
+      "note": ""
+    },
+    "fairhope-mystic-mutts": {
+      "town": "Fairhope",
+      "bbox": [
+        30.516,
+        -87.91,
+        30.527,
+        -87.899
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Morphy Avenue",
+        "cross": "South Church Street"
+      },
+      "legs": [
+        {
+          "along": "Morphy Avenue",
+          "to": "South Section Street"
+        },
+        {
+          "along": "South Section Street",
+          "to": "Fairhope Avenue"
+        },
+        {
+          "along": "Fairhope Avenue",
+          "to": "South Church Street"
+        },
+        {
+          "along": "South Church Street",
+          "to": "Morphy Avenue"
+        }
+      ],
+      "read from": [
+        "mystic-mutts-of-revelry-route-2027"
+      ],
+      "note": ""
+    },
+    "fort-morgan-road": {
+      "town": "Fort Morgan",
+      "bbox": [
+        30.225,
+        -87.992,
+        30.24,
+        -87.95
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Fort Morgan Road": [
+          "State Highway 180"
+        ]
+      },
+      "start": {
+        "street": "Fort Morgan Road",
+        "cross": "Triple Tail Lane"
+      },
+      "legs": [
+        {
+          "along": "Fort Morgan Road",
+          "to": "Bernard Court East"
+        }
+      ],
+      "read from": [
+        "bhamnow-2026"
+      ],
+      "note": ""
+    },
+    "shreveport-harambee": {
+      "town": "Shreveport",
+      "bbox": [
+        32.503,
+        -93.762,
+        32.522,
+        -93.737
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Common Street": [
+          "North Common Street"
+        ]
+      },
+      "start": {
+        "street": "Milam Street",
+        "cross": "Common Street"
+      },
+      "legs": [
+        {
+          "along": "Milam Street",
+          "to": "Edwards Street"
+        },
+        {
+          "along": "Edwards Street",
+          "to": "Texas Street"
+        },
+        {
+          "along": "Texas Street",
+          "to": "Common Street"
+        },
+        {
+          "along": "Common Street",
+          "to": "Sprague Street"
+        },
+        {
+          "along": "Sprague Street",
+          "to": "Douglas Street"
+        }
+      ],
+      "read from": [
+        "krewe-of-harambee-route-2026"
+      ],
+      "note": ""
+    },
+    "mandeville-kings-day": {
+      "town": "Mandeville",
+      "bbox": [
+        30.34,
+        -90.08,
+        30.37,
+        -90.05
+      ],
+      "year": 2023,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Lakeshore Drive",
+        "cross": "Jackson Avenue"
+      },
+      "legs": [
+        {
+          "along": "Lakeshore Drive",
+          "to": "Girod Street"
+        },
+        {
+          "along": "Girod Street",
+          "to": "Woodrow Street"
+        }
+      ],
+      "read from": [
+        "mande-kings-day-route-2023"
+      ],
+      "note": ""
+    },
+    "new-orleans-mosaique": {
+      "town": "New Orleans",
+      "bbox": [
+        29.95,
+        -90.075,
+        29.97,
+        -90.05
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Saint Ann Street",
+        "cross": "North Rampart Street"
+      },
+      "legs": [
+        {
+          "along": "Saint Ann Street",
+          "to": "Bourbon Street"
+        },
+        {
+          "along": "Bourbon Street",
+          "to": "Governor Nicholls Street"
+        },
+        {
+          "along": "Governor Nicholls Street",
+          "to": "Royal Street"
+        },
+        {
+          "along": "Royal Street",
+          "to": "Saint Ann Street"
+        },
+        {
+          "along": "Saint Ann Street",
+          "to": "Chartres Street"
+        },
+        {
+          "along": "Chartres Street",
+          "to": "Saint Philip Street"
+        }
+      ],
+      "read from": [
+        "krewe-mosaique-route-2027"
+      ],
+      "note": ""
+    },
+    "kenner-driftwood": {
+      "town": "Kenner",
+      "bbox": [
+        30.015,
+        -90.25,
+        30.035,
+        -90.22
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Madrid Avenue",
+        "cross": "Gelpi Avenue"
+      },
+      "legs": [
+        {
+          "along": "Madrid Avenue",
+          "to": "Martinique Avenue"
+        },
+        {
+          "along": "Martinique Avenue",
+          "to": "Nassau Avenue"
+        },
+        {
+          "along": "Nassau Avenue",
+          "to": "Gelpi Avenue"
+        },
+        {
+          "along": "Gelpi Avenue",
+          "to": "Androus Avenue"
+        },
+        {
+          "along": "Androus Avenue",
+          "to": "Lucaya Drive"
+        },
+        {
+          "along": "Lucaya Drive",
+          "to": "Driftwood Boulevard"
+        },
+        {
+          "along": "Driftwood Boulevard",
+          "to": "Antigua Drive"
+        },
+        {
+          "along": "Antigua Drive",
+          "to": "Emile Drive"
+        },
+        {
+          "along": "Emile Drive",
+          "to": "Driftwood Boulevard"
+        },
+        {
+          "along": "Driftwood Boulevard",
+          "to": "Gelpi Avenue"
+        }
+      ],
+      "read from": [
+        "krewe-of-driftwood-route-2026"
+      ],
+      "note": ""
+    },
+    "dauphin-island-sea-lab": {
+      "town": "Dauphin Island",
+      "bbox": [
+        30.24,
+        -88.14,
+        30.26,
+        -88.07
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Bienville Boulevard",
+        "cross": "Agassiz Street"
+      },
+      "legs": [
+        {
+          "along": "Bienville Boulevard",
+          "to": "Pelican Street"
+        }
+      ],
+      "read from": [
+        "dauphin-island-parades-route-2026"
+      ],
+      "note": ""
+    },
+    "dauphin-island-campground": {
+      "town": "Dauphin Island",
+      "bbox": [
+        30.24,
+        -88.14,
+        30.26,
+        -88.07
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Bienville Boulevard",
+        "cross": "Aquarium Drive"
+      },
+      "legs": [
+        {
+          "along": "Bienville Boulevard",
+          "to": "Penalver Street"
+        }
+      ],
+      "read from": [
+        "dauphin-island-parades-route-2026"
+      ],
+      "note": ""
+    },
+    "orange-beach-perdido": {
+      "town": "Orange Beach",
+      "bbox": [
+        30.25,
+        -87.63,
+        30.28,
+        -87.58
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Perdido Beach Boulevard",
+        "cross": "Slipper Boulevard"
+      },
+      "legs": [
+        {
+          "along": "Perdido Beach Boulevard",
+          "to": "Orange Beach Boulevard"
+        }
+      ],
+      "read from": [
+        "orange-beach-city-2027",
+        "orange-beach-mardi-gras-route-2027"
+      ],
+      "note": ""
+    },
+    "thibodaux-stadium": {
+      "town": "Thibodaux",
+      "bbox": [
+        29.78,
+        -90.83,
+        29.805,
+        -90.8
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Afton Drive": [
+          "Nsu- Afton Drive"
+        ],
+        "LA 20 roundabout": [
+          "LA 20"
+        ]
+      },
+      "start": {
+        "street": "Audubon Avenue",
+        "cross": "Afton Drive"
+      },
+      "legs": [
+        {
+          "along": "Audubon Avenue",
+          "to": "Menard Street"
+        },
+        {
+          "along": "Menard Street",
+          "to": "East 5th Street"
+        },
+        {
+          "along": "East 5th Street",
+          "to": "Canal Boulevard",
+          "point": [
+            -90.8188997,
+            29.7964797
+          ]
+        },
+        {
+          "along": "Canal Boulevard",
+          "to": "West 1st Street"
+        },
+        {
+          "along": "West 1st Street",
+          "to": "Jackson Street"
+        },
+        {
+          "along": "Jackson Street",
+          "to": "LA 20 roundabout",
+          "point": [
+            -90.8229952,
+            29.7876984
+          ]
+        },
+        {
+          "along": "LA 20 roundabout",
+          "to": "Gerald T. Peltier Drive",
+          "point": [
+            -90.8227686,
+            29.7875234
+          ]
+        },
+        {
+          "along": "Gerald T. Peltier Drive",
+          "to": "South Acadia Road"
+        },
+        {
+          "along": "South Acadia Road",
+          "to": "Bayou Lane"
+        },
+        {
+          "along": "Bayou Lane",
+          "to": "Menard Street"
+        },
+        {
+          "along": "Menard Street",
+          "to": "Audubon Avenue"
+        },
+        {
+          "along": "Audubon Avenue",
+          "to": "Madewood Drive"
+        }
+      ],
+      "read from": [
+        "thibodaux-police-route-2026"
+      ],
+      "note": "",
+      "bridgeGapsMetres": 17
+    },
+    "baton-rouge-mid-city": {
+      "town": "Baton Rouge",
+      "bbox": [
+        30.44,
+        -91.18,
+        30.46,
+        -91.13
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "North Boulevard",
+        "cross": "North 19th Street"
+      },
+      "legs": [
+        {
+          "along": "North Boulevard",
+          "to": "North Foster Drive"
+        }
+      ],
+      "read from": [
+        "mid-city-gras-route-2027"
+      ],
+      "note": ""
+    },
+    "gonzales-ascension-mambo": {
+      "town": "Gonzales",
+      "bbox": [
+        30.2,
+        -90.93,
+        30.24,
+        -90.9
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "East Cornerview Street",
+        "cross": "South Irma Avenue"
+      },
+      "legs": [
+        {
+          "along": "East Cornerview Street",
+          "to": "South Burnside Avenue"
+        },
+        {
+          "along": "South Burnside Avenue",
+          "to": "State Route 30"
+        }
+      ],
+      "read from": [
+        "ascension-parish-tourism-krewe-of-ascension-mambo-mar-2027"
+      ],
+      "note": ""
+    },
+    "denham-springs-range": {
+      "town": "Denham Springs",
+      "bbox": [
+        30.46,
+        -90.97,
+        30.51,
+        -90.94
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Range Avenue": [
+          "North Range Avenue",
+          "LA 3002"
+        ]
+      },
+      "start": {
+        "street": "Range Avenue",
+        "cross": "Carrol Street"
+      },
+      "legs": [
+        {
+          "along": "Range Avenue",
+          "to": "Veterans Boulevard"
+        }
+      ],
+      "read from": [
+        "krewe-of-denham-springs-route-2026"
+      ],
+      "note": ""
+    },
+    "lake-charles-event-center": {
+      "town": "Lake Charles",
+      "bbox": [
+        30.22,
+        -93.23,
+        30.24,
+        -93.2
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Mill Street": [
+          "West Mill Street"
+        ]
+      },
+      "start": {
+        "street": "Broad Street",
+        "cross": "Lakeshore Drive"
+      },
+      "legs": [
+        {
+          "along": "Broad Street",
+          "to": "Enterprise Boulevard"
+        },
+        {
+          "along": "Enterprise Boulevard",
+          "to": "Mill Street"
+        },
+        {
+          "along": "Mill Street",
+          "to": "Veterans Memorial Boulevard"
+        }
+      ],
+      "read from": [
+        "visit-lake-charles-46273-2027",
+        "visit-lake-charles-49073-2027"
+      ],
+      "note": ""
+    },
+    "lake-charles-oak-park": {
+      "town": "Lake Charles",
+      "bbox": [
+        30.2,
+        -93.2,
+        30.22,
+        -93.18
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "4th Avenue",
+        "cross": "18th Street"
+      },
+      "legs": [
+        {
+          "along": "4th Avenue",
+          "to": "13th Street"
+        },
+        {
+          "along": "13th Street",
+          "to": "5th Avenue"
+        },
+        {
+          "along": "5th Avenue",
+          "to": "18th Street"
+        },
+        {
+          "along": "18th Street",
+          "to": "4th Avenue"
+        }
+      ],
+      "read from": [
+        "oak-park-elementary-route-2027"
+      ],
+      "note": ""
+    },
+    "pineville-main": {
+      "town": "Pineville",
+      "bbox": [
+        31.31,
+        -92.45,
+        31.34,
+        -92.42
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Main Street",
+        "cross": "Hardtner Street"
+      },
+      "legs": [
+        {
+          "along": "Main Street",
+          "to": "College Boulevard"
+        }
+      ],
+      "read from": [
+        "pineville-night-of-lights-route-2026"
+      ],
+      "note": ""
+    },
+    "grand-isle-oak": {
+      "town": "Grand Isle",
+      "bbox": [
+        29.21,
+        -90.03,
+        29.25,
+        -89.98
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "LA 1",
+        "cross": "Blackberry Lane"
+      },
+      "legs": [
+        {
+          "along": "LA 1",
+          "to": "Oak Lane"
+        },
+        {
+          "along": "Oak Lane",
+          "to": "the end of Oak Lane",
+          "point": [
+            -89.9901263,
+            29.2420563
+          ]
+        }
+      ],
+      "read from": [
+        "grand-isle-2026"
+      ],
+      "note": ""
+    },
+    "foley-downtown": {
+      "town": "Foley",
+      "bbox": [
+        30.399,
+        -87.692,
+        30.409,
+        -87.682
+      ],
+      "year": 2020,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Roosevelt Avenue": [
+          "West Roosevelt Avenue"
+        ],
+        "Alston Street": [
+          "North Alston Street"
+        ],
+        "Oak Street": [
+          "South Oak Street"
+        ]
+      },
+      "start": {
+        "street": "Alston Street",
+        "cross": "Roosevelt Avenue"
+      },
+      "legs": [
+        {
+          "along": "Alston Street",
+          "to": "US 98"
+        },
+        {
+          "along": "US 98",
+          "to": "Oak Street"
+        }
+      ],
+      "read from": [
+        "foley-mardi-gras-route-2020"
+      ],
+      "note": ""
+    },
+    "houma-bayou-gardens": {
+      "town": "Houma",
+      "bbox": [
+        29.594,
+        -90.764,
+        29.639,
+        -90.715
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Park Avenue": [
+          "West Park Avenue"
+        ],
+        "Hollywood Road": [
+          "South Hollywood Road"
+        ]
+      },
+      "start": {
+        "street": "Park Avenue",
+        "cross": "Bayou Gardens Boulevard"
+      },
+      "legs": [
+        {
+          "along": "Park Avenue",
+          "to": "Hollywood Road"
+        },
+        {
+          "along": "Hollywood Road",
+          "to": "Main Street"
+        },
+        {
+          "along": "Main Street",
+          "to": "Barrow Street"
+        }
+      ],
+      "read from": [
+        "krewe-of-hyacinthians-route-2027"
+      ],
+      "note": ""
+    },
+    "houma-southland": {
+      "town": "Houma",
+      "bbox": [
+        29.594,
+        -90.748,
+        29.611,
+        -90.715
+      ],
+      "year": 2025,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "West Park Avenue": [
+          "Park Avenue"
+        ],
+        "Hollywood Road": [
+          "South Hollywood Road"
+        ],
+        "West Main Avenue": [
+          "Main Street"
+        ]
+      },
+      "start": {
+        "street": "Hollywood Road",
+        "cross": "West Park Avenue"
+      },
+      "legs": [
+        {
+          "along": "Hollywood Road",
+          "to": "West Main Avenue"
+        },
+        {
+          "along": "West Main Avenue",
+          "to": "Barrow Street"
+        }
+      ],
+      "read from": [
+        "krewe-of-terreanians-route-2025"
+      ],
+      "note": ""
+    },
+    "luling-sugarhouse": {
+      "town": "Luling",
+      "bbox": [
+        29.918,
+        -90.376,
+        29.938,
+        -90.356
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "LA 18",
+        "cross": "LA 52"
+      },
+      "legs": [
+        {
+          "along": "LA 18",
+          "to": "Sugarhouse Road"
+        },
+        {
+          "along": "Sugarhouse Road",
+          "to": "Angus Drive"
+        },
+        {
+          "along": "Angus Drive",
+          "to": "LA 52"
+        }
+      ],
+      "read from": [
+        "herald-guide-lul-2026"
+      ],
+      "note": ""
+    },
+    "livonia-cooley": {
+      "town": "Livonia",
+      "bbox": [
+        30.551,
+        -91.561,
+        30.572,
+        -91.544
+      ],
+      "year": 2023,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "LA 78",
+        "cross": "US 190"
+      },
+      "legs": [
+        {
+          "along": "LA 78",
+          "to": "Cooley Street"
+        },
+        {
+          "along": "Cooley Street",
+          "to": "Glaser Street"
+        }
+      ],
+      "read from": [
+        "livonia-carnival-association-route-2023"
+      ],
+      "note": ""
+    },
+    "shreveport-sobek": {
+      "town": "Shreveport",
+      "bbox": [
+        32.475,
+        -93.796,
+        32.496,
+        -93.779
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Mertis Street": [
+          "Mertis Avenue"
+        ]
+      },
+      "start": {
+        "street": "Mertis Street",
+        "cross": "Greenwood Road"
+      },
+      "legs": [
+        {
+          "along": "Mertis Street",
+          "to": "Lakeshore Drive"
+        },
+        {
+          "along": "Lakeshore Drive",
+          "to": "Missouri Avenue"
+        }
+      ],
+      "read from": [
+        "sobek-2027"
+      ],
+      "note": ""
+    },
+    "alexandria-krewes": {
+      "town": "Alexandria",
+      "bbox": [
+        31.276,
+        -92.466,
+        31.287,
+        -92.454
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Masonic Drive",
+        "cross": "Texas Avenue"
+      },
+      "legs": [
+        {
+          "along": "Masonic Drive",
+          "to": "Memorial Drive"
+        },
+        {
+          "along": "Memorial Drive",
+          "to": "North Boulevard"
+        }
+      ],
+      "read from": [
+        "alexandria-krewes-route-2027"
+      ],
+      "note": ""
+    },
+    "natchitoches-waguns": {
+      "town": "Natchitoches",
+      "bbox": [
+        31.757,
+        -93.089,
+        31.766,
+        -93.083
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Front Street",
+        "cross": "Washington Street"
+      },
+      "legs": [
+        {
+          "along": "Front Street",
+          "to": "Touline Street"
+        }
+      ],
+      "read from": [
+        "natchitoches-journal-waguns-2026"
+      ],
+      "note": ""
+    },
+    "marksville-moreau": {
+      "town": "Marksville",
+      "bbox": [
+        31.114,
+        -92.074,
+        31.131,
+        -92.059
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Tunica Drive": [
+          "Tunica Drive East"
+        ],
+        "Main Street": [
+          "South Main Street",
+          "North Main Street"
+        ],
+        "Preston Street": [
+          "North Preston Street"
+        ]
+      },
+      "start": {
+        "street": "Acton Road",
+        "cross": "Moreau Street"
+      },
+      "legs": [
+        {
+          "along": "Acton Road",
+          "to": "Tunica Drive"
+        },
+        {
+          "along": "Tunica Drive",
+          "to": "Main Street"
+        },
+        {
+          "along": "Main Street",
+          "to": "East Ogden Street"
+        },
+        {
+          "along": "East Ogden Street",
+          "to": "Preston Street"
+        }
+      ],
+      "read from": [
+        "marksville-mardi-gras-route-2026"
+      ],
+      "note": ""
+    },
+    "baton-rouge-southdowns": {
+      "town": "Baton Rouge",
+      "bbox": [
+        30.402,
+        -91.162,
+        30.421,
+        -91.14
+      ],
+      "year": 2024,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Edinburg Avenue": [
+          "Edinburgh Avenue"
+        ]
+      },
+      "start": {
+        "street": "Whitehaven Street",
+        "cross": "Glasgow Avenue"
+      },
+      "legs": [
+        {
+          "along": "Whitehaven Street",
+          "to": "Lee Drive"
+        },
+        {
+          "along": "Lee Drive",
+          "to": "Hyacinth Avenue"
+        },
+        {
+          "along": "Hyacinth Avenue",
+          "to": "Edinburg Avenue"
+        },
+        {
+          "along": "Edinburg Avenue",
+          "to": "Arrowhead Street"
+        },
+        {
+          "along": "Arrowhead Street",
+          "to": "Stuart Avenue"
+        },
+        {
+          "along": "Stuart Avenue",
+          "to": "Whitehaven Street"
+        },
+        {
+          "along": "Whitehaven Street",
+          "to": "Stephens Avenue"
+        },
+        {
+          "along": "Stephens Avenue",
+          "to": "Hyacinth Avenue"
+        },
+        {
+          "along": "Hyacinth Avenue",
+          "to": "Cherrydale Avenue"
+        },
+        {
+          "along": "Cherrydale Avenue",
+          "to": "Morning Glory Avenue"
+        },
+        {
+          "along": "Morning Glory Avenue",
+          "to": "Cloverdale Avenue"
+        }
+      ],
+      "read from": [
+        "southdowns-route-2024"
+      ],
+      "note": ""
+    },
+    "new-orleans-joan-of-arc": {
+      "town": "New Orleans",
+      "bbox": [
+        29.951,
+        -90.071,
+        29.965,
+        -90.054
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Front Street": [
+          "North Front Boulevard"
+        ],
+        "Ursuline": [
+          "Ursulines Avenue"
+        ]
+      },
+      "start": {
+        "street": "Bienville Street",
+        "cross": "Front Street"
+      },
+      "legs": [
+        {
+          "along": "Bienville Street",
+          "to": "Chartres Street"
+        },
+        {
+          "along": "Chartres Street",
+          "to": "Toulouse Street"
+        },
+        {
+          "along": "Toulouse Street",
+          "to": "Decatur Street"
+        },
+        {
+          "along": "Decatur Street",
+          "to": "North Peters Street",
+          "point": [
+            -90.0611053,
+            29.9586099
+          ]
+        },
+        {
+          "along": "North Peters Street",
+          "to": "Ursuline"
+        },
+        {
+          "along": "Ursuline",
+          "to": "Chartres Street"
+        },
+        {
+          "along": "Chartres Street",
+          "to": "Barracks Street"
+        },
+        {
+          "along": "Barracks Street",
+          "to": "French Market Place"
+        }
+      ],
+      "read from": [
+        "joan-of-arc-2027"
+      ],
+      "note": ""
+    },
+    "plaquemine-belleview": {
+      "town": "Plaquemine",
+      "bbox": [
+        30.26,
+        -91.254,
+        30.286,
+        -91.223
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Belleview Road": [
+          "Belleview Drive"
+        ]
+      },
+      "start": {
+        "street": "Belleview Road",
+        "cross": "LA 1"
+      },
+      "legs": [
+        {
+          "along": "Belleview Road",
+          "to": "Enterprise Boulevard"
+        }
+      ],
+      "read from": [
+        "krewe-of-comogo-route-2027"
+      ],
+      "note": ""
+    },
+    "baton-rouge-downtown": {
+      "town": "Baton Rouge",
+      "bbox": [
+        30.444,
+        -91.193,
+        30.456,
+        -91.178
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": false,
+      "start": {
+        "street": "Main Street",
+        "cross": "North 4th Street"
+      },
+      "legs": [
+        {
+          "along": "Main Street",
+          "to": "North 9th Street"
+        },
+        {
+          "along": "North 9th Street",
+          "to": "Laurel Street"
+        },
+        {
+          "along": "Laurel Street",
+          "to": "North 6th Street"
+        },
+        {
+          "along": "North 6th Street",
+          "to": "Convention Street"
+        }
+      ],
+      "read from": [
+        "wafb-downtown-route-2026"
+      ],
+      "note": ""
+    },
+    "lafayette-childrens": {
+      "town": "Lafayette",
+      "bbox": [
+        30.195,
+        -92.06,
+        30.24,
+        -91.99
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Jefferson Street": [
+          "Rue Jefferson",
+          "Jefferson Boulevard"
+        ],
+        "Chestnut Street": [
+          "North Chestnut Street"
+        ],
+        "West Vermilion Street": [
+          "Rue Vermilion Ouest",
+          "East Vermilion Street",
+          "Rue Vermilion Est"
+        ],
+        "North College Drive": [
+          "North College Road"
+        ]
+      },
+      "joinCornersMetres": 30,
+      "start": {
+        "street": "Lafayette Street",
+        "cross": "West Vermilion Street"
+      },
+      "legs": [
+        {
+          "along": "West Vermilion Street",
+          "to": "Johnston Street"
+        },
+        {
+          "along": "Johnston Street",
+          "to": "North College Drive"
+        },
+        {
+          "along": "North College Drive",
+          "to": "Reinhardt Drive"
+        }
+      ],
+      "read from": [
+        "lafayette-2026",
+        "lafayette-route-map-2026"
+      ],
+      "note": "Read from the City of Lafayette's 2026 map. The map turns north on Reinhardt Drive and ends inside the Cajun Field lots; the end is placed at the corner of North College Road and Reinhardt Drive, the nearest cross street. The Children's Parade starts at Lafayette Street and West Vermilion Street, per the city."
+    },
+    "baton-rouge-mutts": {
+      "town": "Baton Rouge",
+      "bbox": [
+        30.438,
+        -91.196,
+        30.46,
+        -91.172
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "St. Ferdinand Street": [
+          "Saint Ferdinand Street"
+        ],
+        "8th Street": [
+          "North 8th Street"
+        ],
+        "4th Street": [
+          "North 4th Street"
+        ]
+      },
+      "start": {
+        "street": "North Boulevard",
+        "cross": "St. Ferdinand Street"
+      },
+      "legs": [
+        {
+          "along": "North Boulevard",
+          "to": "8th Street"
+        },
+        {
+          "along": "8th Street",
+          "to": "North Boulevard"
+        },
+        {
+          "along": "North Boulevard",
+          "to": "4th Street"
+        }
+      ],
+      "read from": [
+        "mutts-2027",
+        "mutts-parade-map"
+      ],
+      "note": "Read from the organizer's parade map (undated image) and the 2027 page, which says the parade rolls on North Boulevard from a lineup on St. Ferdinand Street. Up one side of North Boulevard, around at 8th Street, back down the other side to 4th Street."
+    },
+    "new-orleans-barkus": {
+      "town": "New Orleans",
+      "bbox": [
+        29.952,
+        -90.076,
+        29.966,
+        -90.059
+      ],
+      "year": 2026,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "St. Ann Street": [
+          "Saint Ann Street"
+        ],
+        "Orleans Avenue": [
+          "Orleans Street"
+        ]
+      },
+      "start": {
+        "street": "St. Ann Street",
+        "cross": "North Rampart Street"
+      },
+      "legs": [
+        {
+          "along": "North Rampart Street",
+          "to": "Dumaine Street"
+        },
+        {
+          "along": "Dumaine Street",
+          "to": "Burgundy Street"
+        },
+        {
+          "along": "Burgundy Street",
+          "to": "St. Ann Street"
+        },
+        {
+          "along": "St. Ann Street",
+          "to": "Dauphine Street"
+        },
+        {
+          "along": "Dauphine Street",
+          "to": "Dumaine Street"
+        },
+        {
+          "along": "Dumaine Street",
+          "to": "Royal Street"
+        },
+        {
+          "along": "Royal Street",
+          "to": "Orleans Avenue"
+        },
+        {
+          "along": "Orleans Avenue",
+          "to": "North Rampart Street"
+        }
+      ],
+      "read from": [
+        "krewe-of-barkus-site-2027",
+        "barkus-route-map-2026"
+      ],
+      "note": "Read from the krewe's route map, a photo dated 01-20-26 on its 2027 parade page, which also says the parade is 15 blocks, stops at Good Friends Bar at Dauphine and St. Ann, and ends inside Armstrong Park through the Basin Street entrance."
+    },
+    "shreveport-highland": {
+      "town": "Shreveport",
+      "bbox": [
+        32.465,
+        -93.756,
+        32.508,
+        -93.725
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Gladstone Street": [
+          "Gladstone Boulevard"
+        ]
+      },
+      "start": {
+        "street": "Gilbert Drive",
+        "cross": "Gregg Avenue"
+      },
+      "legs": [
+        {
+          "along": "Gilbert Drive",
+          "to": "Gladstone Street"
+        },
+        {
+          "along": "Gladstone Street",
+          "to": "Creswell Avenue"
+        },
+        {
+          "along": "Creswell Avenue",
+          "to": "Herndon Street"
+        },
+        {
+          "along": "Herndon Street",
+          "to": "Centenary Boulevard"
+        },
+        {
+          "along": "Centenary Boulevard",
+          "to": "Gladstone Street"
+        },
+        {
+          "along": "Gladstone Street",
+          "to": "Gilbert Drive"
+        }
+      ],
+      "read from": [
+        "highland-2027"
+      ],
+      "note": "Read from the route graphic on the krewe's page, made for the 2020 season. The 2027 page text agrees: the parade starts at Gilbert and Ockley (Gregg Avenue) and ends when the float turns south from Centenary Boulevard and Gladstone Street onto Gilbert Drive. The map's west street is Creswell Avenue."
+    },
+    "larose-versailles": {
+      "town": "Larose",
+      "bbox": [
+        29.53,
+        -90.39,
+        29.59,
+        -90.33
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "East Main Street",
+        "cross": "East 5th Street"
+      },
+      "legs": [
+        {
+          "along": "East Main Street",
+          "to": "ABC Lane"
+        }
+      ],
+      "read from": [
+        "lafourche-tourism-krewe-of-versailles-2027"
+      ],
+      "note": "Read from the route image on the tourism page (undated): from East 5th Street in Larose along Main Street, across the bayou, to Cut Off Elementary on West 5th Street, Cut Off."
+    },
+    "larose-bon-temps": {
+      "town": "Larose",
+      "bbox": [
+        29.5,
+        -90.39,
+        29.59,
+        -90.33
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "West Main Street",
+        "point": [
+          -90.3743,
+          29.5678
+        ]
+      },
+      "legs": [
+        {
+          "along": "West Main Street",
+          "to": "West 79th Street"
+        }
+      ],
+      "read from": [
+        "krewe-du-bon-temps-2027"
+      ],
+      "note": "Read from the route image on the tourism page (undated): from West 15th Street in Larose (the start is the point on West Main Street nearest the end of West 15th Street, which does not touch it in the street data) along West Main Street (LA 1, the west bank of the bayou) to the Cut Off Youth Center at West 79th Street."
+    },
+    "shreveport-centaur-gemini": {
+      "town": "Shreveport",
+      "bbox": [
+        32.455,
+        -93.76,
+        32.515,
+        -93.69
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Clyde Fant Parkway": [
+          "Clyde Fant Memorial Parkway"
+        ],
+        "Shreveport-Barksdale Highway": [
+          "Shreveport Barksdale Highway"
+        ]
+      },
+      "joinCornersMetres": 120,
+      "start": {
+        "street": "Clyde Fant Parkway",
+        "cross": "Lake Street"
+      },
+      "legs": [
+        {
+          "along": "Clyde Fant Parkway",
+          "to": "Shreveport-Barksdale Highway"
+        },
+        {
+          "along": "Shreveport-Barksdale Highway",
+          "to": "East Kings Highway"
+        },
+        {
+          "along": "East Kings Highway",
+          "to": "East Preston Avenue"
+        }
+      ],
+      "read from": [
+        "krewe-of-centaur-route",
+        "shreveport-centaur-gemini-psa-2024"
+      ],
+      "note": "Read from the Krewe of Centaur's parade day page (shown for 2027): south on Clyde Fant Parkway from Lake Street to Shreveport-Barksdale Highway, west to East Kings Highway, south on East Kings Highway, and \"The parade ENDS just before Preston St.\" The end is placed at the corner of East Preston Avenue, the nearest cross street, so the line may run a little past the true end. The city's 2024 notice gives the Krewe of Gemini the same streets and ends \"on East Preston Avenue\". The open data spells the parkway \"Clyde Fant Memorial Parkway\". The parkway and the highway meet at an interchange whose ramps the open data does not name, so the trace joins them with one straight piece of about 340 feet. That is longer than any other join in this file; check it against the map."
+    },
+    "carnegie-carnival-parade": {
+      "town": "Decatur",
+      "bbox": [
+        34.598,
+        -86.995,
+        34.615,
+        -86.972
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Lee Street": [
+          "Lee Street Northeast"
+        ],
+        "2nd Avenue": [
+          "2nd Avenue Northeast",
+          "2nd Avenue Southeast"
+        ],
+        "Grant Street": [
+          "Grant Street Southeast"
+        ]
+      },
+      "start": {
+        "street": "Bank Street",
+        "cross": "Lee Street"
+      },
+      "legs": [
+        {
+          "along": "Lee Street",
+          "to": "2nd Avenue"
+        },
+        {
+          "along": "2nd Avenue",
+          "to": "Grant Street"
+        }
+      ],
+      "read from": [
+        "carnegie-carnival-parade-2027"
+      ],
+      "note": "Read from the organizer's parade page (2027): the route begins on Bank Street at Founder's Park near the Old State Bank, continues on Lee Street to 2nd Avenue and ends at Grant Street. The start is placed at the corner of Bank Street and Lee Street, the nearest cross street to the park, and the line turns south on 2nd Avenue, the street the page ends on, to Grant Street. The open data names the streets with a direction (Lee Street Northeast, 2nd Avenue Northeast and Southeast, Grant Street Southeast). Check the turn onto 2nd Avenue against the map."
+    },
+    "morgan-city-adonis": {
+      "town": "Morgan City",
+      "bbox": [
+        29.68,
+        -91.235,
+        29.725,
+        -91.175
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "2nd Street",
+        "point": [
+          -91.20978,
+          29.69847
+        ]
+      },
+      "legs": [
+        {
+          "along": "2nd Street",
+          "to": "Onstead Street"
+        },
+        {
+          "along": "Onstead Street",
+          "to": "6th Street"
+        },
+        {
+          "along": "6th Street",
+          "to": "Marguerite Street"
+        },
+        {
+          "along": "Marguerite Street",
+          "to": "9th Street"
+        },
+        {
+          "along": "9th Street",
+          "to": "Brashear Avenue"
+        },
+        {
+          "along": "Brashear Avenue",
+          "to": "Victor II Boulevard"
+        },
+        {
+          "along": "Victor II Boulevard",
+          "to": "Myrtle Street"
+        }
+      ],
+      "read from": [
+        "cajun-coast-2027"
+      ],
+      "note": "Cajun Coast's 2027 parade list (the page names every street in order): begins on 2nd Street under the La. 182 bridge, to Onstead Street, down Sixth Street to Marguerite Street, Ninth Street (Hwy. 70), Brashear Avenue onto Victor II Boulevard, ending at the Morgan City Auditorium on Myrtle Street. The start is the point on 2nd Street where the La. 182 bridge crosses over it in the street data. The end is placed where Victor II Boulevard meets Myrtle Street, the nearest cross street to the auditorium."
+    },
+    "morgan-city-galatea": {
+      "town": "Morgan City",
+      "bbox": [
+        29.68,
+        -91.235,
+        29.725,
+        -91.175
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "2nd Street",
+        "point": [
+          -91.20978,
+          29.69847
+        ]
+      },
+      "legs": [
+        {
+          "along": "2nd Street",
+          "to": "Onstead Street"
+        },
+        {
+          "along": "Onstead Street",
+          "to": "6th Street"
+        },
+        {
+          "along": "6th Street",
+          "to": "Marguerite Street"
+        },
+        {
+          "along": "Marguerite Street",
+          "to": "9th Street"
+        },
+        {
+          "along": "9th Street",
+          "to": "Clothilde Street"
+        },
+        {
+          "along": "Clothilde Street",
+          "to": "Victor II Boulevard"
+        },
+        {
+          "along": "Victor II Boulevard",
+          "to": "Myrtle Street"
+        }
+      ],
+      "read from": [
+        "cajun-coast-2027"
+      ],
+      "note": "Cajun Coast's 2027 parade list (the page names every street in order), for the Krewe of Galatea and the Krewe of Hera: begins on 2nd Street under the La. 182 bridge, to Onstead Street, down Sixth Street to Marguerite Street, Ninth Street (Hwy. 70), Clothilde Street onto Victor II Boulevard, ending at the Morgan City Auditorium on Myrtle Street. The start is the point on 2nd Street where the La. 182 bridge crosses over it in the street data (the piece joined to Onstead Street; a second piece of 2nd Street, about half a mile southwest, also passes under La. 182 but does not join it). The end is placed where Victor II Boulevard meets Myrtle Street, the nearest cross street to the auditorium. The Krewe of Nike and the Krewe of Hannibal follow the Galatea parade, per the same list."
+    },
+    "morgan-city-hephaestus": {
+      "town": "Morgan City",
+      "bbox": [
+        29.68,
+        -91.235,
+        29.725,
+        -91.175
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "6th Street",
+        "cross": "Sycamore Street"
+      },
+      "legs": [
+        {
+          "along": "6th Street",
+          "to": "Marguerite Street"
+        },
+        {
+          "along": "Marguerite Street",
+          "to": "9th Street"
+        },
+        {
+          "along": "9th Street",
+          "to": "Clothilde Street"
+        },
+        {
+          "along": "Clothilde Street",
+          "to": "Victor II Boulevard"
+        },
+        {
+          "along": "Victor II Boulevard",
+          "to": "Myrtle Street"
+        }
+      ],
+      "read from": [
+        "cajun-coast-2027"
+      ],
+      "note": "Cajun Coast's 2027 parade list (the page names every street in order): begins at the corner of Sixth and Sycamore Streets and follows Sixth Street to Marguerite Street, Ninth Street (Hwy. 70), Clothilde Street onto Victor II Boulevard, ending at the Morgan City Auditorium on Myrtle Street. The end is placed where Victor II Boulevard meets Myrtle Street, the nearest cross street to the auditorium."
+    },
+    "mandeville-eve": {
+      "town": "Mandeville",
+      "bbox": [
+        30.36,
+        -90.14,
+        30.41,
+        -90.06
+      ],
+      "year": 2025,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Asbury Drive": [
+          "Ashbury Drive"
+        ]
+      },
+      "bridgeGapsMetres": 120,
+      "start": {
+        "street": "Asbury Drive",
+        "cross": "Highway 190"
+      },
+      "legs": [
+        {
+          "along": "Highway 190",
+          "to": "Highway 22"
+        },
+        {
+          "along": "Highway 22",
+          "to": "West Causeway Approach"
+        },
+        {
+          "along": "West Causeway Approach",
+          "to": "Monroe Street"
+        },
+        {
+          "along": "Monroe Street",
+          "to": "East Causeway Approach"
+        },
+        {
+          "along": "East Causeway Approach",
+          "to": "Highway 190"
+        }
+      ],
+      "read from": [
+        "mgno-krewe-of-eve-route-2027"
+      ],
+      "note": "Read from the map linked on the parade's page on MardiGrasNewOrleans.com (a Google My Maps map with a written description and a drawn line); its title says 2025, and the page lists the parade for 2027. The streets come from the description, and the traced line was checked against the drawn one. From Ashbury Drive and Highway 190 (Emerald Road) west on 190, merging with Highway 22, southeast on the West Causeway Approach to North Causeway Boulevard, under North Causeway and back east on the East Causeway Approach to Highway 190. The trace joins the two approaches with Monroe Street, as the drawn line does. The open data spells the first street Asbury Drive."
+    },
+    "bush-recreation-center": {
+      "town": "Bush",
+      "bbox": [
+        30.585,
+        -89.92,
+        30.62,
+        -89.87
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Watts Thomas Road",
+        "point": [
+          -89.8962443,
+          30.6012958
+        ]
+      },
+      "legs": [
+        {
+          "along": "Watts Thomas Road",
+          "to": "Cowart Road"
+        },
+        {
+          "along": "Cowart Road",
+          "to": "Sticker Road"
+        },
+        {
+          "along": "Sticker Road",
+          "to": "LA 41"
+        },
+        {
+          "along": "LA 41",
+          "to": "Watts Thomas Road"
+        },
+        {
+          "along": "Watts Thomas Road",
+          "point": [
+            -89.8962443,
+            30.6012958
+          ]
+        }
+      ],
+      "read from": [
+        "mgno-krewe-of-bush-route-2027"
+      ],
+      "note": "Read from the map linked on the parade's page on MardiGrasNewOrleans.com (a Google My Maps map with a written description and a drawn line); the map is undated and the page lists the parade for 2027. The streets come from the description, and the traced line was checked against the drawn one. South from the St. Tammany Recreation Center on Watts-Thomas Road, left on Cowart Road to Highway 41, left on 41 and left on Watts-Thomas Road back to the center. In the open data Cowart Road turns north as Sticker Road, which meets Highway 41 (LA 41, unnamed there). The center is placed from the map's own mark."
+    },
+    "folsom-magnolia-park": {
+      "town": "Folsom",
+      "bbox": [
+        30.615,
+        -90.2,
+        30.64,
+        -90.18
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "bridgeGapsMetres": 90,
+      "start": {
+        "street": "Olive Street",
+        "point": [
+          -90.1895177,
+          30.6272992
+        ]
+      },
+      "legs": [
+        {
+          "along": "Olive Street",
+          "to": "Cleveland Street"
+        },
+        {
+          "along": "Cleveland Street",
+          "to": "Highway 25"
+        },
+        {
+          "along": "Highway 25",
+          "to": "Jackson Street"
+        },
+        {
+          "along": "Jackson Street",
+          "to": "Olive Street"
+        },
+        {
+          "along": "Olive Street",
+          "point": [
+            -90.1895177,
+            30.6272992
+          ]
+        }
+      ],
+      "read from": [
+        "mgno-krewe-of-folsom-route-2027"
+      ],
+      "note": "Read from the map linked on the parade's page on MardiGrasNewOrleans.com (a Google My Maps map with a written description and a drawn line); the map is undated and the page lists the parade for 2027. The streets come from the description, and the traced line was checked against the drawn one. From Magnolia Park (Olive and Garfield Streets) north on Olive Street, right on Cleveland Street, right on Orange Street (Highway 25) and right on Jackson Street back to the park. Olive and Garfield Streets do not meet in the open data, so the park is placed from the map's own mark. The drawn line on the map is a longer loop than the description (about 1.7 miles); the trace follows the description. Check which is right."
+    },
+    "pearl-river-lions": {
+      "town": "Pearl River",
+      "bbox": [
+        30.355,
+        -89.785,
+        30.39,
+        -89.735
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "aliases": {
+        "Highway 41": [
+          "Watts Road"
+        ]
+      },
+      "start": {
+        "street": "Willis Alley",
+        "point": [
+          -89.747094,
+          30.3762417
+        ]
+      },
+      "legs": [
+        {
+          "along": "Willis Alley",
+          "to": "Highway 3081"
+        },
+        {
+          "along": "Highway 3081",
+          "to": "Highway 41"
+        },
+        {
+          "along": "Highway 41",
+          "to": "Pine Street"
+        }
+      ],
+      "read from": [
+        "mgno-krewe-of-pearl-river-lions-club-route-2027"
+      ],
+      "note": "Read from the map linked on the parade's page on MardiGrasNewOrleans.com (a Google My Maps map with a written description and a drawn line); the map is undated and the page lists the parade for 2027. The streets come from the description, and the traced line was checked against the drawn one. From the Pearl River Town Hall on Willis Alley east, right (south) on Highway 3081, right (west) on Highway 41 to Pine Street, where it ends. The open data names Highway 41 here Watts Road. The text on this page and the drawn line differ in detail; an older text for this parade gave a different start (Oak and Ash Streets) and end (Taylor Street). The trace follows the map's description."
+    },
+    "nomtoc-westbank": {
+      "town": "New Orleans",
+      "bbox": [
+        29.915,
+        -90.075,
+        29.96,
+        -90.005
+      ],
+      "year": 2025,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "joinCornersMetres": 80,
+      "bridgeGapsMetres": 60,
+      "start": {
+        "street": "Holiday Drive",
+        "cross": "Wall Boulevard"
+      },
+      "legs": [
+        {
+          "along": "Holiday Drive",
+          "to": "General Meyer Avenue"
+        },
+        {
+          "along": "General Meyer Avenue",
+          "to": "Newton Street"
+        },
+        {
+          "along": "Newton Street",
+          "to": "L. B. Landry Avenue"
+        },
+        {
+          "along": "L. B. Landry Avenue",
+          "to": "Mardi Gras Boulevard"
+        },
+        {
+          "along": "Mardi Gras Boulevard",
+          "to": "Nunez Street"
+        },
+        {
+          "along": "Nunez Street",
+          "to": "Socrates Street"
+        },
+        {
+          "along": "Socrates Street",
+          "to": "Teche Street"
+        },
+        {
+          "along": "Teche Street",
+          "to": "Newton Street"
+        },
+        {
+          "along": "Newton Street",
+          "to": "General Meyer Avenue"
+        }
+      ],
+      "read from": [
+        "mgno-krewe-of-nomtoc-route-2027"
+      ],
+      "note": "Read from the map linked on the parade's page on MardiGrasNewOrleans.com (a Google My Maps map with a written description and a drawn line); its title says 2025, and the page lists the parade for 2027. The streets come from the description, and the traced line was checked against the drawn one. From Holiday Drive and Wall Boulevard north to General Meyer Avenue, west to L. B. Landry Avenue, south to Mardi Gras Boulevard, west to Nunez Street, north to Socrates Street, left to Teche Street, north to Newton Street and east to General Meyer Avenue and Shirley Drive. The drawn line shows that between General Meyer Avenue and L. B. Landry Avenue the parade runs west on Newton Street, where General Meyer Avenue ends at Behrman Avenue; the trace does the same."
+    },
+    "new-orleans-boheme": {
+      "town": "New Orleans",
+      "bbox": [
+        29.93,
+        -90.085,
+        29.98,
+        -90.04
+      ],
+      "year": 2025,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "bridgeGapsMetres": 60,
+      "start": {
+        "street": "Decatur Street",
+        "cross": "Mandeville Street"
+      },
+      "legs": [
+        {
+          "along": "Decatur Street",
+          "to": "Frenchmen Street"
+        },
+        {
+          "along": "Frenchmen Street",
+          "to": "Royal Street"
+        },
+        {
+          "along": "Royal Street",
+          "to": "Ursulines Avenue"
+        },
+        {
+          "along": "Ursulines Avenue",
+          "to": "North Rampart Street"
+        },
+        {
+          "along": "North Rampart Street",
+          "to": "Toulouse Street"
+        },
+        {
+          "along": "Toulouse Street",
+          "to": "Decatur Street"
+        },
+        {
+          "along": "Decatur Street",
+          "to": "Canal Street"
+        },
+        {
+          "along": "Canal Street",
+          "point": [
+            -90.0654277,
+            29.9504383
+          ]
+        }
+      ],
+      "read from": [
+        "mgno-krewe-boheme-route-2027"
+      ],
+      "note": "Read from the map linked on the parade's page on MardiGrasNewOrleans.com (a Google My Maps map with a written description and a drawn line); its title says 2025. The streets come from the description, and the traced line was checked against the drawn one. Lines up at Mandeville and Decatur Streets, down Decatur Street, right on Frenchmen Street, left on Royal Street for about eight blocks, right on Ursulines Avenue, left on North Rampart Street, left on Toulouse Street, right on Decatur Street, left on Canal Street, and disbands at 6 Canal Street (The Fillmore). The end is placed from the map's finish mark."
+    },
+    "new-orleans-krewe-du-vieux": {
+      "town": "New Orleans",
+      "bbox": [
+        29.93,
+        -90.085,
+        29.98,
+        -90.04
+      ],
+      "year": 2025,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Marigny Street",
+        "cross": "Decatur Street"
+      },
+      "legs": [
+        {
+          "along": "Marigny Street",
+          "to": "Chartres Street"
+        },
+        {
+          "along": "Chartres Street",
+          "to": "Franklin Avenue"
+        },
+        {
+          "along": "Franklin Avenue",
+          "to": "Royal Street"
+        },
+        {
+          "along": "Royal Street",
+          "to": "Frenchmen Street"
+        },
+        {
+          "along": "Frenchmen Street",
+          "to": "Decatur Street"
+        },
+        {
+          "along": "Decatur Street",
+          "to": "Saint Philip Street"
+        },
+        {
+          "along": "Saint Philip Street",
+          "to": "Royal Street"
+        },
+        {
+          "along": "Royal Street",
+          "to": "Toulouse Street"
+        },
+        {
+          "along": "Toulouse Street",
+          "to": "Decatur Street"
+        },
+        {
+          "along": "Decatur Street",
+          "to": "North Peters Street"
+        },
+        {
+          "along": "North Peters Street",
+          "to": "Tchoupitoulas Street"
+        },
+        {
+          "along": "Tchoupitoulas Street",
+          "to": "Andrew Higgins Street"
+        },
+        {
+          "along": "Andrew Higgins Street",
+          "point": [
+            -90.065784,
+            29.9418465
+          ]
+        }
+      ],
+      "read from": [
+        "mgno-krewe-du-vieux-route-2027"
+      ],
+      "note": "Read from the map linked on the parade's page on MardiGrasNewOrleans.com (a Google My Maps map with a written description and a drawn line); its title says 2025; the krewe's own 2027 route picture shows no route line, so this is the earlier route. The streets come from the description, and the traced line was checked against the drawn one. Begins at Decatur and Marigny Streets, up Marigny Street to Chartres Street, Franklin Avenue, Royal Street, Frenchmen Street, Decatur Street through the French Quarter, Saint Philip Street, Royal Street, Toulouse Street, Decatur Street, North Peters Street and Tchoupitoulas Street, ending on Andrew Higgins Street in front of the Sugar Mill. The drawn line starts a few blocks before Decatur and Marigny Streets and comes back up Tchoupitoulas Street after the end; the trace follows the description. The end is placed from the map's finish mark."
+    },
+    "new-orleans-cork": {
+      "town": "New Orleans",
+      "bbox": [
+        29.93,
+        -90.085,
+        29.98,
+        -90.04
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "bridgeGapsMetres": 40,
+      "start": {
+        "street": "Royal Street",
+        "point": [
+          -90.065108,
+          29.957556
+        ]
+      },
+      "legs": [
+        {
+          "along": "Royal Street",
+          "to": "Bienville Street"
+        },
+        {
+          "along": "Bienville Street",
+          "to": "Bourbon Street"
+        },
+        {
+          "along": "Bourbon Street",
+          "to": "Saint Ann Street"
+        },
+        {
+          "along": "Saint Ann Street",
+          "to": "Chartres Street"
+        },
+        {
+          "along": "Chartres Street",
+          "to": "Saint Peter Street"
+        },
+        {
+          "along": "Saint Peter Street",
+          "to": "Royal Street"
+        },
+        {
+          "along": "Royal Street",
+          "to": "Conti Street"
+        },
+        {
+          "along": "Conti Street",
+          "point": [
+            -90.067586,
+            29.956152
+          ]
+        }
+      ],
+      "read from": [
+        "mgno-krewe-of-cork-route-2027"
+      ],
+      "note": "Read from the map linked on the parade's page on MardiGrasNewOrleans.com (a Google My Maps map with a written description and a drawn line); the map is undated and the page lists the parade for 2027. The streets come from the description, and the traced line was checked against the drawn one. Begins on Royal Street between Saint Peter and Toulouse Streets, southwest to Bienville Street, one block northwest to Bourbon Street, northeast to Saint Ann Street, southeast to Chartres Street, southwest to Saint Peter Street, northwest to Royal Street, southwest to Conti Street, and ends on Conti Street between Royal and Bourbon Streets. The start and end are placed from the map's marks."
+    },
+    "new-orleans-krewedelusion": {
+      "town": "New Orleans",
+      "bbox": [
+        29.93,
+        -90.085,
+        29.98,
+        -90.04
+      ],
+      "year": 2025,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Franklin Avenue",
+        "cross": "Royal Street"
+      },
+      "legs": [
+        {
+          "along": "Royal Street",
+          "to": "Frenchmen Street"
+        },
+        {
+          "along": "Frenchmen Street",
+          "to": "Decatur Street"
+        },
+        {
+          "along": "Decatur Street",
+          "to": "Saint Philip Street"
+        },
+        {
+          "along": "Saint Philip Street",
+          "to": "Royal Street"
+        },
+        {
+          "along": "Royal Street",
+          "to": "Toulouse Street"
+        },
+        {
+          "along": "Toulouse Street",
+          "to": "Decatur Street"
+        },
+        {
+          "along": "Decatur Street",
+          "to": "North Peters Street"
+        },
+        {
+          "along": "North Peters Street",
+          "to": "Tchoupitoulas Street"
+        },
+        {
+          "along": "Tchoupitoulas Street",
+          "to": "South Diamond Street"
+        },
+        {
+          "along": "South Diamond Street",
+          "point": [
+            -90.0658457,
+            29.9423152
+          ]
+        }
+      ],
+      "read from": [
+        "mgno-krewedelusion-route-2027"
+      ],
+      "note": "Read from the map linked on the parade's page on MardiGrasNewOrleans.com (a Google My Maps map with a written description and a drawn line); its title says 2025. The streets come from the description, and the traced line was checked against the drawn one. Begins at Franklin Avenue and Royal Street, along Royal Street across Elysian Fields Avenue, left on Frenchmen Street, right on Decatur Street into the French Quarter, right on Saint Philip Street for two blocks, left on Royal Street, left on Toulouse Street, right on Decatur Street, onto North Peters Street and Tchoupitoulas Street, left on South Diamond Street for one block, ending at The Howlin' Wolf for the Bedlam Ball. The end is placed from the map's finish mark."
+    },
+    "new-orleans-tit-rex": {
+      "town": "New Orleans",
+      "bbox": [
+        29.93,
+        -90.085,
+        29.98,
+        -90.04
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "bridgeGapsMetres": 60,
+      "start": {
+        "street": "St Roch Avenue",
+        "point": [
+          -90.052416,
+          29.969909
+        ]
+      },
+      "legs": [
+        {
+          "along": "St Roch Avenue",
+          "to": "Saint Claude Avenue"
+        },
+        {
+          "along": "Saint Claude Avenue",
+          "to": "Music Street"
+        },
+        {
+          "along": "Music Street",
+          "to": "Franklin Avenue"
+        },
+        {
+          "along": "Franklin Avenue",
+          "to": "Royal Street"
+        },
+        {
+          "along": "Royal Street",
+          "to": "Mandeville Street"
+        },
+        {
+          "along": "Mandeville Street",
+          "to": "Burgundy Street"
+        },
+        {
+          "along": "Burgundy Street",
+          "to": "Marigny Street"
+        },
+        {
+          "along": "Marigny Street",
+          "to": "Saint Claude Avenue"
+        },
+        {
+          "along": "Saint Claude Avenue",
+          "point": [
+            -90.055897,
+            29.968798
+          ]
+        }
+      ],
+      "read from": [
+        "mgno-tit-rex-route-2027"
+      ],
+      "note": "Read from the map linked on the parade's page on MardiGrasNewOrleans.com (a Google My Maps map with a written description and a drawn line); the map is undated and the page lists the parade for 2027. The streets come from the description, and the traced line was checked against the drawn one. Starts at the Saint Roch Tavern (1200 St Roch Avenue), down St Roch Avenue to Saint Claude Avenue, left, then left on Music Street, along Franklin Avenue, right on Royal Street, right on Mandeville Street, left on Burgundy Street, right on Marigny Street, left on Saint Claude Avenue and stops at the Allways Lounge. The start and end are placed from the map's marks."
+    },
+    "baton-rouge-spanish-town": {
+      "town": "Baton Rouge",
+      "bbox": [
+        30.443,
+        -91.196,
+        30.458,
+        -91.17
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "Spanish Town Road",
+        "cross": "North 5th Street"
+      },
+      "legs": [
+        {
+          "along": "Spanish Town Road",
+          "to": "North 9th Street"
+        },
+        {
+          "along": "North 9th Street",
+          "to": "North Street"
+        },
+        {
+          "along": "North Street",
+          "to": "North 4th Street"
+        },
+        {
+          "along": "North 4th Street",
+          "to": "Main Street"
+        },
+        {
+          "along": "Main Street",
+          "to": "North 9th Street"
+        },
+        {
+          "along": "North 9th Street",
+          "to": "Laurel Street"
+        },
+        {
+          "along": "Laurel Street",
+          "to": "North 4th Street"
+        },
+        {
+          "along": "North 4th Street",
+          "to": "Florida Street"
+        },
+        {
+          "along": "Florida Street",
+          "to": "North 7th Street"
+        },
+        {
+          "along": "North 7th Street",
+          "to": "Convention Street"
+        },
+        {
+          "along": "Convention Street",
+          "to": "North River Road"
+        },
+        {
+          "along": "North River Road",
+          "point": [
+            -91.19045,
+            30.452
+          ]
+        }
+      ],
+      "read from": [
+        "spanish-town-parade-map-2027"
+      ],
+      "note": "Read from the parade map the Krewe of Spanish Town links from its 2027 page (a schematic picture, drawn once): from START on Spanish Town Road east to 9th Street, south to North Street, west, south to Main Street, east to 9th Street, south to Laurel Street, west, south to Florida Street, east, south to Convention Street, west to River Road, then north on River Road to END. The map labels only 3rd and 9th Streets by number; the others are counted from them, at the same spacing as the numbered streets in the open data: the west turns are on 4th Street, the start is at 5th Street, and the Florida Street turn is at 7th Street. The end, partway along the block of River Road between North and Main Streets, is placed by eye, so check it."
+    },
+    "addis-first-street": {
+      "town": "Addis",
+      "bbox": [
+        30.335,
+        -91.285,
+        30.375,
+        -91.245
+      ],
+      "year": 2027,
+      "review": "unreviewed",
+      "directionKnown": true,
+      "start": {
+        "street": "1st Street",
+        "point": [
+          -91.26028,
+          30.36571
+        ]
+      },
+      "legs": [
+        {
+          "along": "1st Street",
+          "point": [
+            -91.2613,
+            30.3442
+          ]
+        }
+      ],
+      "read from": [
+        "addis-firemans-2027"
+      ],
+      "note": "Read from the Town of Addis's 2027 parade notice and route map: the parade rolls at 1 pm and travels along First Street from north to south, about 1.5 miles; floats line up along 6th Street (the Highway 1 service road), starting at the north end near the RaceTrac. The map's route runs the length of First Street from the RaceTrac end at Highway 1 to its south end near Lawa Road; the end mark sits just south of the Lawa Road label, a little short of where First Street ends, and is placed by the map's scale (the open data names no Lawa Road), so the end is approximate."
     }
   },
   "pending": {}
