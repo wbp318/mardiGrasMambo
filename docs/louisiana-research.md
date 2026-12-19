@@ -293,7 +293,7 @@ About 25 entries have a 2027 date. The Greater Southwest Louisiana Mardi Gras As
 | Lil La Riviere children's parade | Krotz Springs | Fri Jan 29 | 6 pm | none | Parish tourism |
 | Grand Marais Mardi Gras Parade | Jeanerette area, Iberia | Sun Feb 7 | 11 am to 4 pm | none | Parish tourism |
 
-Eunice's festival page gives only "February 5 to 9, 2027" and "lineup coming soon". St. Martinville's Newcomers Club asked the council to hold Feb 7, 2027 for a parade and the council agreed, but that is a tentative reservation from a news report, and the town's 2026 parade was reported cancelled, so it is not a date yet.
+Eunice's festival page gives only "February 5 to 9, 2027" and "lineup coming soon". St. Martinville's Newcomers Club asked the council to hold Feb 7, 2027 for a parade and the council agreed, but that is a tentative reservation from a news report, and the town's 2026 parade was reported canceled, so it is not a date yet.
 
 ### 2026 or older only (2027 Expected)
 
@@ -313,10 +313,10 @@ Eunice's festival page gives only "February 5 to 9, 2027" and "lineup coming soo
 | Siracusaville parade | St. Mary | Tue Feb 17, 2026, 1 pm | Route in words |
 | Franklin Mardi Gras Parade | Franklin, St. Mary | Tue Feb 17, 2026, 1 pm | Route in words |
 | Krewe of Hephaestus | Morgan City | Tue Feb 17, 2026, 2 pm | Sixth and Sycamore to the Auditorium |
-| Mamou Courir | Mamou, Evangeline | 2026 | The north side events were cancelled in 2026 only per a snippet |
+| Mamou Courir | Mamou, Evangeline | 2026 | The north side events were canceled in 2026 only per a snippet |
 | Krewe Chic-a-la-Pie | Kaplan, Vermilion | Mardi Gras Day pattern | No 2026 or 2027 page |
 
-Not added, nothing readable: Broussard, Breaux Bridge, Abbeville, Gueydan, Washington, Sunset, Ville Platte, Jeanerette's Krewe of Ezana and Loreauville's parade (both reported cancelled), and Lake Fausse Pointe. Lafayette Travel's own page contradicts itself on years, so it is not used.
+Not added, nothing readable: Broussard, Breaux Bridge, Abbeville, Gueydan, Washington, Sunset, Ville Platte, Jeanerette's Krewe of Ezana and Loreauville's parade (both reported canceled), and Lake Fausse Pointe. Lafayette Travel's own page contradicts itself on years, so it is not used.
 
 ## What went into the data
 
