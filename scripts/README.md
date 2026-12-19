@@ -89,6 +89,7 @@ Each runs locally too. The root `README.md` says what each check covers.
 | `ci/equivalence.mjs` | The before-and-after comparison: snapshots every computed date, label, screen, calendar file and backend answer of a tree, and compares two snapshots. `check-fixtures` runs it on a small model in `tests/fixtures/equivalence/` in the code check. |
 | `ci/budget.mjs` | What a phone saves to work offline, gzipped, against the budget (and against `BASE_DIST`). Build first. |
 | `ci/phone.mjs` | The built site in headless Chrome: slow 4G, four devices, then the server switched off. Build first. Screenshots in `ci-out/`. |
+| `ci/persona.mjs` | The built site in headless Chrome as an older person, a child and someone who has had a few would meet it: text size, target size and spacing, line height, long sentences, 7:1 contrast in dark mode, and taps to a parade, Today, Where I parked and bingo. Advice, not a gate: `--strict` exits 1 on any finding. Build first. Report in `ci-out/report-persona.md`. |
 | `ci/live.mjs` | Sightings and parking on a parade page in headless Chrome, on a faked parade day against the fake backend: backend down, no signal, fading, and the map when the build has it. Build first. |
 | `ci/record.mjs` | The public record: the address on each commit, and what issues and comments hold. |
 | `ci/pr-comment.mjs` | Gathers every report into one pull request comment, edited in place; run by `ci-comment.yml` after CI, so forks get it too. Long tables stay on the run's summary page. |
