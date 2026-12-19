@@ -19,9 +19,9 @@
       },
       "usualTime": "13:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet."
+        "status": "text",
+        "group": "shreveport-sobek",
+        "note": ""
       },
       "follows": null,
       "retired": null,
@@ -33,7 +33,7 @@
               "time": "13:00",
               "evidence": "confirmed",
               "sources": ["sobek-2027", "visit-sb-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -57,9 +57,9 @@
       },
       "usualTime": null,
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "In 2026 it began at Milam and Common Streets, went east, north on Edwards Street, west on Texas Street and ended at Douglas Street."
+        "status": "text",
+        "group": "shreveport-harambee",
+        "note": ""
       },
       "follows": null,
       "retired": null,
@@ -71,7 +71,7 @@
               "time": null,
               "evidence": "reported",
               "sources": ["visit-sb-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -95,9 +95,9 @@
       },
       "usualTime": "15:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "Per a city and krewe agreement for 2025 to 2027, starts at Lake Street on Clyde Fant Parkway and ends on East Kings Highway by the Duck Pond."
+        "status": "text",
+        "group": "shreveport-centaur-gemini",
+        "note": "The krewe's parade day page (shown for 2027). The end is placed at East Preston Avenue, the nearest cross street to \"just before Preston St.\""
       },
       "follows": null,
       "retired": null,
@@ -109,7 +109,7 @@
               "time": "15:00",
               "evidence": "confirmed",
               "sources": ["centaur-2027", "visit-sb-2027", "keel-contract-2024"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -147,7 +147,7 @@
               "time": null,
               "evidence": "reported",
               "sources": ["visit-sb-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -171,9 +171,9 @@
       },
       "usualTime": "15:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "Per a city and krewe agreement for 2025 to 2027, starts at Lake Street on Clyde Fant Parkway and ends on East Kings Highway by the Duck Pond."
+        "status": "text",
+        "group": "shreveport-centaur-gemini",
+        "note": "The city's 2024 notice gives Gemini these streets. No 2025 to 2027 notice for Gemini has been read, so check the krewe's page for 2027."
       },
       "follows": null,
       "retired": null,
@@ -185,7 +185,7 @@
               "time": "15:00",
               "evidence": "confirmed",
               "sources": ["gemini-2027", "visit-sb-2027", "keel-contract-2024"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -209,9 +209,9 @@
       },
       "usualTime": "14:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "In the Highland Historic District. The route is closed from 11 am on parade day (organizer's page). No route in words yet."
+        "status": "text",
+        "group": "shreveport-highland",
+        "note": "The krewe's route graphic is from the 2020 season; the 2027 page agrees on the start and the end."
       },
       "follows": null,
       "retired": null,
@@ -223,7 +223,7 @@
               "time": "14:00",
               "evidence": "confirmed",
               "sources": ["highland-2027", "visit-sb-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -261,7 +261,7 @@
               "time": "17:00",
               "evidence": "confirmed",
               "sources": ["alexandria-mardi-gras-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -299,7 +299,7 @@
               "time": "10:00",
               "evidence": "confirmed",
               "sources": ["alexandria-mardi-gras-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -323,8 +323,8 @@
       },
       "usualTime": "14:00",
       "route": {
-        "status": "none",
-        "group": null,
+        "status": "text",
+        "group": "alexandria-krewes",
         "note": "Texas Avenue, Masonic, Memorial, North Boulevard, to Sam's Club."
       },
       "follows": null,
@@ -337,7 +337,7 @@
               "time": "14:00",
               "evidence": "confirmed",
               "sources": ["alexandria-mardi-gras-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -375,7 +375,7 @@
               "time": "14:00",
               "evidence": "confirmed",
               "sources": ["minden-main-street-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -412,8 +412,8 @@
               "date": "2027-01-30",
               "time": "18:00",
               "evidence": "confirmed",
-              "sources": ["janus-2027", "monroe-west-monroe-2027"],
-              "checked": "2026-12-14"
+              "sources": ["janus-2027", "monroe-west-monroe-2027", "janus-parade-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -475,9 +475,9 @@
       },
       "usualTime": "19:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "Along Main Street to the split at Donahue Ferry Road and Military Highway (2026)."
+        "status": "text",
+        "group": "pineville-main",
+        "note": "The published route ends at the entrance to Louisiana Christian University. The line ends at the nearest cross street, Main Street at College Boulevard."
       },
       "follows": null,
       "retired": null,
@@ -530,6 +530,17 @@
               "checked": "2026-12-14"
             }
           ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-06",
+              "time": "18:00",
+              "evidence": "confirmed",
+              "sources": ["dionysos-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
         }
       }
     },
@@ -551,8 +562,8 @@
       },
       "usualTime": "15:00",
       "route": {
-        "status": "none",
-        "group": null,
+        "status": "text",
+        "group": "natchitoches-waguns",
         "note": "Starts at the Bank of Montgomery on Washington Street, south on Front Street to Touline Street (2026)."
       },
       "follows": null,
@@ -589,8 +600,8 @@
       },
       "usualTime": "13:00",
       "route": {
-        "status": "none",
-        "group": null,
+        "status": "text",
+        "group": "marksville-moreau",
         "note": "Starts near the Avoyelles Community Health Center, goes along Moreau Street, Acton Road, Tunica Drive, Main Street and East Ogden Street (2026)."
       },
       "follows": null,
@@ -604,6 +615,360 @@
               "evidence": "reported",
               "sources": ["avoyelles-today-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-31",
+              "time": "13:00",
+              "evidence": "reported",
+              "sources": ["travel-avoyelles-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "springhill-main-street",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Springhill Main Street Mardi Gras Parade",
+      "region": "la-north",
+      "place": "Springhill",
+      "counties": ["Webster"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -18
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2026": {
+          "runs": [
+            {
+              "date": "2026-01-30",
+              "time": null,
+              "evidence": "reported",
+              "sources": ["springhill-main-street-2026"],
+              "checked": "2026-12-16"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "krewe-de-riviere",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Krewe de Rivière parade",
+      "region": "la-north",
+      "place": "West Monroe and Monroe",
+      "counties": ["Ouachita"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -10
+      },
+      "usualTime": "15:00",
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-30",
+              "time": "15:00",
+              "evidence": "confirmed",
+              "sources": ["krewe-de-riviere-2027", "krewe-de-riviere-site-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "krewe-of-the-9",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Krewe of the 9 parade",
+      "region": "la-north",
+      "place": "Natchitoches",
+      "counties": ["Natchitoches"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": 4
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2026": {
+          "runs": [
+            {
+              "date": "2026-02-21",
+              "time": null,
+              "evidence": "reported",
+              "sources": ["krewe-of-the-9-2026"],
+              "checked": "2026-12-16",
+              "note": "The parade was postponed to February 21."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "leesville-mardi-gras",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Leesville Mardi Gras Parade",
+      "region": "la-north",
+      "place": "Leesville",
+      "counties": ["Vernon"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -3
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2026": {
+          "runs": [
+            {
+              "date": "2026-02-14",
+              "time": null,
+              "evidence": "reported",
+              "sources": ["leesville-mardi-gras-2026"],
+              "checked": "2026-12-17"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "krewe-of-darbonne",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Krewe of D’Arbonne parade",
+      "region": "la-north",
+      "place": "Farmerville",
+      "counties": ["Union"],
+      "organiser": null,
+      "tags": ["night"],
+      "slot": {
+        "type": "offset",
+        "days": -3
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2026": {
+          "runs": [
+            {
+              "date": "2026-02-14",
+              "time": null,
+              "evidence": "reported",
+              "sources": ["krewe-of-darbonne-2026"],
+              "checked": "2026-12-17"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "many-mardi-gras",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Many Mardi Gras Parade",
+      "region": "la-north",
+      "place": "Many",
+      "counties": ["Sabine"],
+      "organiser": null,
+      "tags": ["night"],
+      "slot": {
+        "type": "offset",
+        "days": -31
+      },
+      "usualTime": "18:00",
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-09",
+              "time": "18:00",
+              "evidence": "reported",
+              "sources": ["many-mardi-gras-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "krewe-of-aquarius-logansport",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Krewe of Aquarius parade",
+      "region": "la-north",
+      "place": "Logansport",
+      "counties": ["DeSoto"],
+      "organiser": null,
+      "tags": ["night"],
+      "slot": {
+        "type": "offset",
+        "days": 4
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2026": {
+          "runs": [
+            {
+              "date": "2026-02-21",
+              "time": null,
+              "evidence": "reported",
+              "sources": ["krewe-of-the-9-2026"],
+              "checked": "2026-12-17"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "coushatta-mardi-gras",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Town of Coushatta Mardi Gras Parade",
+      "region": "la-north",
+      "place": "Coushatta",
+      "counties": ["Red River"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -2
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2026": {
+          "runs": [
+            {
+              "date": "2026-02-15",
+              "time": null,
+              "evidence": "reported",
+              "sources": ["krewe-of-the-9-2026"],
+              "checked": "2026-12-17"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "krewe-of-kingfish",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Krewe of Kingfish Mardi Gras Parade",
+      "region": "la-north",
+      "place": "Winnfield",
+      "counties": ["Winn"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -10
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2025": {
+          "runs": [
+            {
+              "date": "2025-02-22",
+              "time": null,
+              "evidence": "reported",
+              "sources": ["krewe-of-kingfish-2025"],
+              "checked": "2026-12-17"
             }
           ]
         }

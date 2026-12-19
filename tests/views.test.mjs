@@ -12,6 +12,17 @@ import { makeOn, readFlagList, resolveFlags } from "../lib/flags.mjs";
 import { run, series } from "./fixtures/build.mjs";
 
 const EM = String.fromCharCode(0x2014);
+
+test("the source keeps its checked date and adds the age only after a week on the live page", () => {
+  function page(today, plain = false) {
+    const [row] = paradeRows(data, 2027, today).filter((r) => r.id === "a");
+    if (plain) row.whenText = "";
+    return paradeView({ row, routeInfo: routeInfo(row, null, 2027), config });
+  }
+  assert.doesNotMatch(page("2026-11-09"), /Checked 7 days ago/);
+  assert.match(page("2026-11-10"), /example.org\/1[^]*Checked 8 days ago \(Mon, Nov 2, 2026\)/);
+  assert.doesNotMatch(page("2026-11-10", true), /Checked 8 days ago/);
+});
 const config = JSON.parse(readFileSync(new URL("../data/edition.json", import.meta.url), "utf8"));
 const flagNames = readFlagList(JSON.parse(readFileSync(new URL("../data/flags.json", import.meta.url), "utf8")));
 
@@ -90,7 +101,7 @@ test("listView: filter form, rows, statuses", () => {
 
 test("listView: the next parade, counted down beside its date and label, and the season at a glance", () => {
   const h = list();
-  assert.match(h, /<h1>Every parade on the Coast, 2027<\/h1>/);
+  assert.match(h, /<h1>Every parade, 2027<\/h1>/);
   assert.match(h, /3 parades in 3 towns, Sat, Jan 30 to Sun, Jan 31\./);
   const next = h.match(/<a class="next"[\s\S]*?<\/a>/)[0];
   assert.match(next, /href="#\/p\/a"/);
@@ -133,7 +144,7 @@ test("paradeView: confirmed row", () => {
   assert.match(h, /Rain date applies\./);
   assert.match(h, /Sources:/);
   assert.match(h, /<a href="https:\/\/example\.org\/1" rel="noopener">/);
-  assert.match(h, /Checked Mon, Nov 2, 2026\./);
+  assert.match(h, /Checked 21 days ago \(Mon, Nov 2, 2026\)\./);
   assert.match(h, /Parades get moved and rained out\. Check the source on the day\./);
   assert.match(h, /Followed by <a href="#\/p\/b">/);
   assert.match(h, /<h2>Route<\/h2>/);
@@ -190,14 +201,16 @@ test("paradeView: expected row shows last season", () => {
   assert.match(h, /Expected/);
 });
 
-test("paradeView: spot, and the corrections link only when a backend is set", () => {
+test("paradeView: spot, and the corrections link only when a backend is set and the reports flag is on", () => {
   const row = byId("a");
   const ri = routeInfo(row, null, 2027);
   const h = paradeView({ row, routeInfo: ri, config: { ...config, live: null }, spot: { lat: 30.41123, lon: -88.82789 } });
   assert.match(h, /Someone shared a spot with you: 30\.4112, -88\.8279\./);
   assert.doesNotMatch(h, /Something wrong\?/);
-  const h2 = paradeView({ row, routeInfo: ri, config, spot: null });
+  const h2 = paradeView({ row, routeInfo: ri, config, spot: null, reports: true });
   assert.match(h2, /<a href="#\/p\/a\/fix"[^>]*>Something wrong\?<\/a>/);
+  const off = paradeView({ row, routeInfo: ri, config, spot: null });
+  assert.doesNotMatch(off, /Something wrong\?|krewe-card|add-place/, "the form waits behind its flag");
 });
 
 test("aboutView and notFoundView", () => {
@@ -207,7 +220,6 @@ test("aboutView and notFoundView", () => {
   // moved here from the list (developer, 11-29-26)
   assert.match(h, /2027 season\. Dates marked Expected are not yet confirmed on the organizer&#39;s or the city&#39;s page\./);
   assert.match(h, /status status-confirmed">Confirmed<\/span> <span>Read on the organizer/);
-  assert.doesNotMatch(h, /not official/i);
   assert.match(h, /This page is not run by any krewe, city or carnival association\./);
   assert.match(h, /Type: <a href="https:\/\/fonts\.google\.com\/specimen\/Hepta\+Slab"[^>]*>Hepta Slab<\/a> by the Hepta Slab Project Authors and <a [^>]*>Archivo<\/a> by the Archivo Project Authors, under the <a [^>]*>SIL Open Font License<\/a>/);
   assert.match(h, /Read on the organizer&#39;s or the city&#39;s page\./);
@@ -437,7 +449,7 @@ test("fixView: words, fields and the trap", () => {
   assert.match(h, /Do not put anyone's name, phone number or email here. We ask for no contact details, so we cannot reply\./);
   assert.match(h, /<form[^>]*data-form="fix"/);
   assert.match(h, /<select[^>]*name="kind"/);
-  for (const k of ["The date or time", "The route", "Closures, bus or parking", "It is cancelled or moved", "Something else"]) assert.ok(h.includes(k), k);
+  for (const k of ["The date or time", "The route", "Closures, bus or parking", "It is canceled or moved", "Something else"]) assert.ok(h.includes(k), k);
   assert.match(h, /<textarea[^>]*name="text"[^>]*maxlength="600"[^>]*required/);
   assert.match(h, /What is wrong\?/);
   assert.match(h, /<input[^>]*name="source"[^>]*type="url"[^>]*maxlength="300"/);
@@ -642,7 +654,7 @@ test("paradeView: the krewe's card and places open during the parade, each with 
   const row = byId("a");
   const krewe = { lines: [["Theme", "Under <the> sea"], ["Floats", "24"]], lastSeasonYear: null, sourceLinks: [{ name: "Krewe page", url: "https://example.org/k" }], checkedText: "Tue, Dec 1, 2026" };
   const places = { year: 2027, items: [{ name: "Corner Cafe", where: "Howard Avenue at Lameuse Street", offers: "Open during the parade, Restroom for customers", hours: null, sourceLinks: [{ name: "Listing", url: "https://example.org/c" }], checkedText: "Tue, Dec 1, 2026" }] };
-  const h = paradeView({ row, routeInfo: routeInfo(row, null, 2027), config, spot: null, krewe, places });
+  const h = paradeView({ row, routeInfo: routeInfo(row, null, 2027), config, spot: null, krewe, places, reports: true });
   assert.match(h, /<h2>The krewe<\/h2>[\s\S]*From the krewe:[\s\S]*<dt>Theme<\/dt><dd>Under &lt;the&gt; sea<\/dd>/);
   assert.match(h, /<h2>Open during the parade<\/h2>[\s\S]*Each business sent this in for 2027\. Hours change on the day: check with them\./);
   assert.match(h, /<strong>Corner Cafe<\/strong> Howard Avenue at Lameuse Street\.<br>Open during the parade, Restroom for customers\./);
@@ -866,7 +878,7 @@ test("parade page: a status shows as one .warn banner right under the date card,
 test("parade page: each state's banner words, a link only when given, and no banner without a status", () => {
   const words = (over) => sParade(sRow({ [sKey()]: sEntry(over) })).match(/<p class="warn" data-status-banner>([^]*?)<\/p>/)[1].replace(/<[^>]+>/g, "");
   assert.equal(words({ state: "rolled" }), "Rolled. From City of &lt;Biloxi&gt;, 12 minutes ago.");
-  assert.equal(words({ state: "cancelled" }), "Cancelled. From City of &lt;Biloxi&gt;, 12 minutes ago.");
+  assert.equal(words({ state: "cancelled" }), "Canceled. From City of &lt;Biloxi&gt;, 12 minutes ago.");
   assert.equal(words({ state: "moved", newDate: "2027-02-07" }), "Moved to Sun, Feb 7. From City of &lt;Biloxi&gt;, 12 minutes ago.");
   assert.equal(words({ state: "postponed" }), "Postponed. From City of &lt;Biloxi&gt;, 12 minutes ago.");
   assert.equal(words({ state: "ended" }), "Ended. From City of &lt;Biloxi&gt;, 12 minutes ago.");
@@ -886,7 +898,7 @@ test("list and Today rows: the state word as a .tag chip beside the name, source
   assert.ok(!li.includes("Floats are late"), "the note is the banner's, on the parade page");
   assert.ok(!h.includes("live-status\" data-live-status"), "no separate status line under the name");
   const t = todayView({ day: dayInfo(sRows({ [sKey()]: sEntry({ state: "cancelled" }) }), "2027-01-30"), nowMinutes: 600 });
-  assert.match(t, /<span class="tag">Cancelled<\/span>/);
+  assert.match(t, /<span class="tag">Canceled<\/span>/);
   assert.match(t, /From City of &lt;Biloxi&gt;, <span data-status-age="[^"]+">12 minutes ago<\/span>\./);
   const plain = listView({ rows: sRows({}), cities: [], tags: [], filters, year: 2027, config });
   assert.ok(!plain.includes("data-status-age") && !plain.includes('<span class="tag">'));

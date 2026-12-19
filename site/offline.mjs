@@ -258,7 +258,7 @@ async function keepStorage() {
 export function invitation() {
   if (!ui) return { detail: null, line: null };
   const now = {
-    platform: state.platform, saveCount: state.saved.filter((id) => id !== "admin").length, saving: state.saving.length > 0,
+    platform: state.platform, saveCount: state.saved.filter((id) => id !== "admin" && !id.startsWith("feature:")).length, saving: state.saving.length > 0,
     now: Date.now(), hasPrompt: Boolean(state.installEvent),
   };
   return { detail: inviteFor({ ...now, store: readStore() }), line: state.inviteLine ? inviteFor({ ...now, store: {} }) : null };
@@ -303,11 +303,11 @@ export async function installApp() {
 
 // `explicit` is false for a save the page makes by itself (the admin code): it is not the person's
 // first save.
-export function savePacks(ids, { explicit = true } = {}) {
+export function savePacks(ids, { explicit = true, reason } = {}) {
   if (ids.length === 0) return Promise.resolve(null);
   state.saving = [...new Set([...state.saving, ...ids])];
   changed("saving");
-  return ask({ type: "save-pack", packs: ids }, SAVE_WAIT_MS).then((reply) => {
+  return ask({ type: "save-pack", packs: ids, reason }, SAVE_WAIT_MS).then((reply) => {
     // A failed pack names only itself: the rest of this ask is no longer being saved either.
     state.saving = state.saving.filter((id) => !ids.includes(id));
     if (state.progress && ids.includes(state.progress.pack)) state.progress = null;
@@ -368,7 +368,7 @@ export function checkSaved() {
   check(["core", ...state.saved]);
 }
 
-// The ready check for a page that needs these packs (build.needs for a series, without core).
+// The ready check for a page that needs these packs (seriesNeeds, without core).
 // Null when the build has no packs: there is nothing to check against.
 export function readyFor(need, extra = {}) {
   if (!build?.packs) return null;
@@ -377,10 +377,11 @@ export function readyFor(need, extra = {}) {
 }
 
 // The same for a day's parades together.
-export function readyForDay(rows, extra = {}) {
+// `needs` is each series' packs by series id (seriesNeeds).
+export function readyForDay(rows, needs, extra = {}) {
   if (!build?.packs) return null;
-  check([...new Set(["core", ...rows.flatMap((r) => build.needs?.[r.id] ?? [])])]);
-  return dayReadiness(rows, { ...inputs(), needs: build.needs ?? {}, ...extra });
+  check([...new Set(["core", ...rows.flatMap((r) => needs?.[r.id] ?? [])])]);
+  return dayReadiness(rows, { ...inputs(), needs: needs ?? {}, ...extra });
 }
 
 // Asked on resume, every 15 minutes and at midnight. A newer build.json starts the browser's own

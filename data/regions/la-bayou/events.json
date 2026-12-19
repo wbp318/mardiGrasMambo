@@ -19,9 +19,9 @@
       },
       "usualTime": "18:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route in words. The source page shows a picture only."
+        "status": "text",
+        "group": "houma-bayou-gardens",
+        "note": "West Houma route. Explore Houma's 2024 route map shows the same streets."
       },
       "follows": null,
       "retired": null,
@@ -33,7 +33,7 @@
               "time": "18:00",
               "evidence": "reported",
               "sources": ["explore-houma-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -71,7 +71,7 @@
               "time": "12:00",
               "evidence": "reported",
               "sources": ["explore-houma-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -95,9 +95,9 @@
       },
       "usualTime": "18:30",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route in words. The source page shows a picture only."
+        "status": "text",
+        "group": "houma-bayou-gardens",
+        "note": "West Houma route. Explore Houma's 2024 route map shows the same streets."
       },
       "follows": null,
       "retired": null,
@@ -109,7 +109,7 @@
               "time": "18:30",
               "evidence": "reported",
               "sources": ["explore-houma-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -133,9 +133,9 @@
       },
       "usualTime": "12:30",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route in words. The source page shows a picture only."
+        "status": "text",
+        "group": "houma-bayou-gardens",
+        "note": ""
       },
       "follows": null,
       "retired": null,
@@ -147,7 +147,7 @@
               "time": "12:30",
               "evidence": "reported",
               "sources": ["explore-houma-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -171,9 +171,9 @@
       },
       "usualTime": null,
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route in words. The source page shows a picture only."
+        "status": "text",
+        "group": "houma-bayou-gardens",
+        "note": "West Houma route. Explore Houma's 2024 route map shows the same streets."
       },
       "follows": "krewe-of-hyacinthians",
       "retired": null,
@@ -185,7 +185,7 @@
               "time": null,
               "evidence": "reported",
               "sources": ["explore-houma-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -209,9 +209,9 @@
       },
       "usualTime": "18:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route in words. The source page shows a picture only."
+        "status": "text",
+        "group": "houma-bayou-gardens",
+        "note": "West Houma route. Explore Houma's 2024 route map shows the same streets."
       },
       "follows": null,
       "retired": null,
@@ -223,7 +223,7 @@
               "time": "18:00",
               "evidence": "reported",
               "sources": ["explore-houma-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -261,7 +261,7 @@
               "time": "18:30",
               "evidence": "reported",
               "sources": ["explore-houma-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -285,9 +285,9 @@
       },
       "usualTime": "12:30",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route in words. The source page shows a picture only."
+        "status": "text",
+        "group": "houma-southland",
+        "note": ""
       },
       "follows": null,
       "retired": null,
@@ -299,7 +299,7 @@
               "time": "12:30",
               "evidence": "reported",
               "sources": ["explore-houma-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -337,7 +337,7 @@
               "time": "14:00",
               "evidence": "reported",
               "sources": ["explore-houma-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -361,9 +361,9 @@
       },
       "usualTime": "18:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route in words. The source page shows a picture only."
+        "status": "text",
+        "group": "houma-bayou-gardens",
+        "note": "West Houma route. Explore Houma's 2024 route map shows the same streets."
       },
       "follows": null,
       "retired": null,
@@ -375,7 +375,7 @@
               "time": "18:00",
               "evidence": "reported",
               "sources": ["explore-houma-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -399,9 +399,9 @@
       },
       "usualTime": "13:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route in words. The source page shows a picture only."
+        "status": "text",
+        "group": "houma-bayou-gardens",
+        "note": "West Houma route. Explore Houma's 2024 route map shows the same streets."
       },
       "follows": null,
       "retired": null,
@@ -413,7 +413,7 @@
               "time": "13:00",
               "evidence": "reported",
               "sources": ["explore-houma-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -437,9 +437,9 @@
       },
       "usualTime": null,
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route in words. The source page shows a picture only."
+        "status": "text",
+        "group": "houma-bayou-gardens",
+        "note": "West Houma route. Explore Houma's 2024 route map shows the same streets."
       },
       "follows": "krewe-of-houmas",
       "retired": null,
@@ -451,7 +451,7 @@
               "time": null,
               "evidence": "reported",
               "sources": ["explore-houma-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -489,7 +489,7 @@
               "time": "16:30",
               "evidence": "reported",
               "sources": ["explore-houma-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -513,9 +513,9 @@
       },
       "usualTime": "12:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet."
+        "status": "text",
+        "group": "larose-versailles",
+        "note": ""
       },
       "follows": null,
       "retired": null,
@@ -528,6 +528,17 @@
               "evidence": "reported",
               "sources": ["225-bayou-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-30",
+              "time": "12:00",
+              "evidence": "reported",
+              "sources": ["lafourche-tourism-krewe-of-versailles-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -551,9 +562,9 @@
       },
       "usualTime": "12:30",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet."
+        "status": "text",
+        "group": "thibodaux-stadium",
+        "note": "The line follows East 5th Street between Menard Street and Canal Boulevard. It ends at Audubon Avenue and Madewood Drive, the nearest cross street to the stadium."
       },
       "follows": null,
       "retired": null,
@@ -566,6 +577,17 @@
               "evidence": "reported",
               "sources": ["225-bayou-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-31",
+              "time": "12:30",
+              "evidence": "reported",
+              "sources": ["lafourche-tourism-krewe-of-shaka-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -606,6 +628,17 @@
               "checked": "2026-12-14"
             }
           ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-31",
+              "time": "13:00",
+              "evidence": "reported",
+              "sources": ["krewe-des-couyons-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
         }
       }
     },
@@ -642,6 +675,17 @@
               "evidence": "reported",
               "sources": ["225-bayou-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-05",
+              "time": "19:00",
+              "evidence": "reported",
+              "sources": ["krewe-of-athena-golden-meadow-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -682,6 +726,19 @@
               "checked": "2026-12-14"
             }
           ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-06",
+              "time": null,
+              "evidence": "reported",
+              "state": "cancelled",
+              "sources": ["lafourche-gazette-apollo-2027"],
+              "checked": "2026-12-16",
+              "note": "The Lockport Town Council voted against the 2027 parade."
+            }
+          ]
         }
       }
     },
@@ -703,9 +760,9 @@
       },
       "usualTime": "18:30",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet."
+        "status": "text",
+        "group": "larose-bon-temps",
+        "note": ""
       },
       "follows": null,
       "retired": null,
@@ -718,6 +775,17 @@
               "evidence": "reported",
               "sources": ["225-bayou-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-06",
+              "time": "18:30",
+              "evidence": "reported",
+              "sources": ["krewe-du-bon-temps-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -741,9 +809,9 @@
       },
       "usualTime": "12:30",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet."
+        "status": "text",
+        "group": "thibodaux-stadium",
+        "note": "The line follows East 5th Street between Menard Street and Canal Boulevard. It ends at Audubon Avenue and Madewood Drive, the nearest cross street to the stadium."
       },
       "follows": null,
       "retired": null,
@@ -779,9 +847,9 @@
       },
       "usualTime": "14:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet."
+        "status": "text",
+        "group": "thibodaux-stadium",
+        "note": "The line follows East 5th Street between Menard Street and Canal Boulevard. It ends at Audubon Avenue and Madewood Drive, the nearest cross street to the stadium."
       },
       "follows": null,
       "retired": null,
@@ -794,6 +862,17 @@
               "evidence": "reported",
               "sources": ["225-bayou-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-07",
+              "time": "14:00",
+              "evidence": "reported",
+              "sources": ["lafourche-tourism-krewe-of-chronos-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -832,6 +911,17 @@
               "evidence": "reported",
               "sources": ["225-bayou-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-07",
+              "time": "18:00",
+              "evidence": "reported",
+              "sources": ["krewe-of-nereids-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -948,6 +1038,18 @@
               "checked": "2026-12-14"
             }
           ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-09",
+              "time": "13:00",
+              "evidence": "reported",
+              "sources": ["krewe-of-choupic-2027"],
+              "checked": "2026-12-18",
+              "note": "The page lists it under Feb 9, 2027; its text still says Mardi Gras Day 2026."
+            }
+          ]
         }
       }
     },
@@ -969,9 +1071,9 @@
       },
       "usualTime": "13:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "Starts at the corner of Blackberry and Highway 1 and ends at the end of Oak Lane (2026)."
+        "status": "text",
+        "group": "grand-isle-oak",
+        "note": ""
       },
       "follows": null,
       "retired": null,
@@ -1007,8 +1109,8 @@
       },
       "usualTime": "12:00",
       "route": {
-        "status": "none",
-        "group": null,
+        "status": "text",
+        "group": "luling-sugarhouse",
         "note": "Starts at Winnwood Shopping Center on Paul Maillard Road, rolls to Hwy. 52, Hwy. 18 (Sugarhouse Road) and Angus Drive, then back to Hwy. 52 (2026)."
       },
       "follows": null,
@@ -1100,6 +1202,17 @@
               "checked": "2026-12-14"
             }
           ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-06",
+              "time": "12:00",
+              "evidence": "confirmed",
+              "sources": ["sjb-council-minutes-2026-11-10"],
+              "checked": "2026-12-18"
+            }
+          ]
         }
       }
     },
@@ -1136,6 +1249,159 @@
               "evidence": "reported",
               "sources": ["225-bayou-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dage",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "D.A.G.E. parade",
+      "region": "la-bayou",
+      "place": "LaPlace",
+      "counties": ["St. John the Baptist"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -2
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "Lineup at the St. John Community Center; ends at the corner of Fairway Drive and Belle Terre Blvd (parish council minutes, Nov 10, 2026). No full route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-07",
+              "time": null,
+              "evidence": "confirmed",
+              "sources": ["sjb-council-minutes-2026-11-10"],
+              "checked": "2026-12-18",
+              "note": "The parish permit gives the date and says the parade route begins lineup at the St. John Community Center and ends at Fairway Drive and Belle Terre Blvd. No start time is written. The parish permit gives the date and says the parade route begins lineup at the St. John Community Center and ends at Fairway Drive and Belle Terre Blvd. No start time is written. The minutes name no town; the Community Center is in LaPlace per a WBRZ report of Jul 31, 2020 (https://www.wbrz.com/news/covid-19-testing-available-at-st-john-parish-community-center). The parish site refused automated reads."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "krewe-of-gheens",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Krewe of Gheens parade",
+      "region": "la-bayou",
+      "place": "Gheens",
+      "counties": ["Lafourche"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": 0
+      },
+      "usualTime": "11:00",
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-09",
+              "time": "11:00",
+              "evidence": "reported",
+              "sources": ["krewe-of-gheens-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "krewe-of-vuu-duu",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Krewe of Vuu Duu Mardi Gras parade",
+      "region": "la-bayou",
+      "place": "Napoleonville",
+      "counties": ["Assumption"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -3
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2026": {
+          "runs": [
+            {
+              "date": "2026-02-14",
+              "time": null,
+              "evidence": "confirmed",
+              "sources": ["krewe-of-vuu-duu-2026"],
+              "checked": "2026-12-17"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "krewe-of-mac",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Krewe of M.A.C. Mardi Gras Parade",
+      "region": "la-bayou",
+      "place": "Gramercy",
+      "counties": ["St. James"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": 0
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2026": {
+          "runs": [
+            {
+              "date": "2026-02-17",
+              "time": null,
+              "evidence": "confirmed",
+              "sources": ["krewe-of-mac-2026"],
+              "checked": "2026-12-17"
             }
           ]
         }

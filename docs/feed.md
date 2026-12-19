@@ -2,6 +2,14 @@
 
 The site publishes parade data as plain files anyone can read without a key or an account. Each deployment rebuilds the files. The `generated` field gives the build time.
 
+## Try it
+
+```sh
+curl https://mardigrasmambo.app/feed/v1/regions.json
+```
+
+No key, no account. Every file says when it was built, what license it carries and how to credit it.
+
 ## Addresses
 
 Start with `regions.json` on the site's own domain. Use a region's permanent `id` for `<region>` in the paths below. A region can change its page address and keep the same feed addresses.
@@ -33,7 +41,8 @@ Each entry in the `regions` list in `regions.json` describes one region. All lin
 | Field | Meaning |
 |---|---|
 | `id` | The permanent region id used in feed addresses. |
-| `slug` | The short name in the region's page address. |
+| `slug` | The region's own part of its page address, under its state's (`coast` in `/mississippi/coast/`). |
+| `state` | The region's state as a postal code (`MS`). Added in v1 without a break; `null` only in test data. |
 | `name` | The region's display name. |
 | `timeZone` | The time zone for local dates and starts, such as `America/Chicago`. |
 | `page` | The region's page on the site. |

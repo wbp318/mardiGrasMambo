@@ -42,6 +42,38 @@ function assertProblem(mutate, where, expected, opts) {
 
 const assertClean = (mutate, opts) => assert.deepEqual(problems(mutate, opts), []);
 
+test("stale parade checks fail in season past 7 days, through parade day and including day 21", () => {
+  const check = (today, checked = "2027-01-01") => problems((m) => { runOf(m).checked = checked; }, { today });
+  assert.deepEqual(check("2027-01-08"), []);
+  assert.deepEqual(check("2027-01-16", "2027-01-09"), []);
+  const [failure] = check("2027-01-16");
+  assert.match(failure.problem, /Parade one.*2027-02-06.*2027-01-01.*org.*https:\/\/example.org/);
+  assert.equal(check("2027-02-06").length, 1);
+  assert.deepEqual(check("2027-02-07"), []);
+  assertClean((m) => { ev(m).seasons[2027].runs = [run({ state: "cancelled" })]; }, { today: "2027-02-06" });
+});
+
+test("in season, 4 to 7 days old warns and 8 days old fails: warn 3, fail 7", () => {
+  const warnings = [];
+  const check = (checked) => problems((m) => { runOf(m).checked = checked; }, { today: "2027-01-16", warn: (message) => warnings.push(message) });
+  assert.deepEqual(check("2027-01-13"), []);
+  assert.deepEqual(warnings, []);
+  assert.deepEqual(check("2027-01-12"), []);
+  assert.equal(warnings.length, 1);
+  assert.deepEqual(check("2027-01-09"), []);
+  assert.equal(warnings.length, 2);
+  assert.equal(check("2027-01-08").length, 1);
+  assert.equal(warnings.length, 2);
+});
+
+test("outside the season a nearby stale parade only warns", () => {
+  const warnings = [];
+  assertClean((m) => {
+    Object.assign(runOf(m), { date: "2026-12-10", checked: "2026-11-01", slotException: "Early parade" });
+  }, { today: "2026-11-30", warn: (message) => warnings.push(message) });
+  assert.match(warnings.join(" "), /Parade one.*2026-12-10.*2026-11-01/);
+});
+
 test("the built model is clean", () => {
   assertClean();
 });
@@ -62,12 +94,37 @@ test("edition: S1 keys present", () => {
   assertProblem((m) => { m.edition = []; }, "edition", "must be an object");
 });
 
-test("edition: regions lists each region folder once, in display order", () => {
-  assertProblem((m) => { delete m.edition.regions; }, "edition", "missing key regions");
-  assertProblem((m) => { m.edition.regions = []; }, "edition", "regions must list each region folder once");
-  assertProblem((m) => { m.edition.regions = ["r", "r"]; }, "edition", "regions must list each region folder once");
-  assertProblem((m) => { m.edition.regions = ["r", "x"]; }, "edition", "regions must list each region folder once");
-  assertProblem((m) => { m.edition.regions = "r"; }, "edition", "regions must list each region folder once");
+test("edition: states list each region folder once, in display order; regions is gone", () => {
+  assertProblem((m) => { delete m.edition.states; }, "edition", "missing key states");
+  assertProblem((m) => { m.edition.regions = ["r"]; }, "edition", "regions is replaced by states");
+  assertProblem((m) => { m.edition.states = []; }, "edition", "states must be a non-empty list");
+  assertProblem((m) => { m.edition.states[0].regions = []; }, "edition", "must be a non-empty list of region ids");
+  assertProblem((m) => { m.edition.states[0].regions = ["r", "x"]; }, "edition", "lists x, which has no folder");
+  assertProblem((m) => { m.edition.states[0].regions = ["r", "r"]; }, "edition", "region r must be in exactly one state (it is in 2)");
+  assertProblem((m) => { m.edition.states.push({ id: "al", slug: "alabama", name: "Alabama", regions: ["r"] }); }, "edition", "region r must be in exactly one state");
+  assertProblem((m) => { m.edition.states.push({ id: "ms", slug: "alabama", name: "Alabama", regions: [] }); }, "edition", "state id ms is used twice");
+  assertProblem((m) => { m.edition.states[0].id = "MS"; }, "edition", "id must be two lowercase letters");
+  assertProblem((m) => { m.edition.states[0].slug = "Mississippi"; }, "edition", "slug must be lowercase");
+  assertProblem((m) => { m.edition.states[0].slug = "feed"; }, "edition", "slug feed is a path the site uses");
+  assertProblem((m) => { m.edition.states[0].extra = 1; }, "edition", "unknown key extra");
+  assertProblem((m) => { m.edition.oldPaths = { coast: "x" }; }, "edition", "oldPaths coast names x");
+  assertProblem((m) => { m.edition.oldPaths = { mississippi: "r" }; }, "edition", "oldPaths mississippi is a state's address");
+  assertClean((m) => { m.edition.oldPaths = { coast: "r" }; });
+});
+
+test("regions: state is the postal code of the state that lists it; slugs unique within a state and never reserved", () => {
+  const two = () => model({ regions: [region({ id: "ms-a", slug: "a" }), region({ id: "ms-b", slug: "b" }), region({ id: "al-c", slug: "c" })], events: [series({ region: "ms-a" })] });
+  const check = (mutate) => { const m = two(); mutate(m); return checkData(m); };
+  const has = (found, where, text) => assert.ok(found.some((p) => p.where.includes(where) && p.problem.includes(text)), JSON.stringify(found));
+  assert.deepEqual(check(() => {}).filter((p) => p.where.startsWith("regions") || p.where === "edition"), []);
+  has(check((m) => { delete m.regions["ms-a"].region.state; }), "regions.ms-a", "needs a state");
+  has(check((m) => { m.regions["ms-a"].region.state = "ms"; }), "regions.ms-a", "state must be two capital letters");
+  has(check((m) => { m.regions["ms-a"].region.state = "AL"; }), "regions.ms-a", "does not match the id prefix");
+  has(check((m) => { m.regions["ms-a"].region.state = "AL"; }), "regions.ms-a", "is not MS, the state that lists it");
+  has(check((m) => { m.regions["ms-b"].region.slug = "a"; }), "regions", "slug a is used twice in Mississippi");
+  assert.ok(!check((m) => { m.regions["al-c"].region.slug = "a"; }).some((p) => p.problem.includes("used twice")), "the same slug in two states is fine");
+  has(check((m) => { m.regions["ms-a"].region.slug = "print"; }), "regions.ms-a", "slug print is a path the site uses");
+  has(check((m) => { m.regions["ms-a"].region.slug = "alabama"; }), "regions", "state slug alabama is also a region slug");
 });
 
 test("edition: storagePrefix, calendars and kinds", () => {

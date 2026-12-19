@@ -318,6 +318,54 @@
       "name": "Calcasieu.info",
       "url": "https://calcasieu.info"
     },
+    "krewe-des-canailles": {
+      "name": "Krewe des Canailles",
+      "url": "https://krewedecanailles.com"
+    },
+    "krewe-of-rio-lafayette": {
+      "name": "Krewe of Rio, Lafayette",
+      "url": "https://riolafayette.com"
+    },
+    "krewe-of-chemin-neuf": {
+      "name": "Krewe of Chemin Neuf",
+      "url": "https://www.kreweofcheminneuf.com"
+    },
+    "krewe-of-dionysos": {
+      "name": "Krewe of Dionysos",
+      "url": "https://kreweofdionysos.com"
+    },
+    "krewe-of-artemis": {
+      "name": "Krewe of Artemis",
+      "url": "https://kreweofartemis.net"
+    },
+    "krewe-of-shenandoah": {
+      "name": "Krewe of Shenandoah",
+      "url": "https://www.kreweofshenandoah.com"
+    },
+    "mardi-gras-southwest-louisiana": {
+      "name": "Mardi Gras of Southwest Louisiana",
+      "url": "https://www.mgswla.com"
+    },
+    "lafourche-gazette": {
+      "name": "Lafourche Gazette",
+      "url": "https://www.lafourchegazette.com"
+    },
+    "krewe-of-denham-springs": {
+      "name": "Krewe of Denham Springs",
+      "url": "https://kreweofdenhamsprings.com"
+    },
+    "travel-avoyelles": {
+      "name": "Travel Avoyelles",
+      "url": "https://travelavoyelles.com"
+    },
+    "the-louisiana-record": {
+      "name": "The Louisiana Record",
+      "url": "https://thelouisianarecord.org"
+    },
+    "st-john-the-baptist-parish": {
+      "name": "St. John the Baptist Parish",
+      "url": "https://www.sjbparish.gov"
+    },
     "krewe-of-joan-of-arc": {
       "name": "Krewe of Joan of Arc",
       "url": "https://joanofarcparade.org"
@@ -326,57 +374,61 @@
       "name": "Funky Uptown Krewe",
       "url": "https://www.funkyuptownkrewe.com"
     },
+    "krewe-mosaique": {
+      "name": "Krewe Mosaique",
+      "url": "https://krewemosaique.com"
+    },
     "krewe-of-chewbacchus": {
-      "name": "Krewe of Chewbacchus",
+      "name": "Intergalactic Krewe of Chewbacchus",
       "url": "https://chewbacchus.org"
     },
-    "krewedelusion": {
-      "name": "Krewedelusion",
-      "url": "https://www.krewedelusion.net"
+    "krewe-boheme": {
+      "name": "Krewe Boheme",
+      "url": "https://www.kreweboheme.com"
     },
-    "krewe-of-oshun": {
-      "name": "Krewe of Oshun",
-      "url": "https://www.kreweofoshun.com"
+    "krewe-du-vieux": {
+      "name": "Krewe du Vieux",
+      "url": "https://www.kreweduvieux.org"
+    },
+    "bogalusa-daily-news": {
+      "name": "The Bogalusa Daily News",
+      "url": "https://bogalusadailynews.com"
+    },
+    "krewe-of-titans": {
+      "name": "Mystic Krewe of Titans",
+      "url": "https://kreweoftitans.com"
+    },
+    "krewe-of-poseidon": {
+      "name": "Krewe of Poseidon",
+      "url": "https://poseidon.clubexpress.com"
+    },
+    "krewe-of-antheia": {
+      "name": "Krewe of Antheia",
+      "url": "https://kreweofantheia.com"
+    },
+    "krewe-of-nefertiti": {
+      "name": "Krewe of Nefertiti",
+      "url": "https://www.kreweofnefertiti.org"
+    },
+    "krewe-of-cork": {
+      "name": "Krewe of Cork",
+      "url": "https://thekreweofcork.com"
+    },
+    "krewe-of-excalibur": {
+      "name": "Krewe of Excalibur",
+      "url": "https://www.kreweofexcalibur.com"
     },
     "krewe-of-cleopatra": {
       "name": "Krewe of Cleopatra",
       "url": "https://kreweofcleopatra.org"
     },
+    "krewe-of-eve": {
+      "name": "Krewe of Eve",
+      "url": "https://kreweofeve.wixsite.com"
+    },
     "krewe-of-pontchartrain": {
       "name": "Krewe of Pontchartrain",
       "url": "https://www.kofp.com"
-    },
-    "krewe-of-pygmalion": {
-      "name": "Krewe of Pygmalion",
-      "url": "https://www.kreweofpygmalion.org"
-    },
-    "mystic-krewe-of-femme-fatale": {
-      "name": "Mystic Krewe of Femme Fatale",
-      "url": "https://www.mkfemmefatale.org"
-    },
-    "mystic-krewe-of-barkus": {
-      "name": "Mystic Krewe of Barkus",
-      "url": "https://kreweofbarkus.org"
-    },
-    "krewe-of-muses": {
-      "name": "Krewe of Muses",
-      "url": "https://kreweofmuses.org"
-    },
-    "mystic-krewe-of-hermes": {
-      "name": "Mystic Krewe of Hermes",
-      "url": "https://www.mystickreweofhermes.com"
-    },
-    "krewe-of-tucks": {
-      "name": "Krewe of Tucks",
-      "url": "https://www.kreweoftucks.com"
-    },
-    "krewe-of-okeanos": {
-      "name": "Krewe of Okeanos",
-      "url": "https://www.kreweofokeanos.org"
-    },
-    "krewe-of-orpheus": {
-      "name": "Krewe of Orpheus",
-      "url": "https://www.kreweoforpheus.com"
     },
     "legion-of-mars": {
       "name": "Legion of Mars",
@@ -386,29 +438,373 @@
       "name": "Krewe of Freret",
       "url": "https://kreweoffreret.org"
     },
+    "krewe-of-bilge": {
+      "name": "Krewe of Bilge",
+      "url": "https://kreweofbilge.com"
+    },
+    "krewe-of-olympia": {
+      "name": "Krewe of Olympia",
+      "url": "https://www.kreweofolympia.net"
+    },
+    "krewe-of-barkus": {
+      "name": "Krewe of Barkus",
+      "url": "https://kreweofbarkus.org"
+    },
     "krewe-of-carrollton": {
       "name": "Krewe of Carrollton",
       "url": "https://kreweofcarrollton.org"
+    },
+    "krewe-of-isis": {
+      "name": "Krewe of Isis",
+      "url": "https://www.kreweofisis.com"
+    },
+    "krewe-of-athena": {
+      "name": "Krewe of Athena",
+      "url": "https://www.kreweofathena.org"
+    },
+    "krewe-of-nandi": {
+      "name": "Krewe of Nandi",
+      "url": "https://www.kreweofnandi.org"
+    },
+    "krewe-of-nomtoc": {
+      "name": "Krewe of NOMTOC",
+      "url": "https://www.nomtoc.com"
+    },
+    "carnival-in-covington": {
+      "name": "Carnival in Covington",
+      "url": "https://www.carnivalincovington.com"
+    },
+    "mid-city-gras": {
+      "name": "Mid City Gras",
+      "url": "https://www.midcitygras.org"
+    },
+    "lafourche-tourism": {
+      "name": "Lafourche Parish Tourism",
+      "url": "https://www.lacajunbayou.com"
+    },
+    "ascension-parish-tourism": {
+      "name": "Ascension Parish Tourism",
+      "url": "https://visitlasweetspot.com"
+    },
+    "mobile-mask": {
+      "name": "Mobile Mask",
+      "url": "https://mobilemask.com"
+    },
+    "city-of-mandeville": {
+      "name": "City of Mandeville",
+      "url": "https://www.cityofmandeville.com"
+    },
+    "new-orleans-one-stop": {
+      "name": "City of New Orleans One Stop",
+      "url": "https://onestopapp.nola.gov"
+    },
+    "krewe-of-tchefuncte": {
+      "name": "Krewe of Tchefuncte",
+      "url": "https://kreweoftchefuncte.org"
     },
     "krewe-of-bosom-buddies": {
       "name": "Krewe of Bosom Buddies",
       "url": "https://bosombuddiesnola.org"
     },
-    "krewe-of-endymion": {
-      "name": "Krewe of Endymion",
-      "url": "https://endymion.org"
+    "mystic-krewe-of-hermes": {
+      "name": "Mystic Krewe of Hermes",
+      "url": "https://mystickreweofhermes.com"
     },
-    "krewe-of-mid-city": {
-      "name": "Krewe of Mid-City",
-      "url": "https://www.krewemidcity.com"
+    "krewe-of-king-arthur": {
+      "name": "Krewe of King Arthur",
+      "url": "https://kreweofkingarthur.com"
+    },
+    "festivals-in-america": {
+      "name": "Festivals in America",
+      "url": "https://www.festivalsinamerica.com"
+    },
+    "boardwalk-realty": {
+      "name": "Boardwalk Realty",
+      "url": "https://www.boardwalk-realty.com"
+    },
+    "mystic-mutts": {
+      "name": "Mystic Mutts of Revelry",
+      "url": "https://mysticmutts.org"
+    },
+    "baldwin-county": {
+      "name": "Baldwin County",
+      "url": "https://baldwincountyal.legistar.com"
+    },
+    "the-wharf": {
+      "name": "The Wharf",
+      "url": "https://alwharf.com"
+    },
+    "onlooker": {
+      "name": "The Onlooker",
+      "url": "https://cdn2.creativecirclemedia.com/gulfcoast/files/20200218-111616-2-19-20%20onlooker.pdf"
+    },
+    "krewe-of-hyacinthians": {
+      "name": "Krewe of Hyacinthians",
+      "url": "https://hyacinthians.org"
+    },
+    "krewe-of-houmas": {
+      "name": "Krewe of Houmas",
+      "url": "https://kreweofhoumas.wildapricot.org"
+    },
+    "houma-times": {
+      "name": "Houma Times",
+      "url": "https://houmatimes.com"
+    },
+    "thibodaux-police": {
+      "name": "Thibodaux Police Department",
+      "url": "https://thibodauxpd.wordpress.com"
+    },
+    "louisiana-river-parishes": {
+      "name": "Louisiana River Parishes",
+      "url": "https://lariverparishes.com"
+    },
+    "louisiana-deals": {
+      "name": "Louisiana Deals",
+      "url": "https://events.louisiana.deals"
+    },
+    "livingston-parish-chamber": {
+      "name": "Livingston Parish Chamber",
+      "url": "https://business.livingstonparishchamber.org"
+    },
+    "pointe-coupee-news": {
+      "name": "Pointe Coupee newspaper",
+      "url": "https://alpha.creativecirclecdn.com/pointecoupee/files/20260211-202943-3b6-20260212.pdf"
+    },
+    "stayhappening": {
+      "name": "StayHappening",
+      "url": "https://stayhappening.com"
+    },
+    "kqki-news": {
+      "name": "KQKI News",
+      "url": "https://kqkinews.com"
+    },
+    "lakecharles-com": {
+      "name": "LakeCharles.com",
+      "url": "https://lakecharles.com"
+    },
+    "city-of-shreveport": {
+      "name": "City of Shreveport",
+      "url": "https://www.shreveportla.gov"
+    },
+    "explore-natchitoches": {
+      "name": "Explore Natchitoches",
+      "url": "https://www.explorenatchitoches.com"
+    },
+    "avoyelles-online-news": {
+      "name": "Avoyelles Online News",
+      "url": "https://avoyellesonlinenews.com"
+    },
+    "happeningnext": {
+      "name": "HappeningNext",
+      "url": "https://happeningnext.com"
+    },
+    "where-yat": {
+      "name": "Where Y'at New Orleans",
+      "url": "https://www.whereyat.com"
+    },
+    "omega-hammond": {
+      "name": "Krewe of Omega",
+      "url": "https://kreweofomega.org"
+    },
+    "city-of-donaldsonville": {
+      "name": "City of Donaldsonville",
+      "url": "https://donaldsonville-la.gov"
+    },
+    "royal-krewe-royalty": {
+      "name": "Royal Krewe of Royalty",
+      "url": "https://www.royalkreweofroyalty.com"
+    },
+    "iberville-parish": {
+      "name": "Iberville Parish Government",
+      "url": "https://ibervilleparish.com"
+    },
+    "city-of-scott": {
+      "name": "City of Scott",
+      "url": "https://www.cityofscott.org"
+    },
+    "city-of-youngsville": {
+      "name": "City of Youngsville",
+      "url": "https://www.youngsville.us"
+    },
+    "newcomers-club": {
+      "name": "The Newcomers Club",
+      "url": "https://www.thenewcomersclub.com"
+    },
+    "city-of-sulphur": {
+      "name": "City of Sulphur",
+      "url": "https://www.sulphur.org"
+    },
+    "vermilion-tourism": {
+      "name": "Vermilion Parish Tourism",
+      "url": "https://mostcajun.com"
+    },
+    "webster-tourism": {
+      "name": "Visit Webster Parish",
+      "url": "https://www.visitwebster.net"
+    },
+    "red-river-parish-journal": {
+      "name": "Red River Parish Journal",
+      "url": "https://redriverparishjournal.com"
+    },
+    "city-of-loxley": {
+      "name": "City of Loxley",
+      "url": "https://cityofloxley.com"
+    },
+    "foley-news": {
+      "name": "Foley News",
+      "url": "https://foleynews.com"
+    },
+    "krewe-de-riviere": {
+      "name": "Krewe de Rivière",
+      "url": "https://www.krewederiviere.com"
+    },
+    "krewe-of-oshun": {
+      "name": "Krewe of Oshun",
+      "url": "https://kreweofoshun.com"
+    },
+    "assumption-sheriff": {
+      "name": "Assumption Parish Sheriff’s Office",
+      "url": "https://www.assumptionsheriff.com"
+    },
+    "town-of-gramercy": {
+      "name": "Town of Gramercy",
+      "url": "https://www.townofgramercy.com"
+    },
+    "vernon-tourism": {
+      "name": "Vernon Parish Tourism",
+      "url": "https://vernonparish.org"
+    },
+    "knoe": {
+      "name": "KNOE",
+      "url": "https://www.knoe.com"
+    },
+    "winn-parish-journal": {
+      "name": "Winn Parish Journal",
+      "url": "https://winnparishjournal.com"
+    },
+    "city-of-baton-rouge": {
+      "name": "City of Baton Rouge",
+      "url": "https://city.brla.gov"
+    },
+    "town-of-addis": {
+      "name": "Town of Addis",
+      "url": "https://www.addisla.org"
+    },
+    "city-of-huntsville": {
+      "name": "City of Huntsville",
+      "url": "https://www.huntsvilleal.gov"
+    },
+    "carnegie-carnival": {
+      "name": "Carnegie Carnival",
+      "url": "https://carnegiecarnival.org"
+    },
+    "cullman-chamber": {
+      "name": "Cullman Area Chamber of Commerce",
+      "url": "https://business.cullmanchamber.org"
+    },
+    "greater-gadsden": {
+      "name": "Greater Gadsden",
+      "url": "https://greatergadsden.com"
+    },
+    "krewe-de-bluff": {
+      "name": "Krewe de Bluff",
+      "url": "https://www.krewedebluff.com"
+    },
+    "city-of-prattville": {
+      "name": "City of Prattville",
+      "url": "https://prattvilleal.gov"
+    },
+    "millbrook-revelers": {
+      "name": "Millbrook Revelers",
+      "url": "https://www.millbrookrevelers.org"
+    },
+    "order-of-cimarron": {
+      "name": "Order of Cimarrón",
+      "url": "https://wetumpkamardigras.com"
+    },
+    "krewe-de-tigris": {
+      "name": "Krewe de Tigris",
+      "url": "https://www.krewedetigris.com"
+    },
+    "wtvy": {
+      "name": "WTVY",
+      "url": "https://www.wtvy.com"
+    },
+    "mytown-boring-parts": {
+      "name": "MyTown (The Boring Parts)",
+      "url": "https://mytown.theboringparts.com"
+    },
+    "krewe-of-st-catherine": {
+      "name": "Krewe of St. Catherine",
+      "url": "https://kreweofstcatherine.com"
+    },
+    "jones-county-sheriff": {
+      "name": "Jones County Sheriff’s Office",
+      "url": "https://www.jonesso.com"
+    },
+    "visit-meridian": {
+      "name": "Visit Meridian",
+      "url": "https://visitmeridian.com"
+    },
+    "mississippi-main-street": {
+      "name": "Mississippi Main Street Association",
+      "url": "https://www.msmainstreet.com"
+    },
+    "desoto-county-news": {
+      "name": "DeSoto County News",
+      "url": "https://desotocountynews.com"
     },
     "krewe-of-bacchus": {
       "name": "Krewe of Bacchus",
       "url": "https://kreweofbacchus.org"
     },
-    "krewe-of-nomtoc": {
-      "name": "Krewe of NOMTOC",
-      "url": "https://www.nomtoc.com"
+    "krewe-of-tucks": {
+      "name": "Krewe of Tucks",
+      "url": "https://kreweoftucks.com"
+    },
+    "krewe-of-endymion": {
+      "name": "Krewe of Endymion",
+      "url": "https://endymion.org"
+    },
+    "krewe-of-muses": {
+      "name": "Krewe of Muses",
+      "url": "https://www.kreweofmuses.org"
+    },
+    "krewedelusion": {
+      "name": "krewedelusion",
+      "url": "https://www.krewedelusion.com"
+    },
+    "krewe-of-okeanos": {
+      "name": "Krewe of Okeanos",
+      "url": "https://www.kreweofokeanos.org"
+    },
+    "krewe-of-pygmalion": {
+      "name": "Krewe of Pygmalion",
+      "url": "https://www.kreweofpygmalion.org"
+    },
+    "louisiana-dotd": {
+      "name": "Louisiana Department of Transportation and Development",
+      "url": "https://wwwapps.dotd.la.gov"
+    },
+    "city-of-auburn": {
+      "name": "City of Auburn",
+      "url": "https://www.auburnalabama.org"
+    },
+    "krewe-of-mid-city": {
+      "name": "Krewe of Mid-City",
+      "url": "https://www.krewemidcity.com"
+    },
+    "krewe-of-orpheus": {
+      "name": "Krewe of Orpheus",
+      "url": "https://www.kreweoforpheus.com"
+    },
+    "mystic-krewe-of-barkus": {
+      "name": "Mystic Krewe of Barkus",
+      "url": "https://kreweofbarkus.org"
+    },
+    "mystic-krewe-of-femme-fatale": {
+      "name": "Mystic Krewe of Femme Fatale",
+      "url": "https://www.mkfemmefatale.org"
     }
   }
 }

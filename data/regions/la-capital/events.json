@@ -19,9 +19,9 @@
       },
       "usualTime": "14:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet. Starts at 222 North Boulevard."
+        "status": "text",
+        "group": "baton-rouge-mutts",
+        "note": ""
       },
       "follows": null,
       "retired": null,
@@ -33,7 +33,7 @@
               "time": "14:00",
               "evidence": "confirmed",
               "sources": ["mutts-2027", "vbr-mardi-gras-2027", "downtown-br-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -68,10 +68,10 @@
           "runs": [
             {
               "date": "2027-01-29",
-              "time": null,
-              "evidence": "reported",
-              "sources": ["vbr-mardi-gras-2027", "downtown-br-2027"],
-              "checked": "2026-12-14",
+              "time": "19:00",
+              "evidence": "confirmed",
+              "sources": ["vbr-mardi-gras-2027", "downtown-br-2027", "artemis-2027"],
+              "checked": "2026-12-18",
               "note": "The two sources give different start times, 7:00 pm and 7:30 pm."
             }
           ]
@@ -96,8 +96,8 @@
       },
       "usualTime": "18:30",
       "route": {
-        "status": "none",
-        "group": null,
+        "status": "text",
+        "group": "baton-rouge-downtown",
         "note": "No route published yet. Downtown, near St. Philip Street."
       },
       "follows": null,
@@ -110,7 +110,7 @@
               "time": "18:30",
               "evidence": "confirmed",
               "sources": ["orion-2027", "vbr-mardi-gras-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -147,8 +147,11 @@
               "date": "2027-01-30",
               "time": "12:00",
               "evidence": "reported",
-              "sources": ["vbr-mardi-gras-2027"],
-              "checked": "2026-12-14"
+              "sources": [
+                "vbr-mardi-gras-2027",
+                "visit-baton-rouge-krewe-of-oshun-parade-and-fe-2027"
+              ],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -172,9 +175,9 @@
       },
       "usualTime": "14:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet."
+        "status": "text",
+        "group": "baton-rouge-downtown",
+        "note": ""
       },
       "follows": null,
       "retired": null,
@@ -186,7 +189,7 @@
               "time": "14:00",
               "evidence": "reported",
               "sources": ["downtown-br-2027", "vbr-mardi-gras-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -210,9 +213,9 @@
       },
       "usualTime": "14:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "Starts at North Boulevard and 19th Street and ends at Baton Rouge Community College (as the listing words it)."
+        "status": "text",
+        "group": "baton-rouge-mid-city",
+        "note": "The published route ends at Baton Rouge Community College. The line ends at the nearest cross street, North Boulevard at North Foster Drive."
       },
       "follows": null,
       "retired": null,
@@ -222,9 +225,9 @@
             {
               "date": "2027-01-31",
               "time": "14:00",
-              "evidence": "reported",
-              "sources": ["vbr-mardi-gras-2027"],
-              "checked": "2026-12-14"
+              "evidence": "confirmed",
+              "sources": ["vbr-mardi-gras-2027", "mid-city-gras-site-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -248,8 +251,8 @@
       },
       "usualTime": "19:00",
       "route": {
-        "status": "none",
-        "group": null,
+        "status": "text",
+        "group": "baton-rouge-southdowns",
         "note": "No 2027 route yet. In 2026 it began at Glasgow Middle School and ended at Acadian-Perkins Shopping Center."
       },
       "follows": null,
@@ -259,10 +262,10 @@
           "runs": [
             {
               "date": "2027-02-05",
-              "time": "19:00",
+              "time": null,
               "evidence": "confirmed",
               "sources": ["southdowns-2027", "southdowns-events-2027", "vbr-mardi-gras-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -286,9 +289,9 @@
       },
       "usualTime": "12:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route in words. The organizer links a parade map."
+        "status": "map-seen",
+        "group": "baton-rouge-spanish-town",
+        "note": "The parade map linked from the krewe's 2027 page; the numbered streets other than 3rd and 9th are counted from the map's spacing."
       },
       "follows": null,
       "retired": null,
@@ -300,7 +303,7 @@
               "time": "12:00",
               "evidence": "confirmed",
               "sources": ["spanish-town-2027", "vbr-mardi-gras-2027", "downtown-br-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -338,7 +341,7 @@
               "time": null,
               "evidence": "confirmed",
               "sources": ["zachary-2027", "vbr-mardi-gras-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -362,8 +365,8 @@
       },
       "usualTime": "19:00",
       "route": {
-        "status": "none",
-        "group": null,
+        "status": "text",
+        "group": "plaquemine-belleview",
         "note": "Starts at Main Street and Highway 1, goes south to Belleview Drive, then west on Belleview to the Carl F. Grant Civic Center."
       },
       "follows": null,
@@ -376,7 +379,7 @@
               "time": "19:00",
               "evidence": "confirmed",
               "sources": ["comogo-2027"],
-              "checked": "2026-12-14"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -412,9 +415,9 @@
             {
               "date": "2027-02-08",
               "time": "18:30",
-              "evidence": "reported",
-              "sources": ["vbr-mardi-gras-2027"],
-              "checked": "2026-12-14"
+              "evidence": "confirmed",
+              "sources": ["vbr-mardi-gras-2027", "shenandoah-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -493,6 +496,17 @@
               "checked": "2026-12-14"
             }
           ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-06",
+              "time": "13:00",
+              "evidence": "reported",
+              "sources": ["bogalusa-daily-news-mcca-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
         }
       }
     },
@@ -514,9 +528,9 @@
       },
       "usualTime": "14:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "In 2026 it began at Irma Boulevard and East Cornerview and ended at Highway 30."
+        "status": "text",
+        "group": "gonzales-ascension-mambo",
+        "note": ""
       },
       "follows": null,
       "retired": null,
@@ -529,6 +543,21 @@
               "evidence": "reported",
               "sources": ["wbrz-mambo-2026", "225-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-30",
+              "time": "15:00",
+              "evidence": "reported",
+              "sources": [
+                "louisiana-record-mambo-2027",
+                "ascension-parish-tourism-krewe-of-ascension-mambo-mar-2027"
+              ],
+              "checked": "2026-12-18",
+              "note": "The Gonzales council meeting record gives the permit request as 2 pm to 6 pm; the applicants asked there to start at 3 pm. No start time is written. The Gonzales council record (as summarized by The Louisiana Record) approves the parade for 3 pm to 5 pm; organizers asked for a 3 pm start so the city has cleanup time. No tourism page listing a 2027 time could be found, so this time rests on that one news summary. Ascension Parish tourism also lists it at 3 pm."
             }
           ]
         }
@@ -552,9 +581,9 @@
       },
       "usualTime": "15:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "In 2026 it rolled from Denham Springs High School along Range Avenue to Veterans Boulevard."
+        "status": "text",
+        "group": "denham-springs-range",
+        "note": "The published route starts at Denham Springs High School. The line starts at the nearest cross street, Range Avenue at Carrol Street."
       },
       "follows": null,
       "retired": null,
@@ -567,6 +596,17 @@
               "evidence": "reported",
               "sources": ["225-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-23",
+              "time": null,
+              "evidence": "confirmed",
+              "sources": ["denham-springs-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -722,6 +762,18 @@
               "note": "Sources gave 5 pm and 6 pm."
             }
           ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-05",
+              "time": "18:00",
+              "evidence": "confirmed",
+              "sources": ["chemin-neuf-2027"],
+              "checked": "2026-12-18",
+              "slotException": "The krewe's own page gives Fri Feb 5, 2027, two weeks after its usual slot."
+            }
+          ]
         }
       }
     },
@@ -743,9 +795,9 @@
       },
       "usualTime": null,
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet."
+        "status": "text",
+        "group": "livonia-cooley",
+        "note": ""
       },
       "follows": null,
       "retired": null,
@@ -781,9 +833,9 @@
       },
       "usualTime": "13:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet."
+        "status": "map-seen",
+        "group": "addis-first-street",
+        "note": "The Town of Addis's 2027 parade notice and map: north to south along First Street, about 1.5 miles."
       },
       "follows": null,
       "retired": null,
@@ -796,6 +848,18 @@
               "evidence": "reported",
               "sources": ["wbr-parades-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-30",
+              "time": "13:00",
+              "evidence": "confirmed",
+              "sources": ["addis-firemans-2027"],
+              "checked": "2026-12-18",
+              "note": "The town's 2027 entry form gives the Addis Mardi Gras parade at 1 pm; it does not use the Fireman's name."
             }
           ]
         }
@@ -834,6 +898,196 @@
               "evidence": "reported",
               "sources": ["wbr-parades-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "krewe-of-omega-hammond",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Krewe of Omega parade",
+      "region": "la-capital",
+      "place": "Hammond",
+      "counties": ["Tangipahoa"],
+      "organiser": null,
+      "tags": ["night"],
+      "slot": {
+        "type": "offset",
+        "days": -11
+      },
+      "usualTime": "18:30",
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-29",
+              "time": "18:30",
+              "evidence": "confirmed",
+              "sources": ["krewe-of-omega-hammond-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "krewe-of-dville",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Krewe of D’Ville Mardi Gras Parade",
+      "region": "la-capital",
+      "place": "Donaldsonville",
+      "counties": ["Ascension"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -23
+      },
+      "usualTime": "14:00",
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-17",
+              "time": "14:00",
+              "evidence": "confirmed",
+              "sources": ["krewe-of-dville-2027"],
+              "checked": "2026-12-16"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "royal-krewe-of-royalty",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Royal Krewe of Royalty Parade",
+      "region": "la-capital",
+      "place": "Plaquemine",
+      "counties": ["Iberville"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -3
+      },
+      "usualTime": "13:00",
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-06",
+              "time": "13:00",
+              "evidence": "confirmed",
+              "sources": ["royal-krewe-of-royalty-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "maringouin-mardi-gras",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Maringouin Mardi Gras Parade",
+      "region": "la-capital",
+      "place": "Maringouin",
+      "counties": ["Iberville"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -3
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2026": {
+          "runs": [
+            {
+              "date": "2026-02-14",
+              "time": null,
+              "evidence": "confirmed",
+              "sources": ["maringouin-mardi-gras-2026"],
+              "checked": "2026-12-16"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "white-castle-mardi-gras",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Town of White Castle Mardi Gras Parade",
+      "region": "la-capital",
+      "place": "White Castle",
+      "counties": ["Iberville"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": 0
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2026": {
+          "runs": [
+            {
+              "date": "2026-02-17",
+              "time": null,
+              "evidence": "reported",
+              "sources": ["white-castle-mardi-gras-2026"],
+              "checked": "2026-12-16"
             }
           ]
         }

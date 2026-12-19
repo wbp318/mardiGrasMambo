@@ -84,15 +84,24 @@ test("readme: the core to the nearest 5 KB, tests to the hundred below", () => {
   assert.equal(at(150 * 1024, undefined).tests, undefined);
 });
 
+test("readme: parades, towns and traced route groups to the ten below", () => {
+  const f = facts(inputs());
+  assert.deepEqual([readme(f).parades, readme(f).routes], ["more than 0", "more than 0"]);
+  assert.deepEqual([readme({ ...f, series: 326, routesTraced: 77 }).parades, readme({ ...f, series: 326, routesTraced: 77 }).routes], ["more than 320", "more than 70"]);
+  assert.equal(readme({ ...f, series: 330 }).parades, "more than 320");
+  assert.equal(readme({ ...f, series: 331 }).parades, "more than 330");
+  assert.equal(readme({ ...f, places: 115 }).places, "more than 110");
+});
+
 // A temp root with a README and the how-it-works page, and a tiny fake build.
-function tempRoot(readmeText) {
+function tempRoot(readmeText, { minified = true } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "mambo-facts-"));
   mkdirSync(join(dir, "docs"));
   mkdirSync(join(dir, "dist"));
   writeFileSync(join(dir, "README.md"), readmeText);
   writeFileSync(join(dir, "docs", "how-it-works.md"), "Budget <!-- facts:budget -->200 KB<!-- /facts -->.\n");
   writeFileSync(join(dir, "dist", "core.js"), randomBytes(6000));
-  writeFileSync(join(dir, "dist", "build.json"), JSON.stringify({ packs: { core: { files: [["core.js", "h", 2000]] } } }));
+  writeFileSync(join(dir, "dist", "build.json"), JSON.stringify({ minified, packs: { core: { files: [["core.js", "h", 2000]] } } }));
   return dir;
 }
 const facts_ = (dir, ...args) => spawnSync(process.execPath, [SCRIPT, "--root", dir, "--dist", join(dir, "dist"), ...args], { encoding: "utf8" });
@@ -110,6 +119,22 @@ test("scripts/facts.mjs: --check names a stale span and exits 1; --write fixes i
     assert.match(readFileSync(join(dir, "README.md"), "utf8"), /<!-- facts:core -->about 5 KB<!-- \/facts -->/);
     const clean = facts_(dir, "--check");
     assert.equal(clean.status, 0, clean.stdout + clean.stderr);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("scripts/facts.mjs: an unminified build leaves the core span alone and says why", () => {
+  const dir = tempRoot("Small: <!-- facts:core -->about 999 KB<!-- /facts -->.\n", { minified: false });
+  try {
+    const written = facts_(dir, "--write");
+    assert.equal(written.status, 0, written.stdout + written.stderr);
+    assert.match(readFileSync(join(dir, "README.md"), "utf8"), /about 999 KB/);
+    const check = facts_(dir, "--check");
+    assert.equal(check.status, 0, check.stdout + check.stderr);
+    assert.doesNotMatch(check.stdout, /facts:core says/);
+    assert.match(check.stdout + check.stderr, /not minified/);
+    assert.match(check.stdout + check.stderr, /npm ci --prefix tools\/minify --ignore-scripts/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

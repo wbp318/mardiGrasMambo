@@ -1,6 +1,7 @@
 # Ten checks run side by side on every pull request and every push to main. Each writes its own
 # section to the run's summary page; on a pull request, one comment gathers them all and is edited
-# in place on each push. Nothing to install: Node and Chrome come with the runner.
+# in place on each push (posted by ci-comment.yml once this run finishes, so forks get it too).
+# Nothing to install: Node and Chrome come with the runner.
 #
 # The map comes from the release named in data/map-files.json, cached between runs. If the download
 # fails the builds go on with routes in words and say so. The site is built and tested twice: with
@@ -39,6 +40,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+      - name: Install the minifier (esbuild, pinned in tools/minify)
+        run: npm ci --prefix tools/minify --ignore-scripts
       - name: Map files, from the cache when the list has not changed
         id: map-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -114,6 +117,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+      - name: Install the minifier (esbuild, pinned in tools/minify)
+        run: npm ci --prefix tools/minify --ignore-scripts
       - name: Map files, from the cache when the list has not changed
         id: map-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -129,14 +134,17 @@ jobs:
         with:
           path: .cache/map
           key: map-${{ hashFiles('data/map-files.json') }}
-      - name: Build this change and main
+      - name: Build every flag on, keep it aside, then this change and main
         run: |
+          node scripts/build-site.mjs --flags=all
+          mv dist "$RUNNER_TEMP/all"
           npm run build
           git worktree add --detach "$RUNNER_TEMP/base" HEAD^1
-          (cd "$RUNNER_TEMP/base" && node scripts/build-site.mjs) || echo "::notice::main did not build; no comparison."
+          (cd "$RUNNER_TEMP/base" && { [ ! -f tools/minify/package.json ] || npm ci --prefix tools/minify --ignore-scripts; } && node scripts/build-site.mjs) || echo "::notice::main did not build; no comparison."
       - name: What a phone saves to work offline, gzipped
         env:
           BASE_DIST: ${{ runner.temp }}/base/dist
+          FLAGS_DIST: ${{ runner.temp }}/all
         run: node scripts/ci/budget.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -158,6 +166,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+      - name: Install the minifier (esbuild, pinned in tools/minify)
+        run: npm ci --prefix tools/minify --ignore-scripts
       - name: Map files, from the cache when the list has not changed
         id: map-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -204,6 +214,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+      - name: Install the minifier (esbuild, pinned in tools/minify)
+        run: npm ci --prefix tools/minify --ignore-scripts
       - name: Map files, from the cache when the list has not changed
         id: map-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -255,9 +267,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2 # the parent is main's tip, built below for the update drill
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+      - name: Install the minifier (esbuild, pinned in tools/minify)
+        run: npm ci --prefix tools/minify --ignore-scripts
       - name: Map files, from the cache when the list has not changed
         id: map-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -277,13 +292,18 @@ jobs:
         run: npm run build
       - name: Save, update, lose the signal, kill and reopen; a failed install
         run: node scripts/ci/offline-drill.mjs
+      - name: Build main's version, to drill the update from it
+        id: base
+        run: node scripts/ci/build-base.mjs
+      - name: Saved on main's version, updated to this one, no signal, kill and reopen
+        if: steps.base.outputs.built == 'true'
+        run: node scripts/ci/offline-drill.mjs --before "$RUNNER_TEMP/base/dist"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: report-offline-drill
           path: ci-out/report-offline-drill.md
           if-no-files-found: ignore
-
 
   offline-drill-flags:
     name: Offline drill, every flag on
@@ -295,9 +315,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2 # the parent is main's tip, built below for the update drill
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+      - name: Install the minifier (esbuild, pinned in tools/minify)
+        run: npm ci --prefix tools/minify --ignore-scripts
       - name: Map files, from the cache when the list has not changed
         id: map-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -317,6 +340,12 @@ jobs:
         run: node scripts/build-site.mjs --flags=all
       - name: Save, update, lose the signal, kill and reopen; a failed install
         run: node scripts/ci/offline-drill.mjs
+      - name: Build main's version with every flag on, to drill the update from it
+        id: base
+        run: node scripts/ci/build-base.mjs --flags=all
+      - name: Saved on main's version, updated to this one, no signal, kill and reopen
+        if: steps.base.outputs.built == 'true'
+        run: node scripts/ci/offline-drill.mjs --before "$RUNNER_TEMP/base/dist"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -337,6 +366,8 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+      - name: Install the minifier (esbuild, pinned in tools/minify)
+        run: npm ci --prefix tools/minify --ignore-scripts
       - name: Map files, from the cache when the list has not changed
         id: map-cache
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
@@ -416,44 +447,3 @@ jobs:
           name: report-record
           path: ci-out/report-record.md
           if-no-files-found: ignore
-
-  comment:
-    name: Pull request comment
-    if: always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
-    needs: [code, season, budget, phone, flags, offline-drill, offline-drill-flags, live, migrations, record]
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          sparse-checkout: scripts/ci
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 22
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          pattern: report-*
-          path: ci-out
-          merge-multiple: true
-      - name: Post or update the comment
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
-          SHA: ${{ github.event.pull_request.head.sha }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          RESULT_CODE: ${{ needs.code.result }}
-          RESULT_SEASON: ${{ needs.season.result }}
-          RESULT_BUDGET: ${{ needs.budget.result }}
-          RESULT_PHONE: ${{ needs.phone.result }}
-          RESULT_FLAGS: ${{ needs.flags.result }}
-          RESULT_OFFLINE_DRILL: ${{ needs.offline-drill.result }}
-          RESULT_OFFLINE_DRILL_FLAGS: ${{ needs.offline-drill-flags.result }}
-          RESULT_LIVE: ${{ needs.live.result }}
-          RESULT_MIGRATIONS: ${{ needs.migrations.result }}
-          RESULT_RECORD: ${{ needs.record.result }}
-        run: node scripts/ci/pr-comment.mjs

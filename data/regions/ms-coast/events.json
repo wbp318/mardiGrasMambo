@@ -86,7 +86,7 @@
               "time": null,
               "evidence": "reported",
               "sources": ["cmt-2027-season"],
-              "checked": "2026-12-09"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -135,7 +135,7 @@
               "time": null,
               "evidence": "reported",
               "sources": ["cmt-2027-season"],
-              "checked": "2026-12-09"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -185,7 +185,7 @@
               "time": null,
               "evidence": "reported",
               "sources": ["cmt-2027-season"],
-              "checked": "2026-12-09"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -235,7 +235,7 @@
               "time": "14:00",
               "evidence": "confirmed",
               "sources": ["shoebeboozie", "cm-shoe-2027"],
-              "checked": "2026-12-09"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -399,7 +399,7 @@
               "time": null,
               "evidence": "confirmed",
               "sources": ["calb-parade"],
-              "checked": "2026-12-09",
+              "checked": "2026-12-18",
               "note": "The organizer's page is headed 2027 and gives this date, though one line still calls it the 2026 parade. No time is given."
             }
           ]
@@ -563,7 +563,7 @@
               "time": null,
               "evidence": "confirmed",
               "sources": ["nereids-site"],
-              "checked": "2026-12-09"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -650,7 +650,7 @@
               "time": "18:00",
               "evidence": "confirmed",
               "sources": ["oscarnival"],
-              "checked": "2026-11-23",
+              "checked": "2026-12-18",
               "note": "From Front Beach."
             }
           ]
@@ -701,7 +701,7 @@
               "time": "12:00",
               "evidence": "confirmed",
               "sources": ["second-liners-site", "cmt-2027-season"],
-              "checked": "2026-12-09",
+              "checked": "2026-12-18",
               "note": "Lineup at 10 am at the Gruich Community Center. The 2027 poster shows the same route as 2026."
             }
           ]
@@ -751,7 +751,7 @@
               "time": null,
               "evidence": "reported",
               "sources": ["neptune-site", "cmt-2027-season"],
-              "checked": "2026-12-09",
+              "checked": "2026-12-18",
               "note": "The krewe's site marks this date and the tourism list calls it a night parade. No time is stated."
             }
           ]
@@ -800,8 +800,8 @@
               "date": "2027-02-06",
               "time": "14:00",
               "evidence": "reported",
-              "sources": ["chandygras"],
-              "checked": "2026-12-09",
+              "sources": ["chandygras", "cmt-2027-season"],
+              "checked": "2026-12-18",
               "note": "An event page says the parade rolls at 2 pm that day."
             }
           ]
@@ -889,7 +889,7 @@
               "time": "12:00",
               "evidence": "confirmed",
               "sources": ["diamondhead-city"],
-              "checked": "2026-12-09"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -976,7 +976,7 @@
               "time": null,
               "evidence": "reported",
               "sources": ["cmt-2027-season"],
-              "checked": "2026-12-09"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -1063,7 +1063,7 @@
               "time": null,
               "evidence": "reported",
               "sources": ["cmt-2027-season"],
-              "checked": "2026-12-09"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -1112,7 +1112,7 @@
               "time": "13:00",
               "evidence": "confirmed",
               "sources": ["msgcca"],
-              "checked": "2026-12-09",
+              "checked": "2026-12-18",
               "note": "Downtown Biloxi."
             }
           ]
@@ -1162,7 +1162,7 @@
               "time": null,
               "evidence": "reported",
               "sources": ["cmt-2027-season"],
-              "checked": "2026-12-09"
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -1211,8 +1211,47 @@
               "time": null,
               "evidence": "reported",
               "sources": ["gcw-pawseidon-2026", "cmt-2027-season"],
-              "checked": "2026-12-09",
+              "checked": "2026-12-18",
               "note": "A news recap and the tourism list give this date."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "krewe-of-pearl",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Krewe of Pearl Mardi Gras Parade",
+      "region": "ms-coast",
+      "place": "Picayune",
+      "counties": ["Pearl River"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -31
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-09",
+              "time": null,
+              "evidence": "reported",
+              "sources": ["krewe-of-pearl-2027"],
+              "checked": "2026-12-18",
+              "note": "Date from a summary of the city council agenda, not from the krewe or the city. Check before going."
             }
           ]
         }

@@ -31,9 +31,13 @@
             {
               "date": "2027-02-09",
               "time": "15:00",
-              "evidence": "reported",
-              "sources": ["visit-lake-charles-2027", "talk-radio-960-2027"],
-              "checked": "2026-12-14"
+              "evidence": "confirmed",
+              "sources": [
+                "visit-lake-charles-2027",
+                "talk-radio-960-2027",
+                "mgswla-krewe-of-krewes-2027"
+              ],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -69,9 +73,13 @@
             {
               "date": "2027-02-09",
               "time": "13:00",
-              "evidence": "reported",
-              "sources": ["visit-lake-charles-2027", "talk-radio-960-2027"],
-              "checked": "2026-12-14"
+              "evidence": "confirmed",
+              "sources": [
+                "visit-lake-charles-2027",
+                "talk-radio-960-2027",
+                "mgswla-motorgras-2027"
+              ],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -107,9 +115,9 @@
             {
               "date": "2027-02-09",
               "time": "12:00",
-              "evidence": "reported",
-              "sources": ["visit-lake-charles-2027", "talk-radio-960-2027"],
-              "checked": "2026-12-14"
+              "evidence": "confirmed",
+              "sources": ["visit-lake-charles-2027", "talk-radio-960-2027", "mgswla-jeeps-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -145,9 +153,13 @@
             {
               "date": "2027-02-09",
               "time": "11:00",
-              "evidence": "reported",
-              "sources": ["visit-lake-charles-2027", "talk-radio-960-2027"],
-              "checked": "2026-12-14"
+              "evidence": "confirmed",
+              "sources": [
+                "visit-lake-charles-2027",
+                "talk-radio-960-2027",
+                "mgswla-second-line-2027"
+              ],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -194,9 +206,9 @@
             {
               "date": "2027-02-05",
               "time": "19:00",
-              "evidence": "reported",
-              "sources": ["visit-lake-charles-events-2027"],
-              "checked": "2026-12-14"
+              "evidence": "confirmed",
+              "sources": ["visit-lake-charles-events-2027", "mgswla-merchants-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -243,9 +255,9 @@
             {
               "date": "2027-02-06",
               "time": "19:00",
-              "evidence": "reported",
-              "sources": ["visit-lake-charles-events-2027"],
-              "checked": "2026-12-14"
+              "evidence": "confirmed",
+              "sources": ["visit-lake-charles-events-2027", "mgswla-lighted-boat-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -318,9 +330,9 @@
       },
       "usualTime": "14:00",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "Event Center, then Broad Street, Enterprise Boulevard and Mill Street."
+        "status": "text",
+        "group": "lake-charles-event-center",
+        "note": "The published route starts and ends at the Lake Charles Event Center. The line uses the nearest cross streets, starting at Broad Street and Lakeshore Drive and ending at Mill Street and Veterans Memorial Boulevard."
       },
       "follows": null,
       "retired": null,
@@ -342,8 +354,8 @@
               "date": "2027-02-06",
               "time": "14:00",
               "evidence": "reported",
-              "sources": ["visit-lake-charles-events-2027"],
-              "checked": "2026-12-14"
+              "sources": ["visit-lake-charles-events-2027", "visit-lake-charles-46273-2027"],
+              "checked": "2026-12-16"
             }
           ]
         }
@@ -390,9 +402,13 @@
             {
               "date": "2027-02-07",
               "time": "15:30",
-              "evidence": "reported",
-              "sources": ["visit-lake-charles-events-2027"],
-              "checked": "2026-12-14"
+              "evidence": "confirmed",
+              "sources": [
+                "visit-lake-charles-events-2027",
+                "visit-lake-charles-46277-2027",
+                "mgswla-childrens-parade-2027"
+              ],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -440,8 +456,8 @@
               "date": "2027-02-06",
               "time": "09:30",
               "evidence": "reported",
-              "sources": ["visit-lake-charles-events-2027"],
-              "checked": "2026-12-14"
+              "sources": ["visit-lake-charles-events-2027", "visit-lake-charles-46276-2027"],
+              "checked": "2026-12-16"
             }
           ]
         }
@@ -465,9 +481,9 @@
       },
       "usualTime": "12:30",
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "No route published yet."
+        "status": "text",
+        "group": "lake-charles-oak-park",
+        "note": "The published route starts and ends at Oak Park Elementary School. The line starts and ends at the nearest cross street, 18th Street at 4th Avenue."
       },
       "follows": null,
       "retired": null,
@@ -480,6 +496,17 @@
               "evidence": "reported",
               "sources": ["nws-lake-charles-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-05",
+              "time": "12:30",
+              "evidence": "reported",
+              "sources": ["visit-lake-charles-family-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -503,9 +530,9 @@
       },
       "usualTime": null,
       "route": {
-        "status": "none",
-        "group": null,
-        "note": "Event Center, then Broad Street, Enterprise Boulevard and Mill Street."
+        "status": "text",
+        "group": "lake-charles-event-center",
+        "note": "The 2026 route started and ended at the Lake Charles Event Center. The shared line uses the nearest cross streets, starting at Broad Street and Lakeshore Drive and ending at Mill Street and Veterans Memorial Boulevard."
       },
       "follows": null,
       "retired": null,
@@ -527,8 +554,12 @@
               "date": "2027-01-31",
               "time": "12:00",
               "evidence": "reported",
-              "sources": ["visit-lake-charles-events-2027", "visit-lake-charles-2027"],
-              "checked": "2026-12-14"
+              "sources": [
+                "visit-lake-charles-events-2027",
+                "visit-lake-charles-2027",
+                "visit-lake-charles-49073-2027"
+              ],
+              "checked": "2026-12-16"
             }
           ]
         }
@@ -607,6 +638,17 @@
               "checked": "2026-12-14"
             }
           ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-23",
+              "time": null,
+              "evidence": "reported",
+              "sources": ["welsh-mardi-gras-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
         }
       }
     },
@@ -643,6 +685,17 @@
               "evidence": "reported",
               "sources": ["nws-lake-charles-2026", "visit-jeff-davis-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-30",
+              "time": null,
+              "evidence": "reported",
+              "sources": ["lake-arthur-mardi-gras-2027"],
+              "checked": "2026-12-17"
             }
           ]
         }
@@ -682,6 +735,17 @@
               "sources": ["visit-jeff-davis-2026", "nws-lake-charles-2026"],
               "checked": "2026-12-14",
               "note": "One list says 8 am for the run and another gave an afternoon start in earlier years."
+            }
+          ]
+        },
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-02-06",
+              "time": null,
+              "evidence": "reported",
+              "sources": ["welsh-mardi-gras-2027"],
+              "checked": "2026-12-18"
             }
           ]
         }
@@ -834,6 +898,83 @@
               "evidence": "reported",
               "sources": ["nws-lake-charles-2026"],
               "checked": "2026-12-14"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "vinton-mardi-gras",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Vinton Mardi Gras Festival & Chicken Run Parade",
+      "region": "la-southwest",
+      "place": "Vinton",
+      "counties": ["Calcasieu"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -10
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2027": {
+          "runs": [
+            {
+              "date": "2027-01-30",
+              "time": null,
+              "evidence": "reported",
+              "sources": ["visit-lake-charles-2027"],
+              "checked": "2026-12-18"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stonebridge-mardi-gras",
+      "was": [],
+      "kind": "parade",
+      "shape": "route",
+      "calendar": "carnival",
+      "name": "Stonebridge community Mardi Gras Parade",
+      "region": "la-southwest",
+      "place": "Sulphur",
+      "counties": ["Calcasieu"],
+      "organiser": null,
+      "tags": ["day"],
+      "slot": {
+        "type": "offset",
+        "days": -5
+      },
+      "usualTime": null,
+      "route": {
+        "status": "none",
+        "group": null,
+        "note": "No route published yet."
+      },
+      "follows": null,
+      "retired": null,
+      "seasons": {
+        "2026": {
+          "runs": [
+            {
+              "date": "2026-02-12",
+              "time": null,
+              "evidence": "confirmed",
+              "sources": ["stonebridge-mardi-gras-2026"],
+              "checked": "2026-12-16",
+              "note": "The release header says 2025, but the street restriction is for 2026."
             }
           ]
         }

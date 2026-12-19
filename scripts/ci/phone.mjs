@@ -14,6 +14,7 @@
 //    open a parade that has a map, and wait until the worker's pack-status lists the region.
 //    Region switching: the bar under the header names the region and opens the picker; pick New Orleans
 //    from it, see the list change, switch back, and save the Coast from the picker (its maps too).
+//    (The tour in tour.mjs follows the page-address step: region switch and home, filter, how far along, calendar file, window sign.)
 //    The parked page then shows the car and the person on the saved map, a tap moves the car pin
 //    (and "Put the pin back" undoes it), and the parade's own map draws the car.
 //
@@ -23,26 +24,30 @@ import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { launch, sleep, tap } from "./chrome.mjs";
+import { runTour, COVERED_ELSEWHERE } from "./tour.mjs";
+import { runReflow } from "./reflow.mjs";
 import { askScript } from "./drill-lib.mjs";
 import { CONTRAST } from "./contrast.mjs";
+import { decodeRoutes } from "../../lib/route-code.mjs";
 import { outDir, publish, kb } from "./publish.mjs";
 import { reportName } from "./report-name.mjs";
 import { seasonRows } from "../../lib/season.mjs";
 import { currentSeason } from "../../lib/occurrences.mjs";
+import { seriesNeeds } from "../../lib/offline.mjs";
 import { flat, readModel } from "../../lib/data-files.mjs";
 import { dayHash, paradeHash, regionHash, spotHash } from "../../lib/links.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-const PORT = Number(process.env.MAMBO_PHONE_PORT ?? 4199);
+const PORT = Number(process.env.PHONE_PORT ?? 4199);
 const BASE = `http://localhost:${PORT}/`;
-// The Coast by its address: with three regions listed, the bare address shows the picker first.
-const COAST = `${BASE}#/r/coast`;
+// The Coast by its address: with more than one region listed, the bare address shows the picker first.
+const COAST = `${BASE}#/r/mississippi/coast`;
 const SLOW_BUDGET_MS = 6000; // list on screen, slow 4G, 4x slower CPU
 const data = flat(readModel(root));
 // A build from before packs has no `packs` in build.json: the walk is then the old one.
 const build = JSON.parse(readFileSync(`${root}dist/build.json`, "utf8"));
 const packed = Boolean(build.packs);
-// The Coast's series: the region this check opens, and the only one the phone saves.
+// The Coast's series: the region this check opens first and returns to as home.
 const coastId = Object.values(data.regions).find((r) => r.slug === "coast").id;
 const parades = data.events.filter((e) => e.region === coastId);
 // The season's busiest day: the day page has the most to draw there.
@@ -51,12 +56,13 @@ const perDay = Object.groupBy(rowsNow, (r) => r.date);
 // A parade whose map pack holds the tour's parked car: the parked page can show a map once it is saved.
 const TOUR_CAR = { latitude: 30.396, longitude: -88.8853, accuracy: 8 };
 const holdsCar = ([w, s, e, n]) => TOUR_CAR.longitude >= w && TOUR_CAR.longitude <= e && TOUR_CAR.latitude >= s && TOUR_CAR.latitude <= n;
-const carGroup = (e) => (build.needs?.[e.id] ?? []).map((id) => id.replace(/^map:/, "")).find((g, i) => (build.needs[e.id][i].startsWith("map:")) && build.mapBounds?.[g] && holdsCar(build.mapBounds[g]));
+const needsOf = (e) => seriesNeeds(e, build.packs);
+const carGroup = (e) => needsOf(e).filter((id) => id.startsWith("map:")).map((id) => id.slice(4)).find((g) => build.mapBounds?.[g] && holdsCar(build.mapBounds[g]));
 const carParade = parades.find((e) => carGroup(e));
 const busiestDay = Object.keys(perDay).sort((a, b) => perDay[b].length - perDay[a].length || (a < b ? -1 : 1))[0];
 
 // A Coast parade with a drawn route, and a point on that route: what a shared spot link carries.
-const coastRoutes = JSON.parse(readFileSync(`${root}dist/data/r/${coastId}/routes.json`, "utf8"));
+const coastRoutes = decodeRoutes(JSON.parse(readFileSync(`${root}dist/data/r/${coastId}/routes.json`, "utf8")));
 const routed = parades.find((e) => e.route?.group && coastRoutes[e.route.group]?.geometry?.coordinates?.length);
 const routePoint = routed ? coastRoutes[routed.route.group].geometry.coordinates.flat(Infinity).slice(0, 2) : null; // [lon, lat]
 
@@ -134,7 +140,7 @@ function screenProblems(f) {
 // carrying its req id, or null after `ms`.
 const ask = (tab, msg, types, ms) => tab.eval(askScript(msg, types, ms, "phone"));
 
-const results = { slow: null, devices: [], tools: null, offline: null };
+const results = { slow: null, devices: [], tools: null, tour: [], offline: null };
 let server = await startServer();
 const chrome = await launch();
 try {
@@ -296,8 +302,8 @@ try {
       requestId, responseCode: 200, responseHeaders: [{ name: "Content-Type", value: "text/javascript" }],
       body: Buffer.from("window.initialHash = location.hash;").toString("base64"),
     }));
-    await tab.send("Page.navigate", { url: OTHER + "coast/" });
-    if (!(await tab.waitFor(`window.initialHash === "#/r/coast"`))) problems.push("the cached app missed the region");
+    await tab.send("Page.navigate", { url: OTHER + "mississippi/coast/" });
+    if (!(await tab.waitFor(`window.initialHash === "#/r/mississippi/coast"`))) problems.push("the cached app missed the region");
     await tab.send("Fetch.disable");
     // About can lose its optional counts without losing the list.
     await tab.send("Page.addScriptToEvaluateOnNewDocument", { source: `
@@ -315,7 +321,7 @@ try {
       if (at !== `/${want}`) problems.push(`the address became ${at}, expected /${want}`);
     }
     await tab.send("Page.navigate", { url: `${OTHER}?utm_source=x` });
-    const card = `a.region-pick[href="${regionHash("coast")}"]`;
+    const card = `a.region-pick[href="${regionHash("mississippi/coast")}"]`;
     if (!(await tab.waitFor(`!!document.querySelector(${JSON.stringify(card)})`, 15000))) problems.push("a query string at the root did not show the picker");
     else {
       await tab.eval(`window.__noReload = true`);
@@ -332,14 +338,20 @@ try {
     await tab.close();
   }
 
+  // 2d. The tour: flows no other browser job drives, on the phone, at the second address.
+  results.tour = await runTour({ chrome, emulate, device: DEVICES[0], origin: `http://127.0.0.1:${PORT}/`, data, coastId, routed, routePoint, busiestDay, build });
+  // 2e. Reflow at 150 and 200 percent text, and keyboard focus (reflow.mjs).
+  results.tour.push(...(await runReflow({ chrome, emulate, origin: `http://127.0.0.1:${PORT}/`, data, coastId, routed, busiestDay })));
+
   // 3. No signal. Wait until the phone has saved the site, then pull the plug on the server.
   {
     const tab = keep;
+    let otherParade;
     const how = { path: packed ? "packs" : "old worker lists", notes: [], problems: [] };
     if (packed) {
       const region = `region:${coastId}`;
       await tab.send("Page.navigate", { url: `${BASE}#/regions` });
-      const card = `a.region-pick[href="${regionHash("coast")}"]`;
+      const card = `a.region-pick[href="${regionHash("mississippi/coast")}"]`;
       if (!(await tab.waitFor(`!!document.querySelector(${JSON.stringify(card)})`, 15000))) how.problems.push("the region picker did not show the Coast card");
       else {
         await tap(tab, card, true);
@@ -353,14 +365,17 @@ try {
         const bar = await tab.waitFor(`${barText} && /Mississippi/.test(document.querySelector('[data-region-bar]').textContent)`, 8000);
         if (!bar) how.problems.push("the header did not name the Coast with a way to change it");
         await tap(tab, "[data-region-bar]", true);
-        const toNola = await tab.waitFor(`!!document.querySelector('a.region-pick[href="${regionHash(other.slug)}"]')`, 8000);
+        const toNola = await tab.waitFor(`!!document.querySelector('a.region-pick[href="${regionHash(other.path)}"]')`, 8000);
         if (!toNola) how.problems.push("the bar did not open the picker");
-        await tap(tab, `a.region-pick[href="${regionHash(other.slug)}"]`, true);
+        await tap(tab, `a.region-pick[href="${regionHash(other.path)}"]`, true);
         const switched = await tab.waitFor(`${LIST_READY} && ${barText} && !/Mississippi/.test(document.querySelector('[data-region-bar]').textContent)`, 15000);
         if (!switched) how.problems.push(`switching to ${other.name} from the header did not change the list and the bar`);
+        const link = await tab.eval(`document.querySelector('ol.parades li a')?.getAttribute('href')`);
+        otherParade = data.events.find((e) => e.region === other.id && paradeHash(e.id) === link);
+        if (!otherParade) how.problems.push(`no parade link found in ${other.name}`);
         await tap(tab, "[data-region-bar]", true);
-        await tab.waitFor(`!!document.querySelector('a.region-pick[href="${regionHash("coast")}"]')`, 8000);
-        await tap(tab, `a.region-pick[href="${regionHash("coast")}"]`, true);
+        await tab.waitFor(`!!document.querySelector('a.region-pick[href="${regionHash("mississippi/coast")}"]')`, 8000);
+        await tap(tab, `a.region-pick[href="${regionHash("mississippi/coast")}"]`, true);
         const back = await tab.waitFor(`${LIST_READY} && ${barText} && /Mississippi/.test(document.querySelector('[data-region-bar]').textContent)`, 15000);
         if (!back) how.problems.push("switching back to the Coast did not change the list and the bar");
         await save(tab, "region-bar");
@@ -388,14 +403,14 @@ try {
         const went = await tab.waitFor(`${LIST_READY} && ${barText} && document.querySelector('[data-region-bar]').textContent.includes(${JSON.stringify(mobile.name)})`, 15000);
         if (!went) how.problems.push("Yes did not show Mobile's list");
         await tap(tab, "[data-region-bar]", true);
-        await tab.waitFor(`!!document.querySelector('a.region-pick[href="${regionHash("coast")}"]')`, 8000);
-        await tap(tab, `a.region-pick[href="${regionHash("coast")}"]`, true);
+        await tab.waitFor(`!!document.querySelector('a.region-pick[href="${regionHash("mississippi/coast")}"]')`, 8000);
+        await tap(tab, `a.region-pick[href="${regionHash("mississippi/coast")}"]`, true);
         await tab.waitFor(`${LIST_READY} && /Mississippi/.test(document.querySelector('[data-region-bar]')?.textContent ?? '')`, 15000);
       }
       await tab.eval(`location.hash = '#/regions'`);
       const keepBtn = `document.querySelector('button[data-action="save-packs"][data-region="${coastId}"]')`;
       // Without map packs the pick itself can finish saving everything.
-      const allSaved = `/All saved on this phone/.test([...document.querySelectorAll('.region-list li')].find((li) => li.querySelector('a[href="${regionHash("coast")}"]'))?.textContent ?? '')`;
+      const allSaved = `/All saved on this phone/.test([...document.querySelectorAll('.region-list li')].find((li) => li.querySelector('a[href="${regionHash("mississippi/coast")}"]'))?.textContent ?? '')`;
       if (!(await tab.waitFor(`!!${keepBtn} || ${allSaved}`, 8000))) how.problems.push("the Coast was neither saved nor available to save");
       else {
         if (await tab.eval(`!!${keepBtn}`)) await tap(tab, `button[data-action="save-packs"][data-region="${coastId}"]`, true);
@@ -403,12 +418,12 @@ try {
         if (!all) how.problems.push("the picker never said the Coast was all saved after Save for no signal");
         await save(tab, "regions-saved");
         const held = (await ask(tab, { type: "pack-status" }, ["status"], 5000))?.saved ?? [];
-        const maps = (build.needs?.[parades[0].id] ?? []).concat(...parades.map((e) => build.needs?.[e.id] ?? [])).filter((id) => id.startsWith("map:"));
+        const maps = parades.flatMap(needsOf).filter((id) => id.startsWith("map:"));
         if (maps.length && !maps.every((id) => held.includes(id))) how.problems.push("Save for no signal did not save every route map of the Coast");
       }
       await tab.eval(`location.hash = '#/'`);
       // A parade with a map, when the build has map packs: opening it saves its map.
-      const withMap = carParade ?? parades.find((e) => build.needs?.[e.id]?.some((id) => id.startsWith("map:")));
+      const withMap = carParade ?? parades.find((e) => needsOf(e).some((id) => id.startsWith("map:")));
       if (withMap) {
         await tab.eval(`location.hash = ${JSON.stringify(paradeHash(withMap.id))}`);
         if (!(await tab.waitFor(`document.querySelector('article.parade h1')`, 10000))) how.problems.push(`the parade with a map (${withMap.id}) did not open`);
@@ -491,16 +506,20 @@ try {
       await tab.send("Emulation.setGeolocationOverride", TOUR_CAR);
       await step("Suggest my place, no signal", async () => { await tab.eval(`location.hash = '#/regions'`); await tab.waitFor(`!!document.querySelector('[data-action="suggest-region"]')`, 8000); await tap(tab, '[data-action="suggest-region"]', true); }, `/You look to be in Mississippi/.test(document.querySelector('[data-suggest-text]')?.textContent ?? '')`, "offline-suggest");
     }
-    await step("Region picker, what is saved", () => tab.eval(`location.hash = '#/regions'`), `/All saved on this phone/.test(document.querySelector('.region-list')?.textContent ?? '')`, "offline-regions");
+    await step("Region picker, what is saved", () => tab.eval(`location.hash = '#/regions'`), `/All saved on this phone/.test([...document.querySelectorAll('.region-list')].map((l) => l.textContent).join(' '))`, "offline-regions");
     await step("Header names the region", () => tab.eval(`location.hash = '#/'`), `document.querySelector('[data-region-bar]')?.hidden === false && /Mississippi/.test(document.querySelector('[data-region-bar]').textContent)`, null);
     // A page address and a short region address, answered from the saved copy: the app reads the path.
     for (const suffix of ["/", ""]) {
       if (routed) await step(`/p/${routed.id}${suffix}, no signal`, () => tab.send("Page.navigate", { url: `${BASE}p/${routed.id}${suffix}` }), `document.querySelector('article.parade h1')?.textContent === ${JSON.stringify(routed.name)} && location.hash === ${JSON.stringify(paradeHash(routed.id))}`, null);
-      await step(`/coast${suffix}, no signal`, () => tab.send("Page.navigate", { url: `${BASE}coast${suffix}` }), `document.querySelector('[data-region-bar]')?.hidden === false && /Mississippi/.test(document.querySelector('[data-region-bar]').textContent) && location.pathname === '/' && location.hash === ${JSON.stringify(regionHash("coast"))} && !!document.querySelector('ol.parades li a')`, null);
+      await step(`/mississippi/coast${suffix}, no signal`, () => tab.send("Page.navigate", { url: `${BASE}mississippi/coast${suffix}` }), `document.querySelector('[data-region-bar]')?.hidden === false && /Mississippi/.test(document.querySelector('[data-region-bar]').textContent) && location.pathname === '/' && location.hash === ${JSON.stringify(regionHash("mississippi/coast"))} && !!document.querySelector('ol.parades li a')`, null);
     }
     await step("A day page", () => tab.eval(`location.hash = ${JSON.stringify(dayHash(busiestDay))}`), `document.querySelector('section.day h1')`, "offline-day");
     await step("Throw bingo", () => tab.eval(`location.hash = '#/bingo'`), `document.querySelector('.bingo-card')`, null);
     await step("First-timer card", () => tab.eval(`location.hash = '#/first-time'`), `document.querySelector('section.first-timer h1')`, "offline-first-time");
+    if (otherParade) {
+      await step("A parade link in another saved division", () => tab.eval(`location.hash = ${JSON.stringify(paradeHash(otherParade.id))}`),
+        `document.querySelector('article.parade h1')?.textContent === ${JSON.stringify(otherParade.name)}`, null);
+    }
     await step("About", () => tab.eval(`location.hash = '#/about'`), `document.querySelector('section.about h1')`, null);
     const errors = tab.errors.filter((e) => !/Failed to load resource|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_REFUSED/.test(e));
     results.offline = { saved: saved || 0, gone, steps, errors, how, problems: [...how.problems, !saved && "site was never saved for offline use", !gone && "the network was still reachable", ...steps.flatMap((s) => s.problems.map((p) => `${s.label}: ${p}`)), ...errors.map((e) => `console: ${e}`)].filter(Boolean) };
@@ -514,7 +533,7 @@ try {
 // ---- report ----
 const s = results.slow, o = results.offline;
 const t = results.tools;
-const failed = [s.problems, ...results.devices.map((d) => d.problems), t.problems, o.problems].filter((p) => p.length).length;
+const failed = [s.problems, ...results.devices.map((d) => d.problems), t.problems, ...results.tour.map((st) => st.problems), o.problems].filter((p) => p.length).length;
 const verdict = (p) => (p.length ? `FAIL: ${p.join("; ")}` : "pass");
 const md = [
   "## Real phone, real Chrome",
@@ -548,6 +567,14 @@ const md = [
   `| Where I parked | saved the spot, then a faked walk about 1,800 feet south: ${t.back || "no direction"} | ${verdict(t.problems.filter((p) => /spot|walking|location|Try again|position/.test(p)))} |`,
   `| Page addresses | opened a region with a hash-only app, a shared spot without facts, and the root with a query string, then tapped a region | ${verdict(t.problems.filter((p) => p.startsWith("page address")))} |`,
   ...(t.problems.some((p) => p.startsWith("console")) ? ["", `Console errors: ${t.problems.filter((p) => p.startsWith("console")).join("; ")}`] : []),
+  "",
+  "### The tour",
+  "",
+  "| Step | Result |",
+  "|---|---|",
+  ...results.tour.map((st) => `| ${st.label} | ${verdict(st.problems)} |`),
+  "",
+  `Driven by their own checks, so not repeated here: ${COVERED_ELSEWHERE.map(([what, who]) => `${what} (${who})`).join("; ")}.`,
   "",
   "### No signal",
   "",

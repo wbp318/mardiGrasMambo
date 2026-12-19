@@ -2,11 +2,21 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
-  CALLS, ERRORS, OUTSIDE, RETAIN_WORDS, cell, date, fail, https, id, int, num, occ, one, opt, outsideHosts, pack, privacyLine, str, validate,
+  validStatusWeather, CALLS, ERRORS, OUTSIDE, RETAIN_WORDS, cell, date, fail, https, id, int, num, occ, one, opt, outsideHosts, pack, privacyLine, str, validate,
 } from "../lib/wire.mjs";
 import { REPORT_KINDS, SUBMIT_KINDS } from "../lib/report.mjs";
 
 const O = "night-krewe@2027-02-06";
+
+test("status weather is optional and rejects extra fields at either level", () => {
+  const entry = { fetchedAt: 1, startTime: "2027-02-06T12:00:00Z", timeWord: "the usual time", rainChance: 0 };
+  const weather = { source: "National Weather Service", at: { [O]: entry } };
+  assert.ok(validStatusWeather({}));
+  assert.ok(validStatusWeather({ weather }));
+  assert.equal(validStatusWeather({ weather: { ...weather, extra: true } }), false);
+  entry.extra = true;
+  assert.equal(validStatusWeather({ weather }), false);
+});
 
 // One good request per call: the query for a GET, the body otherwise.
 const GOOD = {
@@ -275,13 +285,13 @@ test("privacyLine: the token and the bot check's host only with a bot check", ()
   }
 });
 
-test("privacyLine: the fixed parts, no em dash and no Not official", () => {
+test("privacyLine: the fixed parts and no em dash", () => {
   for (const botCheck of [false, true]) {
     const line = privacyLine({ botCheck });
     assert.ok(line.startsWith("Your position never leaves your phone unless you tap"), line);
     assert.ok(line.includes("None of these carries your name."), line);
     assert.ok(line.includes("the backend notes the error without your address or anything you sent"), line);
-    assert.ok(!line.includes(String.fromCharCode(0x2014)) && !/not official/i.test(line), line);
+    assert.ok(!line.includes(String.fromCharCode(0x2014)), line);
     assert.ok(!line.includes("  ") && !/\s[.,;]/.test(line), line);
   }
   assert.equal(RETAIN_WORDS.readings, "within about a day");

@@ -93,6 +93,22 @@ test("a secret in a workflow with no pull_request trigger needs no fork check", 
   assert.deepEqual(workflowProblems("p.yml", text), []);
 });
 
+const afterRun = good.replace("  push:", "  workflow_run:\n    workflows: [CI]");
+
+test("a workflow_run workflow may not check out the run's head or read a CLOUDFLARE secret", () => {
+  assert.deepEqual(workflowProblems("w.yml", afterRun), []);
+  const head = afterRun.replace("persist-credentials: false", "persist-credentials: false\n          ref: ${{ github.event.workflow_run.head_sha }}");
+  assert.match(workflowProblems("w.yml", head).join(), /check out the run's head/);
+  const secret = afterRun + "        env:\n          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}\n";
+  assert.match(workflowProblems("w.yml", secret).join(), /CLOUDFLARE secret/);
+});
+
+test("a workflow_run workflow held to pushes on this repository may do both (the deploy)", () => {
+  const held = afterRun.replace("    runs-on:", "    if: github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository\n    runs-on:")
+    .replace("persist-credentials: false", "persist-credentials: false\n          ref: ${{ github.event.workflow_run.head_sha }}") + "        env:\n          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}\n";
+  assert.deepEqual(workflowProblems("w.yml", held), []);
+});
+
 test("a standalone 32-hex string is a problem, a 40-hex SHA is not", () => {
   const id = "0123456789abcdef0123456789abcdef";
   const problems = workflowProblems("ci.yml", good + `      - run: echo ${id}\n`);
@@ -139,6 +155,10 @@ updates:
     directory: /tools/deploy
     schedule:
       interval: monthly
+  - package-ecosystem: npm
+    directory: /tools/minify
+    schedule:
+      interval: monthly
 `;
 
 test("dependabot: the expected file has no problems", () => {
@@ -153,10 +173,11 @@ test("dependabot: version 2 is required", () => {
   assert.match(problems[0], /version: 2/);
 });
 
-test("dependabot: github-actions at / and npm at /tools/deploy are required, each monthly", () => {
+test("dependabot: github-actions at /, npm at /tools/deploy and /tools/minify are required, each monthly", () => {
   assert.equal(dependabotProblems(dependabot.replace("github-actions", "cargo")).length, 1);
   assert.equal(dependabotProblems(dependabot.replace("/tools/deploy", "/other")).length, 1);
-  assert.equal(dependabotProblems("version: 2\nupdates: []\n").length, 2);
+  assert.equal(dependabotProblems(dependabot.replace("/tools/minify", "/other")).length, 1);
+  assert.equal(dependabotProblems("version: 2\nupdates: []\n").length, 3);
   const weekly = dependabot.replace("interval: monthly", "interval: weekly");
   assert.equal(dependabotProblems(weekly).length, 1);
   assert.match(dependabotProblems(weekly)[0], /monthly/);
@@ -307,7 +328,8 @@ test("source-watch.yml: an open pull request whose notes match main again is clo
 });
 
 test("a nested workflow_run block under on: is read whole, and its siblings still count", () => {
-  const secret = "      - run: echo ${{ secrets.CLOUDFLARE_API_TOKEN }}\n";
+  // Held to pushes on this repository, as the deploy is, so the secret is the pull_request trigger's problem only.
+  const secret = "      - if: github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository\n        run: echo ${{ secrets.CLOUDFLARE_API_TOKEN }}\n";
   const nested = "  workflow_run:\n    workflows: [CI]\n    types: [completed]\n    branches: [main]\n";
   const viaRun = good.replace("  push:\n", nested) + secret;
   assert.deepEqual(workflowProblems("d.yml", viaRun), []);

@@ -8,8 +8,43 @@
     },
     {
       "kind": "group",
+      "id": "addis-first-street",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "group",
       "id": "alexandria-downtown",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "group",
+      "id": "alexandria-krewes",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
+      "id": "baton-rouge-downtown",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
+      "id": "baton-rouge-mid-city",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
+      "id": "baton-rouge-mutts",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
+      "id": "baton-rouge-southdowns",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
+      "id": "baton-rouge-spanish-town",
+      "appeared": "2026-12-18"
     },
     {
       "kind": "group",
@@ -20,6 +55,16 @@
       "kind": "group",
       "id": "biloxi-main",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "group",
+      "id": "bush-recreation-center",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "group",
+      "id": "carnegie-carnival-parade",
+      "appeared": "2026-12-18"
     },
     {
       "kind": "group",
@@ -43,8 +88,43 @@
     },
     {
       "kind": "group",
+      "id": "dauphin-island-campground",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
+      "id": "dauphin-island-sea-lab",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
+      "id": "denham-springs-range",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
       "id": "diamondhead",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "group",
+      "id": "fairhope-mystic-mutts",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
+      "id": "foley-downtown",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
+      "id": "folsom-magnolia-park",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "group",
+      "id": "fort-morgan-road",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "group",
@@ -58,8 +138,33 @@
     },
     {
       "kind": "group",
+      "id": "gonzales-ascension-mambo",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
+      "id": "grand-isle-oak",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
+      "id": "gretna-kuties",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
       "id": "gulf-shores",
       "appeared": "2026-12-10"
+    },
+    {
+      "kind": "group",
+      "id": "houma-bayou-gardens",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
+      "id": "houma-southland",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "group",
@@ -83,13 +188,33 @@
     },
     {
       "kind": "group",
+      "id": "kenner-driftwood",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
       "id": "krewe-of-kids",
       "appeared": "2026-11-23"
     },
     {
       "kind": "group",
+      "id": "lafayette-childrens",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
+      "id": "lake-charles-event-center",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
       "id": "lake-charles-krewes",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "group",
+      "id": "lake-charles-oak-park",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "group",
@@ -103,8 +228,23 @@
     },
     {
       "kind": "group",
+      "id": "larose-bon-temps",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
+      "id": "larose-versailles",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
       "id": "little-rascals",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "group",
+      "id": "livonia-cooley",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "group",
@@ -115,6 +255,31 @@
       "kind": "group",
       "id": "long-beach",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "group",
+      "id": "luling-sugarhouse",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
+      "id": "mandeville-eve",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "group",
+      "id": "mandeville-kings-day",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
+      "id": "marksville-moreau",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
+      "id": "marrero-westbank",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "group",
@@ -163,13 +328,83 @@
     },
     {
       "kind": "group",
+      "id": "morgan-city-adonis",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "group",
+      "id": "morgan-city-galatea",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "group",
+      "id": "morgan-city-hephaestus",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "group",
       "id": "moss-point-main",
       "appeared": "2026-11-23"
     },
     {
       "kind": "group",
+      "id": "natchitoches-waguns",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
       "id": "nereids",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "group",
+      "id": "new-orleans-barkus",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
+      "id": "new-orleans-boheme",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "group",
+      "id": "new-orleans-bosom-buddies",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
+      "id": "new-orleans-chewbacchus",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
+      "id": "new-orleans-cork",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "group",
+      "id": "new-orleans-joan-of-arc",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
+      "id": "new-orleans-krewe-du-vieux",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "group",
+      "id": "new-orleans-krewedelusion",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "group",
+      "id": "new-orleans-mosaique",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
+      "id": "new-orleans-tit-rex",
+      "appeared": "2026-12-18"
     },
     {
       "kind": "group",
@@ -218,8 +453,18 @@
     },
     {
       "kind": "group",
+      "id": "nomtoc-westbank",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "group",
       "id": "north-bay",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "group",
+      "id": "orange-beach-perdido",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "group",
@@ -233,13 +478,33 @@
     },
     {
       "kind": "group",
+      "id": "pearl-river-lions",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "group",
       "id": "pine-island",
       "appeared": "2026-11-23"
     },
     {
       "kind": "group",
+      "id": "pineville-main",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
+      "id": "plaquemine-belleview",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
       "id": "real-people",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "group",
+      "id": "saraland-us-43",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "group",
@@ -255,6 +520,26 @@
       "kind": "group",
       "id": "second-street",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "group",
+      "id": "shreveport-centaur-gemini",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
+      "id": "shreveport-harambee",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "group",
+      "id": "shreveport-highland",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "group",
+      "id": "shreveport-sobek",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "group",
@@ -275,6 +560,26 @@
       "kind": "group",
       "id": "st-pauls",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "group",
+      "id": "thibodaux-stadium",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "notice",
+      "id": "al-central-closure-2026-1",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "notice",
+      "id": "al-central-tow-2026-1",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "notice",
+      "id": "al-north-closure-2026-1",
+      "appeared": "2026-12-18"
     },
     {
       "kind": "notice",
@@ -420,6 +725,71 @@
       "kind": "notice",
       "id": "jefferson-bus-detours-2026",
       "appeared": "2026-12-10"
+    },
+    {
+      "kind": "notice",
+      "id": "la-acadiana-bus-2026-1",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "notice",
+      "id": "la-acadiana-closure-2026-1",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "notice",
+      "id": "la-acadiana-tow-2026-1",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "notice",
+      "id": "la-bayou-closure-2026-1",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "notice",
+      "id": "la-bayou-tow-2026-1",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "notice",
+      "id": "la-capital-closure-2026-1",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "notice",
+      "id": "la-capital-closure-2026-2",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "notice",
+      "id": "la-capital-closure-2027-1",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "notice",
+      "id": "la-north-closure-2026-1",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "notice",
+      "id": "la-north-closure-2026-2",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "notice",
+      "id": "la-north-tow-2026-1",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "notice",
+      "id": "la-southwest-closure-2026-1",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "notice",
+      "id": "la-southwest-tow-2026-1",
+      "appeared": "2026-12-18"
     },
     {
       "kind": "notice",
@@ -993,8 +1363,28 @@
     },
     {
       "kind": "publisher",
+      "id": "ascension-parish-tourism",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "assumption-sheriff",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
+      "id": "avoyelles-online-news",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "avoyelles-today",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "publisher",
+      "id": "baldwin-county",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "publisher",
@@ -1005,6 +1395,16 @@
       "kind": "publisher",
       "id": "biloxi-second-liners",
       "appeared": "2026-11-24"
+    },
+    {
+      "kind": "publisher",
+      "id": "boardwalk-realty",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "bogalusa-daily-news",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "publisher",
@@ -1033,8 +1433,28 @@
     },
     {
       "kind": "publisher",
+      "id": "carnegie-carnival",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
       "id": "carnival-association-of-long-beach",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "publisher",
+      "id": "carnival-in-covington",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "city-of-auburn",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "publisher",
+      "id": "city-of-baton-rouge",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "publisher",
@@ -1053,6 +1473,11 @@
     },
     {
       "kind": "publisher",
+      "id": "city-of-donaldsonville",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "city-of-gretna",
       "appeared": "2026-12-14"
     },
@@ -1063,6 +1488,11 @@
     },
     {
       "kind": "publisher",
+      "id": "city-of-huntsville",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
       "id": "city-of-kenner",
       "appeared": "2026-12-14"
     },
@@ -1070,6 +1500,16 @@
       "kind": "publisher",
       "id": "city-of-lafayette",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "publisher",
+      "id": "city-of-loxley",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "city-of-mandeville",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "publisher",
@@ -1088,6 +1528,31 @@
     },
     {
       "kind": "publisher",
+      "id": "city-of-prattville",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
+      "id": "city-of-scott",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "city-of-shreveport",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "city-of-sulphur",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "city-of-youngsville",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "coast-transit-authority",
       "appeared": "2026-11-23"
     },
@@ -1095,6 +1560,16 @@
       "kind": "publisher",
       "id": "coastal-mississippi",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "publisher",
+      "id": "cullman-chamber",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
+      "id": "desoto-county-news",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "publisher",
@@ -1108,6 +1583,21 @@
     },
     {
       "kind": "publisher",
+      "id": "explore-natchitoches",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "festivals-in-america",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "foley-news",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "funky-uptown-krewe",
       "appeared": "2026-12-15"
     },
@@ -1115,6 +1605,11 @@
       "kind": "publisher",
       "id": "gazebo-gazette",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "publisher",
+      "id": "greater-gadsden",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "publisher",
@@ -1138,13 +1633,33 @@
     },
     {
       "kind": "publisher",
+      "id": "happeningnext",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "houma-times",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "iberia-tourism",
       "appeared": "2026-12-14"
     },
     {
       "kind": "publisher",
+      "id": "iberville-parish",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "jefferson-parish",
       "appeared": "2026-12-10"
+    },
+    {
+      "kind": "publisher",
+      "id": "jones-county-sheriff",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "publisher",
@@ -1158,8 +1673,78 @@
     },
     {
       "kind": "publisher",
+      "id": "knoe",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
+      "id": "kqki-news",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-boheme",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-de-bluff",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-de-riviere",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-de-tigris",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-des-canailles",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-du-vieux",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-mosaique",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-antheia",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-artemis",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-athena",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "krewe-of-bacchus",
       "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-barkus",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-bilge",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "publisher",
@@ -1178,6 +1763,11 @@
     },
     {
       "kind": "publisher",
+      "id": "krewe-of-chemin-neuf",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "krewe-of-chewbacchus",
       "appeared": "2026-12-15"
     },
@@ -1193,8 +1783,33 @@
     },
     {
       "kind": "publisher",
+      "id": "krewe-of-cork",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-denham-springs",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-dionysos",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "krewe-of-endymion",
       "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-eve",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-excalibur",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "publisher",
@@ -1213,6 +1828,21 @@
     },
     {
       "kind": "publisher",
+      "id": "krewe-of-houmas",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-hyacinthians",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-isis",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "krewe-of-janus",
       "appeared": "2026-12-14"
     },
@@ -1223,6 +1853,11 @@
     },
     {
       "kind": "publisher",
+      "id": "krewe-of-king-arthur",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "publisher",
       "id": "krewe-of-mid-city",
       "appeared": "2026-12-15"
     },
@@ -1230,6 +1865,16 @@
       "kind": "publisher",
       "id": "krewe-of-muses",
       "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-nandi",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-nefertiti",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "publisher",
@@ -1253,6 +1898,11 @@
     },
     {
       "kind": "publisher",
+      "id": "krewe-of-olympia",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "krewe-of-orion",
       "appeared": "2026-12-14"
     },
@@ -1273,8 +1923,23 @@
     },
     {
       "kind": "publisher",
+      "id": "krewe-of-poseidon",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "krewe-of-pygmalion",
       "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-rio-lafayette",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-shenandoah",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "publisher",
@@ -1293,6 +1958,21 @@
     },
     {
       "kind": "publisher",
+      "id": "krewe-of-st-catherine",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-tchefuncte",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "krewe-of-titans",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "krewe-of-tucks",
       "appeared": "2026-12-15"
     },
@@ -1303,8 +1983,48 @@
     },
     {
       "kind": "publisher",
+      "id": "lafourche-gazette",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "lafourche-tourism",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "lakecharles-com",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "legion-of-mars",
       "appeared": "2026-12-15"
+    },
+    {
+      "kind": "publisher",
+      "id": "livingston-parish-chamber",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "louisiana-deals",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "louisiana-dotd",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "publisher",
+      "id": "louisiana-river-parishes",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "mardi-gras-southwest-louisiana",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "publisher",
@@ -1313,13 +2033,33 @@
     },
     {
       "kind": "publisher",
+      "id": "mid-city-gras",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "millbrook-revelers",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
       "id": "minden-main-street",
       "appeared": "2026-12-14"
     },
     {
       "kind": "publisher",
+      "id": "mississippi-main-street",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
       "id": "mobile-county",
       "appeared": "2026-12-10"
+    },
+    {
+      "kind": "publisher",
+      "id": "mobile-mask",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "publisher",
@@ -1343,6 +2083,16 @@
     },
     {
       "kind": "publisher",
+      "id": "mystic-mutts",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "mytown-boring-parts",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
       "id": "natchitoches-parish-journal",
       "appeared": "2026-12-14"
     },
@@ -1358,8 +2108,18 @@
     },
     {
       "kind": "publisher",
+      "id": "new-orleans-one-stop",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "new-orleans-rta",
       "appeared": "2026-12-10"
+    },
+    {
+      "kind": "publisher",
+      "id": "newcomers-club",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "publisher",
@@ -1378,8 +2138,38 @@
     },
     {
       "kind": "publisher",
+      "id": "omega-hammond",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "onlooker",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "order-of-cimarron",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
+      "id": "pointe-coupee-news",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "rapides-parish-journal",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "publisher",
+      "id": "red-river-parish-journal",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "royal-krewe-royalty",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "publisher",
@@ -1393,6 +2183,11 @@
     },
     {
       "kind": "publisher",
+      "id": "st-john-the-baptist-parish",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "st-landry-tourism",
       "appeared": "2026-12-14"
     },
@@ -1400,6 +2195,11 @@
       "kind": "publisher",
       "id": "st-pauls-carnival-association",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "publisher",
+      "id": "stayhappening",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "publisher",
@@ -1413,8 +2213,48 @@
     },
     {
       "kind": "publisher",
+      "id": "the-louisiana-record",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "the-wharf",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "thibodaux-police",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "town-of-addis",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
+      "id": "town-of-gramercy",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
       "id": "town-of-grand-isle",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "publisher",
+      "id": "travel-avoyelles",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "vermilion-tourism",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "vernon-tourism",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "publisher",
@@ -1435,6 +2275,11 @@
       "kind": "publisher",
       "id": "visit-lake-charles",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "publisher",
+      "id": "visit-meridian",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "publisher",
@@ -1463,13 +2308,33 @@
     },
     {
       "kind": "publisher",
+      "id": "webster-tourism",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
       "id": "west-baton-rouge-tourism",
       "appeared": "2026-12-14"
     },
     {
       "kind": "publisher",
+      "id": "where-yat",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "publisher",
+      "id": "winn-parish-journal",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "publisher",
       "id": "wlox",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "publisher",
+      "id": "wtvy",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "publisher",
@@ -1483,8 +2348,23 @@
     },
     {
       "kind": "region",
+      "id": "al-central",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "region",
       "id": "al-mobile",
       "appeared": "2026-12-09"
+    },
+    {
+      "kind": "region",
+      "id": "al-north",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "region",
+      "id": "al-wiregrass",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "region",
@@ -1522,6 +2402,16 @@
       "appeared": "2026-11-23"
     },
     {
+      "kind": "region",
+      "id": "ms-north",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "region",
+      "id": "ms-pines",
+      "appeared": "2026-12-17"
+    },
+    {
       "kind": "series",
       "id": "addis-firemans",
       "appeared": "2026-12-14"
@@ -1543,6 +2433,11 @@
     },
     {
       "kind": "series",
+      "id": "azalea-dles-femmes",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "series",
       "id": "baldwin-mardi-gras",
       "appeared": "2026-12-14"
     },
@@ -1550,6 +2445,11 @@
       "kind": "series",
       "id": "barkloxi",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "series",
+      "id": "bayou-mardi-gras-association",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "series",
@@ -1575,6 +2475,11 @@
       "kind": "series",
       "id": "carencro-mardi-gras",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "series",
+      "id": "carnegie-carnival-parade",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "series",
@@ -1613,6 +2518,11 @@
     },
     {
       "kind": "series",
+      "id": "coushatta-mardi-gras",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
       "id": "covington-lions-club",
       "appeared": "2026-12-09"
     },
@@ -1620,6 +2530,16 @@
       "kind": "series",
       "id": "crewe-of-columbus",
       "appeared": "2026-12-09"
+    },
+    {
+      "kind": "series",
+      "id": "cullman-mardi-gras-parade",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
+      "id": "dage",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "series",
@@ -1683,6 +2603,11 @@
     },
     {
       "kind": "series",
+      "id": "gadsden-mardi-gras-parade",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
       "id": "gautier",
       "appeared": "2026-11-23"
     },
@@ -1718,6 +2643,16 @@
     },
     {
       "kind": "series",
+      "id": "hattiesburg-caerus-mardi-gras-parade",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
+      "id": "huntsville-mardi-gras-grand-parade",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
       "id": "infant-mystics",
       "appeared": "2026-12-09"
     },
@@ -1730,6 +2665,11 @@
       "kind": "series",
       "id": "jcca",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "series",
+      "id": "jeanerette-mardi-gras",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "series",
@@ -1818,6 +2758,16 @@
     },
     {
       "kind": "series",
+      "id": "krewe-chic-a-la-pie",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "series",
+      "id": "krewe-de-bluff-lamour-rouler",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
       "id": "krewe-de-bonne-terre",
       "appeared": "2026-12-14"
     },
@@ -1843,8 +2793,18 @@
     },
     {
       "kind": "series",
+      "id": "krewe-de-riviere",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "series",
       "id": "krewe-de-secondline",
       "appeared": "2026-12-09"
+    },
+    {
+      "kind": "series",
+      "id": "krewe-de-tigris-mardi-gras-parade",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "series",
@@ -1915,6 +2875,11 @@
       "kind": "series",
       "id": "krewe-of-aquarius",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "series",
+      "id": "krewe-of-aquarius-logansport",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "series",
@@ -2063,6 +3028,11 @@
     },
     {
       "kind": "series",
+      "id": "krewe-of-darbonne",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
       "id": "krewe-of-denham-springs",
       "appeared": "2026-12-14"
     },
@@ -2100,6 +3070,11 @@
       "kind": "series",
       "id": "krewe-of-du-monde",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "series",
+      "id": "krewe-of-dville",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "series",
@@ -2150,6 +3125,11 @@
       "kind": "series",
       "id": "krewe-of-ghana",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "series",
+      "id": "krewe-of-gheens",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "series",
@@ -2238,6 +3218,16 @@
     },
     {
       "kind": "series",
+      "id": "krewe-of-kingfish",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
+      "id": "krewe-of-kings",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "series",
       "id": "krewe-of-krewes",
       "appeared": "2026-12-14"
     },
@@ -2258,6 +3248,11 @@
     },
     {
       "kind": "series",
+      "id": "krewe-of-mac",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
       "id": "krewe-of-mardi-gras-houma",
       "appeared": "2026-12-14"
     },
@@ -2275,6 +3270,11 @@
       "kind": "series",
       "id": "krewe-of-mid-city",
       "appeared": "2026-12-09"
+    },
+    {
+      "kind": "series",
+      "id": "krewe-of-midas",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "series",
@@ -2343,6 +3343,11 @@
     },
     {
       "kind": "series",
+      "id": "krewe-of-omega-hammond",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "series",
       "id": "krewe-of-omega-lake-charles",
       "appeared": "2026-12-14"
     },
@@ -2370,6 +3375,11 @@
       "kind": "series",
       "id": "krewe-of-paws",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "series",
+      "id": "krewe-of-pearl",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "series",
@@ -2405,6 +3415,11 @@
       "kind": "series",
       "id": "krewe-of-rio",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "series",
+      "id": "krewe-of-rosethorne",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "series",
@@ -2448,6 +3463,11 @@
     },
     {
       "kind": "series",
+      "id": "krewe-of-st-catherine",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
       "id": "krewe-of-symphony",
       "appeared": "2026-12-09"
     },
@@ -2465,6 +3485,11 @@
       "kind": "series",
       "id": "krewe-of-terreanians",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "series",
+      "id": "krewe-of-the-9",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "series",
@@ -2498,6 +3523,11 @@
     },
     {
       "kind": "series",
+      "id": "krewe-of-vuu-duu",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
       "id": "krewe-of-waguns",
       "appeared": "2026-12-14"
     },
@@ -2515,6 +3545,11 @@
       "kind": "series",
       "id": "krewedelusion",
       "appeared": "2026-12-09"
+    },
+    {
+      "kind": "series",
+      "id": "la-petite-parade-headland",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "series",
@@ -2583,6 +3618,11 @@
     },
     {
       "kind": "series",
+      "id": "laurel-fop-mardi-gras-parade",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
       "id": "le-krewe-de-bienville",
       "appeared": "2026-12-09"
     },
@@ -2590,6 +3630,11 @@
       "kind": "series",
       "id": "lebeau-mardi-gras",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "series",
+      "id": "leesville-mardi-gras",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "series",
@@ -2658,8 +3703,18 @@
     },
     {
       "kind": "series",
+      "id": "many-mardi-gras",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
       "id": "mardi-gras-in-olde-towne",
       "appeared": "2026-12-10"
+    },
+    {
+      "kind": "series",
+      "id": "maringouin-mardi-gras",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "series",
@@ -2673,6 +3728,11 @@
     },
     {
       "kind": "series",
+      "id": "meridian-dog-parade",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
       "id": "metro-soileau",
       "appeared": "2026-12-14"
     },
@@ -2680,6 +3740,11 @@
       "kind": "series",
       "id": "mid-city-gras",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "series",
+      "id": "millbrook-revelers-mardi-gras-parade",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "series",
@@ -2823,6 +3888,11 @@
     },
     {
       "kind": "series",
+      "id": "olive-branch-mardi-gras-parade",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "series",
       "id": "opelousas-mardi-gras",
       "appeared": "2026-12-14"
     },
@@ -2845,6 +3915,11 @@
       "kind": "series",
       "id": "order-of-butterfly-maidens",
       "appeared": "2026-12-09"
+    },
+    {
+      "kind": "series",
+      "id": "order-of-cimarron-mardi-gras-parade",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "series",
@@ -2943,8 +4018,18 @@
     },
     {
       "kind": "series",
+      "id": "pleasure-island-revelers",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "series",
       "id": "pointe-coupee-carnival-club",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "series",
+      "id": "prattville-mardi-gras-parade",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "series",
@@ -2960,6 +4045,16 @@
       "kind": "series",
       "id": "real-people",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "series",
+      "id": "royal-krewe-of-royalty",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "series",
+      "id": "scott-mardi-gras",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "series",
@@ -3008,6 +4103,16 @@
     },
     {
       "kind": "series",
+      "id": "springhill-main-street",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "series",
+      "id": "st-martinville-newcomers",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "series",
       "id": "st-pauls",
       "appeared": "2026-11-23"
     },
@@ -3015,6 +4120,16 @@
       "kind": "series",
       "id": "st-tammany-kids-krewe",
       "appeared": "2026-12-10"
+    },
+    {
+      "kind": "series",
+      "id": "stonebridge-mardi-gras",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "series",
+      "id": "sunset-kidz-wagon",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "series",
@@ -3028,8 +4143,23 @@
     },
     {
       "kind": "series",
+      "id": "vinton-mardi-gras",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "series",
       "id": "welsh-mardi-gras",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "series",
+      "id": "white-castle-mardi-gras",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "series",
+      "id": "youngsville-mardi-gras",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "series",
@@ -3053,13 +4183,58 @@
     },
     {
       "kind": "source",
+      "id": "addis-firemans-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "alexandria-krewes-route-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
       "id": "alexandria-mardi-gras-2027",
       "appeared": "2026-12-14"
     },
     {
       "kind": "source",
+      "id": "artemis-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "ascension-parish-tourism-krewe-of-ascension-mambo-mar-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "auburn-parade-closures-2026",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
       "id": "avoyelles-today-2026",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "source",
+      "id": "azalea-dles-femmes-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "bacchus-2027",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "barkus-route-map-2026",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "bayou-mardi-gras-association-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
@@ -3075,6 +4250,21 @@
       "kind": "source",
       "id": "biloxi-safety-2026",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "source",
+      "id": "bogalusa-daily-news-mcca-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "bogue-falaya-second-line-route-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "boheme-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
@@ -3098,8 +4288,23 @@
     },
     {
       "kind": "source",
+      "id": "canailles-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
       "id": "carencro-2027",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "source",
+      "id": "carencro-mardi-gras-route-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "carnegie-carnival-parade-2027",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "source",
@@ -3110,6 +4315,16 @@
       "kind": "source",
       "id": "chandygras",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "source",
+      "id": "chemin-neuf-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "chewbacchus-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
@@ -3163,6 +4378,26 @@
     },
     {
       "kind": "source",
+      "id": "cullman-mardi-gras-parade-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "dage-route-2022",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "dauphin-island-parades-route-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "denham-springs-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
       "id": "diamondhead-city",
       "appeared": "2026-11-23"
     },
@@ -3173,8 +4408,28 @@
     },
     {
       "kind": "source",
+      "id": "dionysos-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "dotd-oshun-2026",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
       "id": "downtown-br-2027",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "source",
+      "id": "du-vieux-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "endymion-2027",
+      "appeared": "2026-12-18"
     },
     {
       "kind": "source",
@@ -3183,8 +4438,24 @@
     },
     {
       "kind": "source",
+      "id": "foley-mardi-gras-route-2020",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "funky-uptown-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
       "id": "funky-uptown-krewe-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "gadsden-mardi-gras-parade-2027",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "source",
@@ -3243,8 +4514,18 @@
     },
     {
       "kind": "source",
+      "id": "hattiesburg-caerus-mardi-gras-parade-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
       "id": "herald-guide-lul-2026",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "source",
+      "id": "hermes-2027",
+      "appeared": "2026-12-18"
     },
     {
       "kind": "source",
@@ -3253,13 +4534,38 @@
     },
     {
       "kind": "source",
+      "id": "huntsville-mardi-gras-grand-parade-2026",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
       "id": "iberia-tourism-2027",
       "appeared": "2026-12-14"
     },
     {
       "kind": "source",
+      "id": "iowa-chicken-run-route-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
       "id": "janus-2027",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "source",
+      "id": "janus-parade-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "jeanerette-mardi-gras-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "joan-of-arc-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
@@ -3283,88 +4589,425 @@
     },
     {
       "kind": "source",
+      "id": "king-arthur-2027",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-chic-a-la-pie-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-de-bluff-lamour-rouler-2026",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-de-bonne-terre-route-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-de-riviere-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-de-riviere-site-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-de-tigris-mardi-gras-parade-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-des-couyons-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-du-bon-temps-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-mosaique-route-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-adonis-route-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-antheia-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-athena-golden-meadow-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-athena-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
       "id": "krewe-of-bacchus-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-barkus-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-bilge-route-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-bilge-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-bogue-fayala-site-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
       "id": "krewe-of-bosom-buddies-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-bosom-buddies-route-2026",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
       "id": "krewe-of-carrollton-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-carrollton-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-centaur-route",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-chahta-route-2026",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
       "id": "krewe-of-chewbacchus-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-chewbacchus-route-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-choupic-2027",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "source",
       "id": "krewe-of-cleopatra-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-cleopatra-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-comogo-route-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-cork-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-darbonne-2026",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-denham-springs-route-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-des-allemands-route-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-dionysos-route",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-driftwood-route-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-dville-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
       "id": "krewe-of-endymion-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-eve-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-excalibur-site-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
       "id": "krewe-of-freret-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-freret-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-gheens-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-harambee-route-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-houmas-route",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-hyacinthians-route-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-isis-site-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
       "id": "krewe-of-joan-of-arc-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-kingfish-2025",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-kings-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-kuties-route-2024",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-mac-2026",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "source",
       "id": "krewe-of-mid-city-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-midas-2026",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-mullet-mates-route-2026",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
       "id": "krewe-of-muses-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-nandi-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-nefertiti-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-nereids-2027",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "source",
       "id": "krewe-of-nomtoc-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
     },
     {
       "kind": "source",
       "id": "krewe-of-okeanos-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-olympia-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-omega-hammond-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
       "id": "krewe-of-orpheus-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
     },
     {
       "kind": "source",
       "id": "krewe-of-oshun-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-pearl-2027",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "source",
       "id": "krewe-of-pontchartrain-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-pontchartrain-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-poseidon-site-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
       "id": "krewe-of-pygmalion-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-rosethorne-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-st-catherine-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-tchefuncte-route",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-tee-caillou-route-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-terreanians-route-2025",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-the-9-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-titans-site-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
       "id": "krewe-of-tucks-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-versailles-route-2014",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "krewe-of-vuu-duu-2026",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "source",
@@ -3373,13 +5016,149 @@
     },
     {
       "kind": "source",
+      "id": "la-petite-parade-headland-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
       "id": "lafayette-2026",
       "appeared": "2026-12-14"
     },
     {
       "kind": "source",
+      "id": "lafayette-route-map-2026",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "lafourche-gazette-apollo-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "lafourche-tourism-krewe-of-chronos-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "lafourche-tourism-krewe-of-shaka-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "lafourche-tourism-krewe-of-versailles-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "lake-arthur-mardi-gras-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "lake-charles-krewe-of-barkus-route",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "laurel-fop-mardi-gras-parade-2026",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "leesville-mardi-gras-2026",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
       "id": "legion-of-mars-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "legion-of-mars-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "livonia-carnival-association-route-2023",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "louisiana-record-mambo-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "mande-kings-day-route-2023",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "many-mardi-gras-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "maringouin-mardi-gras-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "marksville-mardi-gras-route-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "meridian-dog-parade-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "mgno-krewe-boheme-route-2027",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "mgno-krewe-du-vieux-route-2027",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "mgno-krewe-of-bush-route-2027",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "mgno-krewe-of-cork-route-2027",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "mgno-krewe-of-eve-route-2027",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "mgno-krewe-of-folsom-route-2027",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "mgno-krewe-of-nomtoc-route-2027",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "mgno-krewe-of-pearl-river-lions-club-route-2027",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "mgno-krewedelusion-route-2027",
+      "appeared": "2026-12-18"
     },
     {
       "kind": "source",
@@ -3403,6 +5182,61 @@
     },
     {
       "kind": "source",
+      "id": "mgno-tit-rex-route-2027",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "mgswla-childrens-parade-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "mgswla-jeeps-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "mgswla-krewe-of-krewes-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "mgswla-lighted-boat-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "mgswla-merchants-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "mgswla-motorgras-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "mgswla-second-line-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "mid-city-gras-route-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "mid-city-gras-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "millbrook-revelers-mardi-gras-parade-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
       "id": "minden-main-street-2027",
       "appeared": "2026-12-14"
     },
@@ -3420,6 +5254,11 @@
       "kind": "source",
       "id": "mobile-info-2026",
       "appeared": "2026-12-10"
+    },
+    {
+      "kind": "source",
+      "id": "mobile-mask-parade-schedule-routes-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
@@ -3483,8 +5322,23 @@
     },
     {
       "kind": "source",
+      "id": "moonpies-on-main-route-2025",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "mosaique-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
       "id": "msgcca",
       "appeared": "2026-11-23"
+    },
+    {
+      "kind": "source",
+      "id": "muses-2027",
+      "appeared": "2026-12-18"
     },
     {
       "kind": "source",
@@ -3493,18 +5347,36 @@
     },
     {
       "kind": "source",
+      "id": "mutts-parade-map",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
       "id": "mystic-krewe-of-barkus-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
     },
     {
       "kind": "source",
       "id": "mystic-krewe-of-femme-fatale-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
     },
     {
       "kind": "source",
       "id": "mystic-krewe-of-hermes-2027",
-      "appeared": "2026-12-15"
+      "appeared": "2026-12-15",
+      "gone": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "mystic-krewe-of-music-route-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "mystic-mutts-of-revelry-route-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
@@ -3525,6 +5397,11 @@
       "kind": "source",
       "id": "nereids-site",
       "appeared": "2026-11-24"
+    },
+    {
+      "kind": "source",
+      "id": "new-roads-parades-route-2026",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
@@ -3553,6 +5430,11 @@
     },
     {
       "kind": "source",
+      "id": "nomtoc-site-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
       "id": "northshore-2026",
       "appeared": "2026-12-10"
     },
@@ -3563,8 +5445,33 @@
     },
     {
       "kind": "source",
+      "id": "oak-park-elementary-route-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "okeanos-2027",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "olive-branch-mardi-gras-parade-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
       "id": "orange-beach-city-2027",
       "appeared": "2026-12-10"
+    },
+    {
+      "kind": "source",
+      "id": "orange-beach-mardi-gras-route-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "order-of-cimarron-mardi-gras-parade-2027",
+      "appeared": "2026-12-17"
     },
     {
       "kind": "source",
@@ -3583,8 +5490,43 @@
     },
     {
       "kind": "source",
+      "id": "oshun-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "pineville-night-of-lights-route-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "pleasure-island-revelers-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "prattville-mardi-gras-parade-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "pygmalion-2027",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
       "id": "rapides-journal-pineville-2026",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "source",
+      "id": "rio-lafayette-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "royal-krewe-of-royalty-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
@@ -3598,13 +5540,43 @@
     },
     {
       "kind": "source",
+      "id": "scott-mardi-gras-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
       "id": "second-liners-site",
       "appeared": "2026-11-24"
     },
     {
       "kind": "source",
+      "id": "shenandoah-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
       "id": "shoebeboozie",
       "appeared": "2026-12-09"
+    },
+    {
+      "kind": "source",
+      "id": "shreveport-centaur-gemini-psa-2024",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "shreveport-centaur-gemini-route-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "shreveport-spd-safety-2026",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "sjb-council-minutes-2026-11-10",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
@@ -3623,13 +5595,33 @@
     },
     {
       "kind": "source",
+      "id": "southdowns-route-2024",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
       "id": "spanish-town-2027",
       "appeared": "2026-12-14"
     },
     {
       "kind": "source",
+      "id": "spanish-town-parade-map-2027",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "springhill-main-street-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
       "id": "st-landry-2027",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "source",
+      "id": "st-martinville-newcomers-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
@@ -3643,8 +5635,33 @@
     },
     {
       "kind": "source",
+      "id": "stonebridge-mardi-gras-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "sunset-kidz-wagon-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
       "id": "talk-radio-960-2027",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "source",
+      "id": "thibodaux-police-route-2026",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "travel-avoyelles-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "tucks-2027",
+      "appeared": "2026-12-18"
     },
     {
       "kind": "source",
@@ -3655,6 +5672,11 @@
       "kind": "source",
       "id": "vbr-mardi-gras-2027",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "source",
+      "id": "visit-baton-rouge-krewe-of-oshun-parade-and-fe-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
@@ -3673,8 +5695,33 @@
     },
     {
       "kind": "source",
+      "id": "visit-lake-charles-46273-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "visit-lake-charles-46276-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "visit-lake-charles-46277-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
+      "id": "visit-lake-charles-49073-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
       "id": "visit-lake-charles-events-2027",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "source",
+      "id": "visit-lake-charles-family-2027",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
@@ -3698,6 +5745,11 @@
     },
     {
       "kind": "source",
+      "id": "wafb-downtown-route-2026",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
       "id": "wbr-parades-2026",
       "appeared": "2026-12-14"
     },
@@ -3710,6 +5762,21 @@
       "kind": "source",
       "id": "wbrz-new-roads-2026",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "source",
+      "id": "wbrz-new-roads-closures-2026",
+      "appeared": "2026-12-18"
+    },
+    {
+      "kind": "source",
+      "id": "welsh-mardi-gras-2027",
+      "appeared": "2026-12-17"
+    },
+    {
+      "kind": "source",
+      "id": "white-castle-mardi-gras-2026",
+      "appeared": "2026-12-16"
     },
     {
       "kind": "source",
@@ -3773,8 +5840,18 @@
     },
     {
       "kind": "source",
+      "id": "youngsville-mardi-gras-2027",
+      "appeared": "2026-12-16"
+    },
+    {
+      "kind": "source",
       "id": "zachary-2027",
       "appeared": "2026-12-14"
+    },
+    {
+      "kind": "source",
+      "id": "zachary-mardi-gras-route-2026",
+      "appeared": "2026-12-16"
     }
   ]
 }
