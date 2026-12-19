@@ -33,7 +33,7 @@ except ImportError:  # pragma: no cover
 HERE = os.path.dirname(os.path.abspath(__file__))
 GPKG = os.path.join(HERE, "mobile", "mardi-gras.gpkg")
 OUTDIR = os.path.join(HERE, "qfield")
-VERSION = "v11"
+VERSION = "v12"
 NAME = "mardi-gras-nola-" + VERSION  # a new name per version: QField remembers the view of a project by name
 START = (-90.1200, 29.9150, -90.0450, 29.9750)  # New Orleans, Uptown to the Quarter: west, south, east, north
 if not os.path.exists(GPKG):
