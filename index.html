@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mardi Gras Mambo: explore the map</title>
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<style>.fork-note{font-size:12px;opacity:.92;margin:0 12px;flex:1;text-align:center}@media(max-width:760px){.fork-note{display:none}}</style>
+</head>
+<body>
+<header>
+  <h1>Explore the map</h1>
+  <small class="fork-note">Unofficial experiment from a fork of Mardi Gras Mambo. Check the organizer's page before you go.</small>
+  <a class="header-link" href="#download">Offline phone file</a>
+  <button id="help-open" type="button">How to use</button>
+</header>
+<aside id="panel" aria-label="Map layers and filters">
+  <section>
+    <h2>Find</h2>
+    <label class="field">Search parades or routes
+      <input id="search" type="search" placeholder="Type a name, town or route" autocomplete="off">
+    </label>
+    <ul id="results" aria-live="polite"></ul>
+    <label class="field">Jump to
+      <select id="jump"></select>
+    </label>
+  </section>
+  <section id="route-panel" hidden aria-live="polite"></section>
+  <section>
+    <h2>Views</h2>
+    <div id="themes" role="group" aria-label="One-tap views"></div>
+  </section>
+  <section>
+    <h2>Layers</h2>
+    <fieldset><legend>Parades (2027)</legend>
+      <label><span class="dot" style="background:#1b7f3b"></span><input type="checkbox" data-ev="confirmed" checked> Confirmed <small id="n-confirmed"></small></label>
+      <label><span class="dot" style="background:#1971c2"></span><input type="checkbox" data-ev="reported" checked> Reported <small id="n-reported"></small></label>
+      <label><span class="dot" style="background:#868e96"></span><input type="checkbox" data-ev="expected" checked> Expected <small id="n-expected"></small></label>
+      <label><input type="checkbox" id="l-routes" checked> Draw each parade's route</label>
+    </fieldset>
+    <fieldset id="near-services"><legend>Near the routes: services</legend></fieldset>
+    <fieldset id="near-drinks"><legend>Near the routes: drinks and fuel</legend></fieldset>
+    <fieldset id="near-food"><legend>Near the routes: food and nightlife (off until you tick them)</legend></fieldset>
+    <fieldset id="near-smoke"><legend>Near the routes: smoke shops and dispensaries (off until you tick them)</legend></fieldset>
+    <fieldset id="statewide"><legend>Statewide, all of Louisiana, not only near a route (off until you tick them)</legend>
+      <p class="note" id="sw-note">Loads when you tick one. Volunteer-edited map data: places may be missing, moved or closed.</p>
+    </fieldset>
+    <fieldset><legend>Getting there</legend>
+      <label><input type="checkbox" id="l-walking"> Walking paths to the route <small id="n-walking"></small></label>
+    </fieldset>
+    <fieldset><legend>Base</legend>
+      <label><input type="checkbox" id="l-regions" checked> Region boxes</label>
+    </fieldset>
+    <label class="field">Show places within <output id="feet-out">1500</output> feet of a route
+      <input id="feet" type="range" min="100" max="1500" step="100" value="1500">
+    </label>
+  </section>
+  <section id="download">
+    <h2>Use it with no signal (QField)</h2>
+    <p><b>Step 1.</b> Download the project file, about 4 MB:</p>
+    <p><a id="download-link" class="button" href="mardi-gras-nola.zip" download>Download mardi-gras-nola.zip</a></p>
+    <p><b>Step 2.</b> Install <a href="https://qfield.org/" target="_blank" rel="noopener noreferrer">QField</a>, a free app for iPhone, iPad and Android.</p>
+    <p><b>Step 3.</b> Open the file in QField.</p>
+    <h3>iPhone or iPad</h3>
+    <ol>
+      <li>Download the file. It lands in the Files app (Downloads). You can also move it to iCloud Drive.</li>
+      <li>Open the <b>Files</b> app, find <code>mardi-gras-nola.zip</code> and tap it, or press and hold and choose <b>Share</b>, then choose <b>QField</b>.</li>
+      <li>QField imports the project. Open it from QField's project list.</li>
+    </ol>
+    <h3>Android</h3>
+    <ol>
+      <li>Download the file. It lands in your Downloads folder.</li>
+      <li>Open <b>QField</b>, tap the <b>+</b> button at the bottom right and choose <b>Import project from ZIP</b>.</li>
+      <li>Pick <code>mardi-gras-nola.zip</code> from Downloads, then open the project from the list.</li>
+    </ol>
+    <h3>Then try it with no signal</h3>
+    <ol>
+      <li>Turn on airplane mode and open the project. It opens on New Orleans.</li>
+      <li>Tap a parade dot or a route line for its card. Parades, routes, places and walking paths all work with no signal.</li>
+      <li>The street map underneath needs signal. With none, zoom in and the offline streets draw.</li>
+    </ol>
+    <p class="note">Getting a newer file later? Delete the old project in QField first: QField remembers a project's view by its name. The iPhone steps were tested. The Android steps follow <a href="https://docs.qfield.org/how-to/general/projects/" target="_blank" rel="noopener noreferrer">QField's documentation</a> and have not been tested.</p>
+  </section>
+  <section class="legal">
+    <p>Dates come from the project's data: green is Confirmed on an organizer's, city's or transit authority's page, blue is Reported by tourism or news, gray is Expected from the usual slot.</p>
+    <p>Places come from OpenStreetMap, which volunteers edit. There are no hours, and a place may have closed. Restrooms here are leads, not a city's posted list. Walking paths are estimates along streets the map lists, at 3 miles an hour, not checked on the ground.</p>
+    <p>Hours are only what a volunteer typed into the map, and many places have none. Each place has a link that opens Google Maps for live hours and open or closed status.</p>
+    <p>Some of these places are for adults only. Check each city's rules on glass, to-go cups and open containers. Do not drink and drive.</p>
+    <p>Map data (c) OpenStreetMap contributors, Open Database License.</p>
+  </section>
+</aside>
+<div id="map" role="application" aria-label="Map"></div>
+
+<dialog id="help">
+  <h2>How to use this map</h2>
+  <ol>
+    <li><b>Move around.</b> Drag the map. Scroll or pinch to zoom. The map opens on New Orleans.</li>
+    <li><b>Pick a view.</b> The buttons under Views switch everything at once: Everything, Routes only, Parades only, Walking plan, Getting there, Drinks and fuel, Food and nightlife, Smoke and cannabis.</li>
+    <li><b>Read a route.</b> Each parade's route is drawn in its color: green Confirmed, blue Reported, gray Expected. Tap a line or a dot for the parade, the date and time, and how sure the date is.</li>
+    <li><b>See everything about one route.</b> Tap a route, or use Search. The panel on the left lists every parade on it with date, time and how sure, the places near it, and the walking paths to it with the minutes.</li>
+    <li><b>Set the distance.</b> The slider hides places farther than that many feet from a route.</li>
+    <li><b>Jump.</b> The Jump to list goes to New Orleans or any region.</li>
+  </ol>
+  <p>The full walkthrough is in <code>docs/explore-tutorial.md</code>.</p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
