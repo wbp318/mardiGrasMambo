@@ -27,9 +27,8 @@ How: read the cited page on the day, then `node scripts/add-run.mjs --series <id
 - [ ] Lafayette routes from cited route pages (issue 29); upstream drew its first Acadiana routes on 2026-12-18 (pull request 355), so check what is left first.
 - [ ] Rewrite the track-versus-line algorithm in C++ for QGIS core, if the owner wants it (issue 48; QGIS issue 68619). Nothing goes to the QGIS project without a yes.
 - [ ] Four New Orleans route traces to compare with the krewes' own route pages (issue 30).
-- [ ] Persona check findings (`node scripts/ci/persona.mjs`, 2026-12-19, current build). Not yet fixed in the page:
-  - Tab bar labels are 13 px; the checks want 14 px or more for an older reader.
-  - Map zoom buttons are 29 by 29 px and the map credit link is 14 px high.
+- [ ] Persona check findings (`node scripts/ci/persona.mjs`, 2026-12-19, current build). Tab labels (now 15 px) and the map zoom buttons (now 44 px) are fixed. Not yet fixed in the page:
+  - The map credit link is 14 px high (the credit text is required).
   - "See that day" on Today and five links on About are about 21 px high.
   - Nine controls on the list and seven on a parade page are under 48 px high (the bar for someone who has had a few).
   - Two sentences on About run 45 words.
