@@ -15,6 +15,7 @@ The live page is at [mardigrasmambo.app](https://mardigrasmambo.app/). The fork'
 | A layered explore web map with a QField download | `explore/`, `scripts/build-explore.mjs`, `publish-explore.mjs` | `docs/explore-tutorial.md` |
 | A QGIS plugin, Mardi Gras Tools | `qgis/plugin/` | `docs/qgis-plugin.md` |
 | A plan, what is done and what is not | | `docs/qgis-and-phone-plan.md` |
+| What is open now | | `docs/todo.md` |
 | Funding research for mapping work, linking this fork with a separate private research repository (no application made) | `funding/` | `funding/README.md` |
 
 One honest difference from the project's rules: the real site has no runtime dependency. The explore page vendors a map library (Leaflet, BSD-2) and is fork only.
