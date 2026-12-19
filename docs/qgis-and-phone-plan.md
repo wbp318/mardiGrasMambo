@@ -90,15 +90,19 @@ Added 2026-12-15: smoke shops, dispensaries, gentlemen's clubs, jazz clubs, come
 
 ## Upstream and others
 
-The upstream contribution rules say: for a new feature, open an issue first; one change per pull request. The maintainer's page (mardigrasmambo.app) is an installable offline-first site, so one "big" pull request of everything here would not fit. Sent so far, each at the owner's request:
+The upstream contribution rules say: for a new feature, open an issue first; one change per pull request. The maintainer's page (mardigrasmambo.app) is an installable offline-first site, so one "big" pull request of everything here would not fit. Sent so far, each at the owner's request, and where each stands on 2026-12-18:
 
-- **Louisiana data (#279, idea issue #278):** the maintainer took it, after two fixes (a start time with no cited page was set to unknown, and one source link now points at the parade page). Both are pushed; it waits for his merge.
-- **Traced routes (#284):** four Lake Charles and Alexandria routes as their own small pull request on top of #279. The map manifest is left alone, because he cuts the map release himself.
-- **Small ones:** #285 makes a manifest test pass on Windows, #286 links this fork's QGIS guide from `docs/how-it-works.md`, and #287 (a draft until #279 merges) adds parsers for the Visit Baton Rouge and Cajun Coast listing pages.
-- **Declined, so kept in this fork:** the QGIS tooling (#274, which he will close), the QGIS package pull request (#283, closed by us), the offline QField project, the QGIS plugin, the places layers and this explore map. Nothing upstream depends on them.
-- **Upstream idea issue #281:** an optional places-near-the-route layer, stating where it conflicts with the rules (nothing guessed, no person's name, no dependency, no paid service). No reply yet, and the answer to the pull request above suggests it stays here.
-- **QGIS project issue 68619:** a Processing algorithm to compare a GPS track with a reference line. No reply yet.
-- **A thank-you issue** on the repository of the site whose public API was used for a read-only cross-check (all 46 matched dates agreed, 28 of 30 routes agreed within 150 feet). None of that site's data is stored here.
+- **Louisiana data (#279, idea issue #278):** taken after two fixes (a start time with no cited page was set to unknown, and one source link now points at the parade page). Merged.
+- **Traced routes (#284):** four Lake Charles and Alexandria routes as their own small pull request. Merged. The map manifest was left alone, because the maintainer cuts the map release.
+- **Small ones, all merged:** #285 makes a manifest test pass on Windows, #286 links this fork's QGIS guide from `docs/how-it-works.md`, and #287 adds parsers for the Visit Baton Rouge and Cajun Coast listing pages.
+- **Date and source fixes:** #329 (Krewe of Janus and Krewe de Riviere cite their own pages) and #330 (five parades confirmed on their organizers' own pages) are merged. #331 (a children's parade in Monroe) was closed by us: children's parades are not wanted upstream for now.
+- **Open:** #363 rechecks seven early Louisiana runs for upstream issue #361 (runs the season bot cannot read). CI is green and it waits for review.
+- **Declined, so kept in this fork:** the QGIS tooling (#274, closed), the QGIS package pull request (#283, closed by us), the offline QField project, the QGIS plugin, the places layers and this explore map. Nothing upstream depends on them.
+- **Upstream idea issue #281:** an optional places-near-the-route layer. Closed as not planned. The places layers stay here.
+- **QGIS project issue 68619:** a Processing algorithm to compare a GPS track with a reference line. A QGIS maintainer answered that new algorithms must be written in C++, not Python, and that a pull request must follow the project's AI-use rules. Nothing more is planned.
+- **A thank-you issue** on the repository of the site whose public API was used for a read-only cross-check (all 46 matched dates agreed, 28 of 30 routes agreed within 150 feet). The owner answered, closed it, and said they are trying to source parade permits for times. None of that site's data is stored here.
+
+What the maintainer now does, so this fork need not: the route pipeline (upstream issue #320, with the review in #321 and #290), the Louisiana date passes (#292), parsers for the listing pages that can be read (#291) and the hand recheck of runs the bot cannot read (#361).
 
 He also welcomed parsers for the other listing pages. Visit Lake Charles and Explore Houma refuse automated readers, and the Monroe-West Monroe page still shows 2026, so those wait.
 

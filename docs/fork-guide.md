@@ -8,8 +8,8 @@ The live page is at [mardigrasmambo.app](https://mardigrasmambo.app/). The fork'
 
 | What | Where | Doc |
 |---|---|---|
-| Louisiana parades outside New Orleans, in five more regions (upstream pull request #279, accepted with two fixes and awaiting merge; four traced routes are upstream pull request #284) | `data/regions/la-*` | `docs/data-format.md` |
-| QGIS tooling to check traced routes (upstream pull request #274, which the maintainer declined; it stays here) | `scripts/qgis*.mjs`, `qgis/`, `lib/qgis-layers.mjs` | `docs/qgis.md` |
+| Louisiana parades outside New Orleans, in five more regions (upstream pull request #279, merged after two fixes; four traced routes are upstream pull request #284, also merged) | `data/regions/la-*` | `docs/data-format.md` |
+| QGIS tooling to check traced routes (upstream pull request #274, closed by the maintainer; it stays here) | `scripts/qgis*.mjs`, `qgis/`, `lib/qgis-layers.mjs` | `docs/qgis.md` |
 | Places near the routes, statewide places, places added by hand, walking paths, an offline street map | `scripts/nearby-places.mjs`, `statewide-places.mjs`, `places-by-hand.mjs` (the list is local and gitignored; `places/by-hand.example.json` shows the format), `walking-links.mjs`, `offline-basemap.mjs` | `docs/qgis.md` |
 | An offline QField phone project | `qgis/build-qfield.py`, `node scripts/qgis.mjs qfield` | `docs/qgis.md` |
 | A layered explore web map with a QField download | `explore/`, `scripts/build-explore.mjs`, `publish-explore.mjs` | `docs/explore-tutorial.md` |
