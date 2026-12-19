@@ -25,6 +25,7 @@ How: read the cited page on the day, then `node scripts/add-run.mjs --series <id
 - [ ] Test the QField download on an Android phone and fix the wording if it differs (issue 26).
 - [ ] Pin the one hand-added place that has no position (issue 25).
 - [ ] Lafayette routes from cited route pages (issue 29); upstream drew its first Acadiana routes on 2026-12-18 (pull request 355), so check what is left first.
+- [ ] Rewrite the track-versus-line algorithm in C++ for QGIS core, if the owner wants it (issue 48; QGIS issue 68619). Nothing goes to the QGIS project without a yes.
 - [ ] Four New Orleans route traces to compare with the krewes' own route pages (issue 30).
 
 ## Rules for any of it
