@@ -147,14 +147,14 @@ h3 { font-size: var(--fs-3); font-weight: 800; margin: var(--s5) 0 var(--s2); }
 /* ---------- The masthead ---------- */
 .site-header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); min-height: 60px; padding: var(--s2) max(var(--s4), calc((100% - var(--col)) / 2)); background: var(--paper); border-bottom: var(--bar) solid var(--ink); }
 .site-name { display: inline-flex; align-items: center; min-height: 44px; margin-right: auto; color: var(--ink); font: 900 1.125rem/1.05 var(--slab); letter-spacing: -.01em; text-decoration: none; }
-.about-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s1); color: var(--ink); font-weight: 700; text-decoration: none; }
+.about-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--s1); color: var(--ink); font-weight: 700; text-decoration: none; }
 .about-link:hover { text-decoration: underline; text-decoration-color: var(--line); }
-.theme-switch { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: var(--bar) solid var(--ink); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 700 var(--fs-2)/1 var(--sans); cursor: pointer; }
+.theme-switch { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 10px; border: var(--bar) solid var(--ink); border-radius: var(--r); background: var(--paper); color: var(--ink); font: 700 var(--fs-2)/1 var(--sans); cursor: pointer; }
 .theme-switch[aria-pressed=true] { background: var(--ink); color: var(--paper); }
 .theme-switch::before { width: 1.1em; height: 1.1em; }
 /* On the narrowest phones the switch keeps its icon; its word stays for screen readers. */
-/* On a phone the switch is a 44px square with its icon only (the word stays for screen readers), so the header keeps to one row. */
-@media (max-width: 429px) { .theme-switch { justify-content: center; width: 44px; gap: 0; padding: 0; font-size: 0; } .theme-switch::before { width: 20px; height: 20px; } }
+/* On a phone the switch is a 48px square with its icon only (the word stays for screen readers), so the header keeps to one row. */
+@media (max-width: 429px) { .theme-switch { justify-content: center; width: 48px; gap: 0; padding: 0; font-size: 0; } .theme-switch::before { width: 20px; height: 20px; } }
 @media (max-width: 359px) { .site-name { font-size: 1rem; } .about-link { padding: 0; } }
 #notices:empty { display: none; }
 #notices { display: grid; gap: var(--s2); padding: var(--s3) max(var(--s4), calc((100% - var(--col)) / 2)); }
@@ -251,7 +251,7 @@ h3 { font-size: var(--fs-3); font-weight: 800; margin: var(--s5) 0 var(--s2); }
 .date-row h2 { margin: 0; font-size: 2.125rem; line-height: .95; }
 .away { color: var(--ink-2); font-size: var(--fs-1); font-weight: 700; }
 .ft-tag { display: inline-block; padding: 1px 8px; border-radius: 2px 6px 3px 7px / 7px 3px 6px 2px; background: var(--gold); color: var(--on-gold); font-size: var(--fs-1); font-weight: 800; white-space: nowrap; }
-.see-day { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; font-weight: 800; font-size: var(--fs-1); }
+.see-day { display: inline-flex; align-items: center; min-height: 48px; margin-left: auto; font-weight: 800; font-size: var(--fs-1); }
 .parades, .day-untimed { list-style: none; margin: 0; padding: 0; }
 .parades, section.day, section.list, .ticket { container-type: inline-size; }
 .parades li, .day-untimed li { border-bottom: var(--bar) solid var(--ink); }
@@ -270,6 +270,8 @@ h3 { font-size: var(--fs-3); font-weight: 800; margin: var(--s5) 0 var(--s2); }
 .behind { margin-top: 4px; font-size: var(--fs-1); }
 .empty { margin-top: var(--s5); padding: var(--s5) var(--s4); border: var(--bar) dashed var(--ink); border-radius: var(--r); text-align: center; }
 .empty p strong { font: 900 1.5rem/1.1 var(--slab); }
+/* A link that stands alone in its paragraph: padding makes the thumb target 48 px tall without moving the text. */
+main p:not(.credit) > a:only-child { padding-block: 14px; }
 .foot { margin-top: var(--s7); padding-top: var(--s3); border-top: 4px solid var(--ink); color: var(--ink-2); font-size: var(--fs-1); }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 800; font-size: var(--fs-2); }
 
@@ -364,14 +366,14 @@ h3 { font-size: var(--fs-3); font-weight: 800; margin: var(--s5) 0 var(--s2); }
 .map { height: min(60vh, 22rem); }
 /* The map library's own controls take the page's colors (its stylesheet loads later, hence #app). */
 #app .map-frame .maplibregl-ctrl-group { background: var(--paper); border: var(--bar) solid var(--ink); border-radius: var(--r); box-shadow: none; }
-#app .map-frame .maplibregl-ctrl-group button { width: 44px; height: 44px; }
+#app .map-frame .maplibregl-ctrl-group button { width: 48px; height: 48px; }
 #app .map-frame .maplibregl-ctrl-group button + button { border-top-color: var(--rule-soft); }
 #app .map-frame .maplibregl-ctrl-attrib { background: color-mix(in srgb, var(--paper) 88%, transparent); color: var(--ink-2); }
 #app .map-frame .maplibregl-ctrl-attrib a { color: var(--ink-2); }
 #app .map-frame .maplibregl-ctrl-icon { filter: invert(var(--ctrl-invert)); }
-#app .map-frame [data-action=map-pin] { position: absolute; left: var(--s3); top: var(--s3); z-index: 2; min-height: 44px; padding: 0 var(--s3); font-size: var(--fs-1); box-shadow: 3px 3px 0 var(--shadow-c); }
+#app .map-frame [data-action=map-pin] { position: absolute; left: var(--s3); top: var(--s3); z-index: 2; min-height: 48px; padding: 0 var(--s3); font-size: var(--fs-1); box-shadow: 3px 3px 0 var(--shadow-c); }
 #app .map-frame [data-action=map-pin][aria-pressed=true] { background: var(--gold); color: var(--on-gold); }
-#app .map-frame [data-action=locate] { position: absolute; left: var(--s3); bottom: var(--s3); z-index: 2; min-height: 44px; padding: 0 var(--s3); font-size: var(--fs-1); box-shadow: 3px 3px 0 var(--shadow-c); }
+#app .map-frame [data-action=locate] { position: absolute; left: var(--s3); bottom: var(--s3); z-index: 2; min-height: 48px; padding: 0 var(--s3); font-size: var(--fs-1); box-shadow: 3px 3px 0 var(--shadow-c); }
 .key { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin: var(--s3) 0 0; padding: 0; list-style: none; font-size: var(--fs-1); }
 .key li { display: inline-flex; align-items: center; gap: 6px; }
 .key li::before { content: ""; flex: none; }
