@@ -364,6 +364,7 @@ h3 { font-size: var(--fs-3); font-weight: 800; margin: var(--s5) 0 var(--s2); }
 .map { height: min(60vh, 22rem); }
 /* The map library's own controls take the page's colors (its stylesheet loads later, hence #app). */
 #app .map-frame .maplibregl-ctrl-group { background: var(--paper); border: var(--bar) solid var(--ink); border-radius: var(--r); box-shadow: none; }
+#app .map-frame .maplibregl-ctrl-group button { width: 44px; height: 44px; }
 #app .map-frame .maplibregl-ctrl-group button + button { border-top-color: var(--rule-soft); }
 #app .map-frame .maplibregl-ctrl-attrib { background: color-mix(in srgb, var(--paper) 88%, transparent); color: var(--ink-2); }
 #app .map-frame .maplibregl-ctrl-attrib a { color: var(--ink-2); }
@@ -552,7 +553,7 @@ details.more.wait { --ic: var(--i-wait); }
 #status { position: fixed; z-index: 11; left: 50%; bottom: calc(var(--tab-h) + 12px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: max-content; max-width: min(36rem, calc(100% - 2rem)); margin: 0; padding: var(--s3) var(--s4); background: var(--ink); color: var(--paper); border-radius: var(--r); font-weight: 700; overflow-wrap: anywhere; box-shadow: var(--hard); }
 #status:empty { display: none; }
 .tabs { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 9rem)); justify-content: center; padding-bottom: env(safe-area-inset-bottom); background: var(--paper); border-top: var(--bar) solid var(--ink); }
-.tabs a { display: grid; justify-items: center; align-content: center; gap: 3px; height: var(--tab-h); padding: 0; color: var(--ink-2); font: 800 .8125rem/1.1 var(--sans); text-decoration: none; }
+.tabs a { display: grid; justify-items: center; align-content: center; gap: 3px; height: var(--tab-h); padding: 0; color: var(--ink-2); font: 800 .9375rem/1.1 var(--sans); text-decoration: none; }
 .tabs a + a { border-left: var(--bar) solid var(--ink); }
 .tabs a:first-child { border-left: var(--bar) solid var(--ink); }
 .tabs a:last-child { border-right: var(--bar) solid var(--ink); }
